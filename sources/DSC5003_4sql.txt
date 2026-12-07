@@ -1,0 +1,1101 @@
+--- page 1 ---
+DSC5003
+Structured Query Language
+CityU DSC5003 1
+ RG Chapter 5
+ GUW Chapter 6.1-6.4
+
+--- page 2 ---
+Introduction
+ We now introduce SQL, the standard query language for relational
+DBS.
+ Like relational algebra, an SQL query takes one or two input tables and
+returns one output table.
+ Any RA query can also be formulated in SQL.
+ In addition, SQL contains certain features that go beyond the
+expressiveness of RA, e.g. sorting and aggregation functions.
+CityU DSC5003 2
+
+--- page 3 ---
+Simple Queries
+CityU DSC5003 3
+
+--- page 4 ---
+Basic SQL Syntax
+ relation-list A list of relation names (possibly with a range-variable after each 
+name).
+ target-list A list of attributes of relations in relation-list
+ qualification Comparisons (Attr op const or Attr1 op Attr2, where op is one 
+of ,,=,,, )  combined using AND, OR and NOT.
+ DISTINCT is an optional keyword indicating that the answer should not 
+contain duplicates.  Default is that duplicates are not eliminated!
+SELECT 
+FROM 
+WHERE
+[DISTINCT] target-list 
+relation-list
+qualification
+CityU DSC5003 4
+
+--- page 5 ---
+Conceptual Evaluation
+ Semantics of an SQL query defined in terms of the following conceptual 
+evaluation strategy:
+ Compute the cross-product of relation-list.
+ Discard resulting tuples if they fail qualifications.
+ Delete attributes that are not in target-list.
+ If DISTINCT is specified, eliminate duplicate rows.
+ This strategy is typically the least efficient way to compute a query! An 
+optimizer will find more efficient strategies to compute the same answers.
+CityU DSC5003 5
+
+--- page 6 ---
+Example of Conceptual Evaluation
+SELECT S.sname
+FROM Sailors S, Reserves R
+WHERE S.sid=R.sid AND R.bid=103
+CityU DSC5003 6
+
+--- page 7 ---
+A Note on Range (Tuple) Variables
+ Really needed only if the same relation appears twice in the FROM
+clause. The previous query can also be written as:
+SELECT S.sname
+FROM Sailors S, Reserves R
+WHERE S.sid=R.sid AND bid=103
+SELECT sname
+FROM Sailors, Reserves
+WHERE Sailors.sid=Reserves.sid
+AND bid=103
+OR
+CityU DSC5003 7
+
+--- page 8 ---
+Tuple Variables
+ Tuple (or range) variables allow tables to be 
+referred to in a query using an alias
+The tuple variable is declared in the FROM clause by
+noting it immediately after the table it refers to
+ If columns in two tables have the same names,
+tuple variables must be used to refer to them
+Tuple variables are not required if a column name is
+unambiguous
+ The full name of a table is an implicit tuple
+variable
+e.g.SELECT Customer.fname …
+CityU DSC5003 8
+
+--- page 9 ---
+Why Use Tuple Variables?
+There are a number of reasons to use (short)
+explicit tuple variables
+Distinguishing between columns with the same
+name that are from different tables
+Readability
+Laziness,C.age is less to type thanCustomer.age
+To make it easier to re-use queries
+Because a query refers to the same table twice
+in theFROM clause
+CityU DSC5003 9
+
+--- page 10 ---
+Required Range Variables
+ Find the names and SINs of customers who have an
+income greater than Rupert Giles
+ By comparing each customer’s income to Rupert’s income
+ Using two references to the customer table
+SELECT C.osin, C.fname, C.lname
+FROM Customer C, Customer RG
+'Rupert' AND RG.lname =WHERE RG.fname =
+'Giles' AND C.income > RG.income
+The implicit range name, Customer, cannot distinguish 
+between the two references to the Customer table
+What would the query return if there are two customers called 
+Rupert Giles?
+CityU DSC5003 10
+
+--- page 11 ---
+π-σ-× Queries
+SELECT
+ π sname
+FROM
+[DISTINCT] S.sname
+Sailors, Reserves
+ Sailors × Reserves
+WHERE S.sid=R.sid AND R.bid=103
+ σ Sailors.sid = Reserves.sid and Reserves.bid=103
+ SELECT S.sname
+FROM Sailors S, Reserves R 
+WHERE S.sid=R.sid AND R.bid=103
+ π sname(σSailors.sid = Reserves.sid and Reserves.bid=103(Sailors × Reserves))
+ It is often helpful to write an SQL query in the same order (FROM, 
+WHERE, SELECT).
+CityU DSC5003 11
+
+--- page 12 ---
+Find sailors who’ve reserved at least one
+boat
+ Would adding DISTINCT to this query make a difference?
+SELECT S.sid
+FROM Sailors S, Reserves R
+WHERE S.sid=R.sid
+CityU DSC5003 12
+
+--- page 13 ---
+Expressions in SELECT
+Both the select and condition statements 
+can include arithmetical operations
+Arithmetical operations can be performed on
+numeric data in theSELECT statement
+Arithmetical operations can also be included in
+the operands to Boolean operators in theWHERE 
+condition
+Column names in the result table can be
+named, or renamed using theAS keyword
+CityU DSC5003 13
+
+--- page 14 ---
+Renaming Using AS
+Return the customer id of each invoice, and
+an estimate of the original cost (tax 
+excluded)
+Assuming the sales tax rate is 12%
+SELECT InvoiceId, CustomerId AS cid, 
+Total / 1.12 AS original_cost
+FROM invoices
+This query would return a table whose columns 
+were titled InvoiceId, cid, and original_cost
+CityU DSC5003 14
+
+--- page 15 ---
+Expressions and Strings
+SELECT InvoiceId, CustomerId as cid, BillingCity, Total/1.12 as original_cost
+FROM invoices
+WHERE BillingCity LIKE ‘D_%n’
+ LIKE is used for string matching. `_’ stands for any one character and `%’
+stands for 0 or more arbitrary characters. case sensitvity Oracle on Strings
+CityU DSC5003 15
+
+--- page 16 ---
+Pattern Matching
+SQL provides pattern matching support with
+theLIKE operator and two symbols
+The % symbol stands for zero or more arbitrary 
+characters
+The_ symbol stands for exactly one arbitrary
+character
+Implementations ofLIKE vary
+'Buffy' LIKE 'Buffy '
+CityU DSC5003 16
+
+--- page 17 ---
+Like This …
+Return the SINs, and first and last names of 
+customers whose last name is similar to 
+'Smith'
+SELECT sin, fname, lname 
+FROM Customer
+WHERE lname LIKE 'Sm_t%'
+This query would return customers whose last name 
+is Smit, or Smith, or Smythe, or Smittee, or Smut (!) 
+but not Smeath, or Smart, or Smt
+CityU DSC5003 17
+
+--- page 18 ---
+Dates and Times
+ The SQL standard supports operations on dates
+ Date attributes are created of typeDATE
+ Dates are specified as follows:'yyyy-mm-dd'
+ e.g.'1066-10-14'
+ Dates can be compared
+ SQL gives support forTIME andTIMESTAMP types
+ TheTIMESTAMP type combines dates and times
+ Exact specification, and allowable formats for
+dates and times varies by SQL implementation
+CityU DSC5003 18
+
+--- page 19 ---
+Null Values
+ A database may containNULL values where
+ Data is unknown, or
+ Data does not exist for an attribute for a particular row
+ There are special operators to test for null values
+IS NULL tests for the presence of nulls and
+IS NOT NULL tests for the absence of nulls
+ Other comparisons with nulls evaluate toUNKNOWN
+ Even when comparing two nulls
+ Except that two rows are evaluated as duplicates, if all
+their corresponding attributes are equal or both null
+ Arithmetic operations on nulls returnNULL
+CityU DSC5003 19
+
+--- page 20 ---
+Operations with NULL
+ 23 < NULL
+ UNKNOWN
+ NULL >= 47
+ UNKNOWN
+ NULL = NULL
+ UNKNOWN
+ NULL IS NULL
+ TRUE
+ 23 + NULL - 3
+ NULL
+ NULL * 0
+ NULL
+So don't do this to find nulls!
+CityU DSC5003 20
+
+--- page 21 ---
+Evaluation of Unknown
+ Truth values for unknown results
+ trueOR unknown = true,
+ falseOR unknown = unknown,
+ unknownOR unknown = unknown ,
+ trueAND unknown = unknown,
+ falseAND unknown = false,
+ unknownAND unknown = unknown
+NOT unknown = unknown
+ The result of aWHERE clause is treated as
+false if it evaluates to unknown
+CityU DSC5003 21
+
+--- page 22 ---
+More Fun with Nulls
+Let's say there are 2,753 records in Customer
+How many rows would a query return that selects 
+customers who are 45 or younger, or older than
+SELECT sin, fname, lname
+FROM Customer
+WHERE age <= 45 OR age > 45
+45?
+This should return 2,753 customers, but what happens
+when we don't know a customer's age (i.e. it is null)?
+CityU DSC5003 22
+
+--- page 23 ---
+More Fun with Nulls
+45?
+Let's say there are 2,753 records in Customer
+How many rows would a query return that selects 
+customers who are 45 or younger, or older
+SELECT sin, fname, lname
+FROM Customer
+WHERE age <= 45 OR age > 45
+null <= 45 = unknown and null > 45 = unknown and 
+then unknown or unknown = unknown which is 
+treated as false!
+This should return 2,753 customers, but what happens
+when we don't know a customer's age (i.e. it is null)?
+CityU DSC5003 23
+
+--- page 24 ---
+Ordering Output
+ The output of an SQL query can be ordered
+ By any number of attributes, and
+ In either ascending or descending order
+ Return the name and incomes of customers, ordered 
+alphabetically by name
+SELECT lname, fname, income 
+FROM Customer
+ORDER BY lname, fname
+The default is to use ascending order, the keywords
+ASC and DESC, following the column name, sets 
+the order
+CityU DSC5003 24
+
+--- page 25 ---
+Set Operations and Joins
+CityU DSC5003 25
+
+--- page 26 ---
+Set Operations
+ SQL supports union, intersection and set
+difference operations
+CalledUNION,INTERSECT, andEXCEPT
+These operations must be performed on union 
+compatible tables
+ Although these operations are supported in the 
+SQL standard, implementations may vary
+EXCEPT may not be implemented
+When it is, it is sometimes calledMINUS
+CityU DSC5003 26
+
+--- page 27 ---
+Find sid’s of sailors who’ve reserved a red or a
+green boat
+ If we replace OR by 
+AND in the first version, 
+what do we get?
+ Also available: EXCEPT 
+(What do we get if we 
+replace UNION by 
+EXCEPT?)
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R 
+WHERE S.sid=R.sid AND R.bid=B.bid 
+AND (B.color=‘red’ OR B.color=‘green’)
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘red’
+UNION
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘green’
+CityU DSC5003 27
+
+--- page 28 ---
+Find sid’s of sailors who’ve reserved a red and a
+green boat
+SELECT S.sid
+FROM Sailors S, Boats B1, Reserves R1,
+Boats B2, Reserves R2
+WHERE S.sid=R1.sid AND R1.bid=B1.bid 
+AND S.sid=R2.sid AND R2.bid=B2.bid 
+AND (B1.color=‘red’ AND B2.color=‘green’)
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘red’
+INTERSECT
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘green’CityU DSC5003 28
+
+--- page 29 ---
+No Account in Robson
+ Find the SINs of customers who have an account in the
+Lonsdale branch
+ But who do not have an account in the Robson branch
+SELECT O.osin
+FROM Owns O, Account A
+WHERE O.accnum = A.accnum AND A.brname = 
+'Lonsdale' AND A.brname <> 'Robson'
+What does this query return?
+Customers who own an account at Lonsdale (and
+note that Lonsdale is not the same as Robson…)
+CityU DSC5003 29
+
+--- page 30 ---
+No Account in Robson Again
+ Find the SINs of customers who have an account in 
+the Lonsdale branch but don't have one in Robson
+ And get it right this time!
+SELECT O1.osin
+FROM Owns
+Owns
+O1, Account A1,
+O2, Account A2
+WHERE O1.osin = O2.osin AND O1.accnum = 
+A2.accnum
+AND
+A1.accnum AND O2.accnum =
+AND A1.brname = 'Lonsdale'
+A2.brname <> 'Robson'
+What does this query return?
+The SINs of customers who own an account at
+Lonsdale and any account that isn't at the Robson
+branch
+ CityU DSC5003 30
+
+--- page 31 ---
+Accounts EXCEPT Robson
+ This time find the SINs of customers who have an
+account at the Lonsdale branch but not at Robson
+SELECT O1.osin
+FROM Owns O1, Account A1
+WHERE A1.accnum = O1.accnum AND 
+A1.brname = 'Lonsdale'
+EXCEPT
+SELECT O2.osin
+FROM Owns O2, Account A2
+WHERE A2.accnum = O2.accnum AND 
+A2.brname = 'Robson'
+CityU DSC5003 31
+
+--- page 32 ---
+Set Operations and Duplicates
+ Unlike other SQL operations,UNION,INTERSECT, and
+EXCEPT queries eliminate duplicates by default
+ SQL allows duplicates to be retained in these three 
+operations using theALL keyword
+ IfALL is used, and there are m copies of a row in
+the upper query and n copies in the lower
+UNION returns m + n copies
+INTERSECT returns min(m, n) copies?
+EXCEPT returns m– n copies?
+ It is generally advisable not to specify ALL
+CityU DSC5003 32
+
+--- page 33 ---
+EXCEPT, without ALL
+SELECT fname, lname 
+FROM Customer 
+EXCEPT
+SELECT fname, lname
+FROM Employee
+fname,lname(Customer) fname,lname(Employee)
+fname lname
+Arnold Alliteration
+Bob Boyd
+Bob Boyd
+Charlie Clements
+Bob Boyd
+fname lname
+Bob Boyd
+Charlie Clements
+Susie SummerTree
+Desmond Dorchester
+fname lname
+Arnold Alliteration
+CityU DSC5003 33
+
+--- page 34 ---
+EXCEPT ALL
+SELECT fname, lname 
+FROM Customer 
+EXCEPT ALL
+SELECT fname, lname
+FROM Employee
+fname,lname(Customer) fname,lname(Employee)
+fname lname
+Arnold Alliteration
+Bob Boyd
+Bob Boyd
+Charlie Clements
+Bob Boyd
+fname lname
+Bob Boyd
+Charlie Clements
+Susie SummerTree
+Desmond Dorchester
+fname lname
+Arnold Alliteration
+Bob Boyd
+Bob Boyd
+CityU DSC5003 34
+
+--- page 35 ---
+Exercise 5.2
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string) 
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers. 
+Write the following queries in SQL:
+1. Find the pnames of parts for which there is some supplier.
+2. Find the sids of suppliers who supply a red part or a green
+part.
+3. Find the sids of suppliers who supply a red part and a 
+green part.
+CityU DSC5003 35
+
+--- page 36 ---
+1.
+select DISTINCT P.pname
+from Parts P, Suppliers S, Catalog C
+where C.pid=P.pid and
+2.
+select DISTINCT C.sid
+from Parts P, Catalog
+where P.pid=C.pid and
+3.
+select DISTINCT C.sid
+from Parts P, Catalog
+where P.pid=C.pid and
+INTERSECT
+select DISTINCT C.sid
+from Parts P, Catalog
+where P.pid=C.pid and
+C.sid=S.sid;
+C
+(P.color='red' or P.color='green');
+C
+P.color='red'
+C
+P.color='green';
+CityU DSC5003 36
+
+--- page 37 ---
+Join
+ Expressed in FROM clause and WHERE clause.
+ Forms the subset of the Cartesian product of all relations 
+listed in the FROM clause that satisfies the WHERE
+condition:
+SELECT *
+FROM Sailors, Reserves
+WHERE Sailors.sid = Reserves.sid;
+CityU DSC5003 37
+
+--- page 38 ---
+Join in SQL
+ Since joins are so common, SQL provides JOIN as a shorthand.
+SELECT *
+FROM Sailors JOIN Reserves ON 
+Sailors.sid = Reserves.sid;
+ NATURAL JOIN produces the natural join of the two input
+tables, i.e. an equi-join on all attributes common to the input
+tables.
+SELECT *
+FROM Sailors NATURAL JOIN Reserves;
+CityU DSC5003 38
+
+--- page 39 ---
+Join Types
+INNER– only includes records where attributes
+from both tables meet the join condition
+LEFT OUTER– includes records from the left 
+table that do not meet the join condition
+RIGHT OUTER– includes records from the right 
+table that do not meet the join condition
+FULL OUTER– includes records from both tables
+that do not meet the join condition
+ In outer joins, tables are padded withNULL
+values for the missing attributes where necessary
+CityU DSC5003 39
+
+--- page 40 ---
+Join Conditions
+ NATURAL– equality on all attributes in common
+ Similar to a relational algebra natural join
+ USING(A1, …, An)– equality on all the attributes in the
+attribute list
+ Similar to a relational algebra theta join on equality
+ ON(condition)– join using condition
+ Similar to a relational algebra theta join
+ Join conditions can be applied to outer or inner joins
+ If no condition is specified for an inner join the Cartesian
+product is returned
+ A condition must be specified for an outer join
+CityU DSC5003 40
+
+--- page 41 ---
+Employees who are Customers
+ Return the SINs and salaries of all employees, if they
+are customers also return their income
+ A left outer join is often preferred to a right outer join
+ As any nulls will appear on the right-hand side of the result
+SELECT E.empSIN, E.salary, 
+FROM Employee E LEFT OUTER
+C.income 
+JOIN
+C.osinCustomer C ON E.empSIN =
+In this example the income column will contain nulls 
+for those employees who are not also customers
+CityU DSC5003 41
+
+--- page 42 ---
+Left Outer Join Results
+SELECT E.empSIN, E.salary, 
+FROM Employee E LEFT OUTER
+C.income 
+JOIN
+C.osinCustomer C ON E.empSIN =
+all the 
+employees
+incomes of 
+employees 
+who are 
+customers
+empSIN salary income
+111 29000 29000
+222 73000 null
+333 48000 null
+444 83000 150000
+555 48000 null
+666 53000 53000
+777 3200 null
+CityU DSC5003 42
+
+--- page 43 ---
+Customer Accounts
+ Return the SINs, first and last names, and 
+account numbers of customers who own 
+accounts
+SELECT C.osin, c.fname, C.lname, O.accnum 
+FROM Customer C NATURAL INNER JOIN Owns O
+No records will be returned for customers who do
+not have accounts
+A natural join can be used here because the Owns
+and Customer table both contain attributes called
+osin
+CityU DSC5003 43
+
+--- page 44 ---
+Nested SQL Queries
+CityU DSC5003 44
+
+--- page 45 ---
+Nested Queries
+ A nested query is a query that contains an 
+embedded query, called a subquery
+ Subqueries can appear in a number of places
+In theFROM clause,
+In theWHERE clause, and
+In theHAVING clause
+ Subqueries referred to in the WHERE clause are 
+often used in additional set operations
+ Multiple levels of query nesting are allowed
+CityU DSC5003 45
+
+--- page 46 ---
+Additional Set Operations
+ IN
+ NOT IN
+ EXISTS
+ NOT EXISTS
+ UNIQUE
+ ANY
+ ALL
+CityU DSC5003 46
+
+--- page 47 ---
+Accounts IN Lonsdale
+Find the SINs, ages and incomes, of customers
+who have an account at the Lonsdale branch
+SELECT C.osin, C.age, C.income
+FROM Customer C
+WHERE C.osin IN 
+(SELECT O.osin 
+FROM Account A, Owns O
+WHERE A.accnum = O.accnum AND
+A.brname = 'Lonsdale')
+Replacing IN with NOT IN in this query would return the
+customers who do not have an account at LonsdaleCityU DSC5003 47
+
+--- page 48 ---
+Uncorrelated Queries
+ The query shown previously contains an
+uncorrelated, or independent, subquery
+ The subquery does not contain references to 
+attributes of the outer query
+ An independent subquery can be evaluated
+before evaluation of the outer query
+ And needs to be evaluated only once
+ The subquery result can be checked for each row of the 
+outer query
+ The cost is the cost for performing the subquery
+(once) and the cost of scanning the outer relation
+CityU DSC5003 48
+
+--- page 49 ---
+EXISTing Lonsdale Accounts
+ Find the SINs ages and income, of customers who
+have an account at the Lonsdale branch
+SELECT C.osin, C.age, C.income 
+FROM Customer C
+WHERE EXISTS 
+(SELECT *
+FROM Account A, Owns O
+= O.osin ANDWHERE C.osin
+A.accnum = O.accnum AND
+A.brname = 'Lonsdale')
+EXISTS and NOT EXISTS test to see whether the
+associated subquery is non-empty or empty
+CityU DSC5003 49
+
+--- page 50 ---
+Correlated Queries
+ The previous query contains a correlated
+subquery
+ The subquery contains references to attributes 
+of the outer query
+… WHERE C.osin = O.osin …
+ The subquery therefore has to be evaluated
+once for each row in the outer query
+ i.e. for each row in the Customer table
+ Correlated queries are often inefficient
+ Unfortunately some DBMSs do not distinguish 
+between the evaluation of correlated and
+uncorrelated queries
+CityU DSC5003 50
+
+--- page 51 ---
+Division using NOT EXISTS
+ Find the names and SINs of customers who have 
+an account in all branches
+This is an example of a query that would use division
+However division is often not implemented in SQL
+But can be computed using NOT EXISTS or EXCEPT
+ To build a division query start by finding all the
+branch names
+As this part is easy!
+SELECT B.brname 
+FROM Branch B
+CityU DSC5003 51
+
+--- page 52 ---
+More Division and NOT EXISTS
+We can also find all the branches that a
+particular customer has an account in
+SELECT A.brname
+FROM Account A, Owns O
+WHERE O.osin = some_customer AND 
+O.accNum = A.accnum
+OK, so I'm cheating here by putting in "some 
+customer" but we'll fix that part later using a 
+correlated subquery
+CityU DSC5003 52
+
+--- page 53 ---
+Magic with EXCEPT
+SQ1– A list of all
+branch names
+SQ2 – A list of
+branch names that
+a customer has an
+account at
+EXCEPT
+The result contains all the branches that
+a customer does not have an account
+at, if the customer has an account at
+every branch then this result is empty.
+CityU DSC5003 53
+
+--- page 54 ---
+And Finally…
+Putting it all together we have
+CityU DSC5003 54
+
+--- page 55 ---
+And Finally…
+Putting it all together we have
+SELECT C.osin , C.fname, C.lname 
+CFROM Customer 
+WHERE NOT EXISTS
+(SELECT B.brname 
+FROM Branch B 
+EXCEPT
+SELECT A.brname
+FROM Account A, Owns O 
+WHERE O.osin = C.osin AND
+O.accnum = A.accnum);
+CityU DSC5003 55
+
+--- page 56 ---
+Exercise 5.2 ctd.
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string) 
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers. 
+Write the following queries in SQL. You can use NOT 
+EXISTS.
+1. Find the sids of suppliers who supply only red parts.
+2. Find the snames of suppliers who supply every part. 
+(difficult)
+CityU DSC5003 56
+
+--- page 57 ---
+1.
+select DISTINCT C.sid from Parts P, 
+where C.pid=P.pid and P.color='red'
+Catalog C
+and NOT EXISTS
+(select * from Parts P1, Catalog C1 where C1.sid=C.sid and
+C1.pid=P1.pid and P1.color<>'red');
+select DISTINCT S.sname from Suppliers S 
+where NOT EXISTS
+(select DISTINCT P.pid from Parts P 
+EXCEPT
+select DISTINCT P1.pid from Parts P1,
+C.sid=S.sid and C.pid=P1.pid
+);
+Catalog C where
+select DISTINCT C.sid from Parts P, Catalog C
+where C.pid=P.pid and P.color='red'
+EXCEPT
+select DISTINCT C.sid from Parts P, Catalog C
+where C.pid=P.pid and P.color<>'red';
+2.
+CityU DSC5003 57
+
+--- page 58 ---
+UNIQUE and NOT UNIQUE
+TheUNIQUE operator tests to see if there are
+no duplicate records in a query
+UNIQUE returnsTRUE if no row appears twice in 
+the answer to the subquery
+Two rows are equal if, for each attribute, the attribute 
+values in one row equal the values in the second
+Also, if the subquery contains only one row or is 
+emptyUNIQUE returnsTRUE
+NOT UNIQUE tests to see if there are at least
+two identical rows in the subquery
+CityU DSC5003 58
+
+--- page 59 ---
+UNIQUE Accounts
+Find the SINs, first names, and last names of
+customers who have only one account
+SELECT C.osin, C.fname, C.lname
+CFROM Customer
+WHERE UNIQUE
+(SELECT O.osin 
+FROM Owns O
+WHERE C.osin = O.osin)
+This is a correlated query, using NOT UNIQUE would 
+return customers with at least two accounts
+What happens if a customer doesn't have an
+account? CityU DSC5003 59
+
+--- page 60 ---
+ANY and ALL
+ TheANY (SOME in some DBMS) andALL keywords
+allow comparisons to be made to sets of values
+The keywords must be preceded by a Boolean 
+operator
+<, <=, =, <>, >=, or >
+ANY andALL are used in theWHERE clause to make a
+comparison to a subquery
+ANY and ALL can be compared toIN and NOT IN
+ IN is equivalent to= ANY
+ NOT IN is equivalent to<> ALL
+CityU DSC5003 60
+
+--- page 61 ---
+ANYone Richer Than Bruce
+Find the SINs and names, of customers who
+earn more than any customer called Bruce
+SELECT C1.osin, C1.fname, C1.lname 
+FROM Customer C1
+WHERE C1.income > ANY 
+(SELECT Bru.income
+FROM Customer Bru
+WHERE Bru.fname = 'Bruce')
+Customers in the result table must have incomes 
+greater than at least one of the rows in the
+subquery result
+CityU DSC5003 61
+
+--- page 62 ---
+Richer Than ALL Bruce(s)
+Find the SINs and names, of customers who
+earn more than all customers called Bruce
+SELECT C1.osin, C1.fname, C1.lname 
+FROM Customer C1
+WHERE C1.income > ALL 
+(SELECT Bru.income
+FROM Customer Bru
+WHERE Bru.fname = 'Bruce')
+If there were no customers called Bruce this query
+would return all customers
+CityU DSC5003 62
+
+--- page 63 ---
+Aggregations
+CityU DSC5003 63
+
+--- page 64 ---
+Aggregate Operators
+ SQL has a number of operators which compute
+aggregate values of columns
+COUNT– the number of values in a column
+SUM– the sum of the values in a column
+AVG– the average of the values in a column
+MAX– the maximum value in a column
+MIN– the minimum value in a column
+DISTINCT can be applied to any of these 
+operations but this should only be done with 
+care!
+CityU DSC5003 64
+
+--- page 65 ---
+AVG Income
+ Find the average customer income
+SELECT AVG (income) AS average_income 
+FROM Customer
+The average column will be nameless unless it is 
+given a name, hence the AS statement
+Note that this is a query where using DISTINCT would 
+presumably not give the intended results, as 
+multiple identical incomes would only be included 
+once
+CityU DSC5003 65
+
+--- page 66 ---
+How Many Names For Smiths?
+ Find the number of different first names for 
+customers whose last name is Smith
+SELECT COUNT (DISTINCT fname) AS sm_names
+FROM Customer
+WHERE lname = 'Smith' OR lname = 'smith'
+In this query it is important to use DISTINCT, 
+otherwise the query will simply count the number of 
+people whose last name is Smith
+CityU DSC5003 66
+
+--- page 67 ---
+Aggregations and SELECT
+ Find the SIN and income of the customer with 
+the lowest income
+SELECT osin, MIN (income)
+FROM Customer
+There may be two people with the same minimum income
+What is wrong with this query?
+This query is therefore illegal, if any aggregation is used in the 
+SELECT clause it can only contain aggregations, unless the 
+query also contains a GROUP BY clause
+CityU DSC5003 67
+
+--- page 68 ---
+Aggregations and SELECT
+ In the previous query a single aggregate value
+was, potentially, matched to a set of values
+ In the query below, a set of pairs is returned
+The income in each pair matches the single value
+returned by the subquery
+SELECT C1.osin, C1.income 
+FROM Customer C1
+WHERE C1.income =
+(SELECT MIN (C2.income)
+FROM Customer C2)
+CityU DSC5003 68
+
+--- page 69 ---
+Exercise 5.2 ctd.
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string) 
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers. Write the 
+following query in SQL:
+1. Find the average cost of Part 70 (over all suppliers of Part 70).
+2. Find the names of suppliers who charge more for Part 70 than the 
+average cost of Part 70.
+3. Find the sids of suppliers who charge more for some part than the 
+average cost of that part.
+CityU DSC5003 69
+
+--- page 70 ---
+1.
+select 
+where 
+2.
+select 
+where
+Avg(C.cost) from Catalog C
+C.pid=70;
+S.sname from Suppliers S, Catalog C
+C.sid=S.sid and C.pid=70 and C.cost >
+C1(select Avg(C1.cost) from Catalog
+where 
+3.
+select
+C1.pid=70);
+S.sid, C.pid from Suppliers S, Catalog C
+where C.sid=S.sid and C.cost >
+(select Avg(C1.cost)from Catalog C1
+where C1.pid=C.pid);
+CityU DSC5003 70
+
+--- page 71 ---
+Grouping Aggregations
+Consider a query to find out how many
+accounts there are in each branch
+This requires that there are multiple counts, one
+for each branch
+In other words a series of aggregations, based on
+the value of the branch name
+Given the syntax shown so far this is not possible 
+to achieve in one query
+But it is possible using theGROUP BY clause
+CityU DSC5003 71
+
+--- page 72 ---
+Counting Accounts By Branch
+Find the number of accounts held by each
+branch
+SELECT brName, COUNT (accnum) AS num_acc 
+FROM Account
+GROUP BY brname
+Every column that appears in the SELECT list that is not an 
+aggregation must also appear in the group list
+CityU DSC5003 72
+
+--- page 73 ---
+Query Example – HAVING
+ Find the number of accounts held by each 
+branch
+Only for branches that have budgets over $500,000
+and total account balances greater than $1,000,000
+SELECT B.brname, COUNT
+FROM Account A, Branch
+(A.accnum) AS accs
+B
+WHERE A.brname = B.brname AND 
+B.budget > 500000
+GROUP BY B.brname
+HAVING SUM (A.balance) > 1000000
+The HAVING clause is essentially a condition that is 
+applied to each group rather than to each row
+CityU DSC5003 73
+
+--- page 74 ---
+Order of Evaluation (Reprise)
+ Create the Cartesian product of the tables in the
+FROM clause
+ Remove rows not meeting the WHERE condition
+ Remove columns not in the SELECT clause
+ Sort records into groups by theGROUP BY clause
+ Remove groups not meeting theHAVING clause
+ Create one row for each group
+ Eliminate duplicates ifDISTINCT is specified
+CityU DSC5003 74
+
+--- page 75 ---
+Exercise 5.2 cont’d.
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string)
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers.
+Write the following queries in SQL:
+1. For every supplier that supplies only green parts, print the
+name of the supplier and the total number of parts that she
+supplies.
+2. For every supplier that supplies at least a green part and at 
+least a red part, print the name(s) and price of the most 
+expensive part(s) that she supplies.CityU DSC5003 75
+
+--- page 76 ---
+select S.sname, COUNT(C.pid)
+from Suppliers S,
+where C.sid=S.sid 
+(
+select DISTINCT
+Catalog C
+and S.sid IN
+C1.sid
+from Parts P1, Catalog C1
+where C1.pid=P1.pid and P1.color='red'
+EXCEPT
+select DISTINCT C2.sid 
+from Parts P2, Catalog C2
+where C2.pid=P2.pid and P2.color<>'red'
+)
+group by S.sid;
+CityU DSC5003 76
+
+--- page 77 ---
+select S.sname, P.pname, C.cost  
+from Suppliers S, Parts P, Catalog C
+where C.sid=S.sid and P.pid=C.pid and S.sid in 
+(
+select DISTINCT C1.sid
+from Parts P1, Catalog C1
+where P1.pid=C1.pid and P1.color='red' 
+INTERSECT
+select DISTINCT C2.sid
+from Parts P2, Catalog C2
+where P2.pid=C2.pid and P2.color='green'
+)
+and C.cost=(
+select max(C3.cost)
+from Catalog C3
+where C3.sid=S.sid
+);
+CityU DSC5003 77

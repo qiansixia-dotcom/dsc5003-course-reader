@@ -1,0 +1,832 @@
+--- page 1 ---
+DSC5003
+Design Theory
+CityU DSC5003 1
+ RG Chapter 19
+ GWU Chapter 3
+
+--- page 2 ---
+A Toy Example
+ Design theory is about how to represent your data to
+avoid anomalies.
+Design 1 Design 2
+Student Course
+Mike 5003
+Mary 5003
+Sam 5003
+.. ..
+Course Room
+5003 LT-5
+8005 7303
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+CityU DSC5003 2
+
+--- page 3 ---
+Four Types of Anomalies - 1
+ What’s wrong?
+If every course is in only one room, 
+contains redundant information!
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+CityU DSC5003 3
+
+--- page 4 ---
+Four Types of Anomalies - 2
+ What’s wrong?
+If we update the room number for one 
+tuple, we get inconsistent data = an 
+update anomaly
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-10
+Sam 5003 LT-5
+.. .. ..
+CityU DSC5003 4
+
+--- page 5 ---
+Four Types of Anomalies - 3
+ What’s wrong?
+If everyone drops the class, we lose 
+what room the class is in! = a delete
+anomaly
+Student Course Room
+.. .. ..
+CityU DSC5003 5
+
+--- page 6 ---
+Four Types of Anomalies - 4
+ What’s wrong?
+Similarly, we can’t reserve a room
+without students = an insert anomaly
+… 8005 7303
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+CityU DSC5003 6
+
+--- page 7 ---
+Elimination of Anomalies
+ Is it better?
+Why this design may be better?
+How to find this decomposition?
+• Redundancy?
+• Update anomaly?
+• Delete anomaly?
+• Insert anomaly?
+Student Course
+Mike 5003
+Mary 5003
+Sam 5003
+.. ..
+Course Room
+5003 LT-5
+8005 7303
+CityU DSC5003 7
+
+--- page 8 ---
+Normal Forms
+ 1st Normal Form (1NF) = All tables are flat
+ 2nd Normal Form = 1NF & No non-prime attribute FD part candidate key
+ Boyce-Codd Normal Form (BCNF) = no bad FDs
+ 3rd , 4th , and 5th Normal Forms = see textbooks
+FD (Functional Dependency)
+CityU DSC5003 8
+
+--- page 9 ---
+1st Normal Form (1NF)
+Violates 1NF.
+1NF Constraint: Types must be atomic!
+In 1st NF
+Student Courses
+Mary {CS145,CS229}
+Joe {CS145,CS106}
+… …
+Student Courses
+Mary CS145
+Mary CS229
+Joe CS145
+Joe CS106
+CityU DSC5003 9
+
+--- page 10 ---
+Functional Dependency
+A->B means that
+“whenever two tuples agree on A then they agree on B.”
+Def: Let A,B be sets of attributes
+We write A → B or say A functionally 
+determines B if, for any tuples t1 and t2:
+t1[A] = t2[A] implies t1[B] = t2[B]
+and we call A → B a functional dependency
+CityU DSC5003 10
+
+--- page 11 ---
+A Picture Of FDs
+A1 … Am B1 … Bn
+Def (again):
+Given attribute sets A={A1,…,Am}
+and B = {B1,…Bn} in R,
+CityU DSC5003 11
+
+--- page 12 ---
+A1 … Am B1 … Bn
+ti
+tj
+Defn (again):
+Given attribute sets A={A1,…,Am}
+and B = {B ,…B } in R,1 n
+The functional dependency A→ 
+B on R holds if for any ti,tj in R:
+A Picture Of FDs
+CityU DSC5003 12
+
+--- page 13 ---
+Defn (again):
+Given attribute sets A={A1,…,Am}
+and B = {B1,…Bn} in R,
+The functional dependency A→ B 
+on R holds if for any ti,tj in R:
+ti[A1] = tj[A1] AND ti[A2]=tj[A2] AND
+… AND ti[Am] = tj[Am]
+A1 … Am B1 … Bn
+ti
+tj
+If t1,t2 agree 
+here..
+A Picture Of FDs
+CityU DSC5003 13
+
+--- page 14 ---
+Def (again):
+Given attribute sets A={A1,…,Am}
+and B = {B1,…Bn} in R,
+The functional dependency A→ 
+B on R holds if for any ti,tj in R:
+if ti[A1] = tj[A1] AND ti[A2]=tj[A2]
+AND … AND ti[Am] = tj[Am]
+then ti[B1] = tj[B1] AND ti[B2]=tj[B2]
+AND … AND ti[Bn] = tj[Bn]
+A1 … Am B1 … Bn
+ti
+tj
+If t1,t2 agree 
+here..
+…they also agree 
+here!
+A Picture Of FDs
+CityU DSC5003 14
+
+--- page 15 ---
+Example
+An FD holds, or does not hold on a table:
+Position → Phone
+Phone → Position
+Phone, Name → Position
+EmpID Name Phone Position
+E0045 Smith 1234 Clerk
+E3542 Mike 9876 Salesrep
+E1111 Smith 9876 Salesrep
+E9999 Mary 1234 Lawyer
+CityU DSC5003 15
+
+--- page 16 ---
+Exercise - 1
+An FD holds, or does not hold on a table:
+Name → Color Name → Price
+Category → Department Name, Category → Price
+Color, Category → Color
+Name Category Color Department Price
+Gizmo Gadget Green Toys 49
+Tweaker Gadget Green Toys 49
+Gizmo Stationary Green Office-supply 59
+CityU DSC5003 16
+
+--- page 17 ---
+Exercise - 2
+Find at least three FDs 
+which do not hold on this 
+table:
+{ } → { }
+{ } → { }
+{ } → { }
+A B C D E
+1 2 4 3 6
+3 2 5 1 8
+1 4 4 5 7
+1 2 4 3 6
+3 2 5 1 8
+CityU DSC5003 17
+
+--- page 18 ---
+An Interesting Observation:
+FD Inference
+1. Name → Color
+2. Category → Department
+3. Color, Category → Price
+Provided FDs:
+Does it always hold? Name, Category → Price
+If we find out from application domain that a relation satisfies 
+some FDs, it doesn’t mean that we found all the FDs that it 
+satisfies! There could be more FDs implied by the ones we have
+CityU DSC5003 18
+
+--- page 19 ---
+Inference Problem
+Whether or not a set of FDs imply another FD?
+This is called Inference problem
+Answer: Three simple rules called
+Armstrong’s Rules.
+1. Split/Combine,
+2. Reduction, and
+3. Transitivity
+CityU DSC5003 19
+
+--- page 20 ---
+1. Split/Combine
+A1 … Am B1 … Bn
+A1, …, Am → B1,…,Bn
+CityU DSC5003 20
+
+--- page 21 ---
+1. Split/Combine
+A1 … Am B1 … Bn
+A1, …, Am → B1,…,Bn
+… is equivalent to the following n
+FDs…
+A1,…,Am → Bi for i=1,…,n
+CityU DSC5003 21
+
+--- page 22 ---
+1. Split/Combine
+A1 … Am B1 … Bn
+And vice-versa, A1,…,Am → Bi for
+i=1,…,n
+… is equivalent to …
+A1, …, Am → B1,…,Bn
+CityU DSC5003 22
+
+--- page 23 ---
+2. Reduction/Trivial
+A1 … Am
+A1,…,Am → Aj for any j=1,…,m
+CityU DSC5003 23
+
+--- page 24 ---
+3. Transitive
+A1 … Am B1 … Bn C1 … Ck
+A1, …, Am → B1,…,Bn and B1,…,Bn → C1,…,Ck
+CityU DSC5003 24
+
+--- page 25 ---
+3. Transitive
+A1 … Am B1 … Bn C1 … Ck
+A1, …, Am → B1,…,Bn and B1,…,Bn → C1,…,Ck
+implies
+A1,…,Am → C1,…,Ck
+CityU DSC5003 25
+
+--- page 26 ---
+Inferred FDs
+1. {Name} → {Color}
+2. {Category} →
+{Dept.}
+3. {Color, Category}
+→ {Price}
+Which / how many other FDs hold?
+Provided FDs:Inferred FDs:
+Example:
+Inferred FD Rule used
+4. Name, Category → Name ?
+5. Name, Category → Color ?
+6. Name, Category → Category ?
+7. Name, Category → Color, 
+Category
+?
+8. Name, Category → Price ?
+CityU DSC5003 26
+
+--- page 27 ---
+Inferred FDs
+1. {Name} → {Color}
+2. {Category} →
+{Dept.}
+3. {Color, Category}
+→ {Price}
+Can we find an algorithmic way to do this?
+Provided FDs:Inferred FDs:
+Example:
+Inferred FD Rule used
+4. Name, Category  → Name Trivial
+5. Name, Category → Color Transitive (4 -> 1)
+6. Name, Category → Category Trivial
+7. Name, Category → Color, 
+Category
+Split/combine (5 +
+6)
+8. Name, Category → Price Transitive (7 -> 3)
+CityU DSC5003 27
+
+--- page 28 ---
+Closure of a set of Attributes
+Given a set of attributes A1,…, An and a set of FDs F:
+Then the closure, {A1,…, An}+ is the set of attributes B s.t. {A1,…, An} → B
+name → color
+category → department
+color, category → price
+Example: F =
+Closures:
+{name}+ = {name, color}
+{name, category}+ = {name, category, color, dept, price}
+{color}+ = {color}
+CityU DSC5003 28
+
+--- page 29 ---
+Closure Algorithm
+Start with X = {A1, …, An} and set of FDs F.
+Repeat until X doesn’t change; do: 
+if {B1, …, Bn} → C is in F
+and {B1, …, Bn} ⊆ X
+then add C to X.
+Return X as X+
+CityU DSC5003 29
+
+--- page 30 ---
+Closure Algorithm
+Start with X = {A1, …, An}, FDs F.
+Repeat until X doesn’t change;
+do:
+if {B1, …, Bn} → C is in F
+and {B1, …, Bn} ⊆ X:
+then add C to X.
+Return X as X+
+name → color
+category → dept
+color, category → price
+F =
+{name, category}+ =
+{name, category}
+CityU DSC5003 30
+
+--- page 31 ---
+name → color
+category → dept
+color, category → price
+Closure Algorithm
+{name, category}+ =
+{name, category}
+{name, category}+ =
+{name, category, color}
+Start with X = {A1, …, An}, FDs F.
+Repeat until X doesn’t change;
+do:
+if {B1, …, Bn} → C is in F
+and {B1, …, Bn} ⊆ X:
+then add C to X.
+Return X as X+
+F =
+CityU DSC5003 31
+
+--- page 32 ---
+name → color
+category → dept
+color, category → price
+Closure Algorithm
+{name, category}+ =
+{name, category}
+{name, category}+ =
+{name, category, color}
+{name, category}+ =
+{name, category, color, dept}
+Start with X = {A1, …, An}, FDs F.
+Repeat until X doesn’t change;
+do:
+if {B1, …, Bn} → C is in F
+and {B1, …, Bn} ⊆ X:
+then add C to X.
+Return X as X+
+F =
+CityU DSC5003 32
+
+--- page 33 ---
+name → color
+category → dept
+color, category → price
+Closure Algorithm
+{name, category}+ =
+{name, category}
+{name, category}+ =
+{name, category, color}
+{name, category}+ =
+{name, category, color, dept}
+{name, category}+ =
+{name, category, color, dept, price}
+Start with X = {A1, …, An}, FDs F.
+Repeat until X doesn’t change;
+do:
+if {B1, …, Bn} → C is in F
+and {B1, …, Bn} ⊆ X:
+then add C to X.
+Return X as X+
+F =
+CityU DSC5003 33
+
+--- page 34 ---
+Exercise - 3
+Compute {A,B}+ = {A, B, }
+Compute {A, F}+ = {A, F, }
+R(A,B,C,D,E,F)
+ A,B → C
+A,D → E
+B → D 
+A,F → B
+CityU DSC5003 34
+
+--- page 35 ---
+Exercise - 4
+ Find all FD’s implied by
+A,B → C 
+A,D → B
+B → D
+Requirements
+1. Non-trivial FD (i.e., no need to return A, B → A)
+2. The right-hand side contains a single attribute (i.e., no need to 
+return A, B → C, D)
+CityU DSC5003 35
+
+--- page 36 ---
+Review
+1. Functional Dependency (FD)
+ What is an FD?
+2. Inference Problem
+ Whether or not a set of FDs imply another FD?
+3. Closure
+ How to compute the closure of attributes?
+CityU DSC5003 36
+
+--- page 37 ---
+Fix Anomalies: High-level Idea
+Two Steps
+1. Search for “bad” FDs in the table
+2. Keep decomposing the table into sub-
+tables until no more bad FDs
+Like a debugging process
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+Student Course
+Mike 5003
+Mary 5003
+Sam 5003
+.. ..
+Course Room
+5003 LT-5
+8005 7303
+CityU DSC5003 37
+
+--- page 38 ---
+Fix Anomalies: Outline
+ “Good” vs. “Bad” FDs
+ Boyce-Codd Normal Form
+ Decompositions
+CityU DSC5003 38
+
+--- page 39 ---
+“Good” vs. “Bad” FDs
+Bad FD since Phone cannot determine everything
+EmpID → Name, Phone, Position
+Good FD since EmpID can determine everything
+EmpID is
+Position → Phone a Key
+EmpID Name Phone Position
+E0045 Smith 1234 Clerk
+E3542 Mike 9876 Salesrep
+E1111 Smith 9876 Salesrep
+E9999 Mary 1234 Lawyer
+CityU DSC5003 39
+
+--- page 40 ---
+Exercise
+Student, Course → Room
+Course → Room
+Good FD!
+Bad FD!
+(Student, Course) is the key
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+CityU DSC5003 40
+
+--- page 41 ---
+What’s wrong with “Bad”
+FDs
+ If X →Y is a Bad FD, then X functionally determines 
+some of the attributes; therefore, those other attributes 
+can be duplicated
+ Recall: this means there is redundancy
+ And redundancy like this can lead to data anomalies!
+Student C ourse Room
+Mike 5 003 LT-5
+Mary 5 003 LT-5
+Sam 5 003 LT-5
+.. .. ..CityU DSC5003 41
+
+--- page 42 ---
+Outline
+ “Good” vs. “Bad” FDs
+ Boyce-Codd Normal Form
+ Decompositions
+CityU DSC5003 42
+
+--- page 43 ---
+Boyce-Codd Normal Form
+(BCNF)
+ Main idea is that we define “good” and “bad” FDs as
+follows:
+ X → A is a “good FD” if X is a key
+ In other words, if A is the set of all attributes
+ X → A is a “bad FD” otherwise
+ We will try to eliminate the “bad” FDs!
+CityU DSC5003 43
+
+--- page 44 ---
+Boyce-Codd Normal Form (BCNF)
+A relation R is in BCNF if:
+if {A1, ..., An} → B is a non-trivial FD in R 
+then {A1, ..., An} is a key for R
+Equivalently: ∀ sets of attributes X, either (X+ = X) or (X+
+= all attributes)
+A relation R is in BCNF if:
+there are no “bad” FDs
+CityU DSC5003 44
+
+--- page 45 ---
+Example
+What is the key?
+{PhoneNumber}
+{SIN} → {Name,City}
+⟹ Not in BCNF
+This FD is bad 
+because it is not a 
+key
+Is this table in BCNF?
+Name SIN PhoneNumber City
+Fred 123-45-6789 604-555-1234 Vancouver
+Fred 123-45-6789 604-555-6543 Vancouver
+Joe 987-65-4321 908-555-2121 Burnaby
+Joe 987-65-4321 908-555-1234 Burnaby
+CityU DSC5003 45
+
+--- page 46 ---
+{SIN} → {Name,City}
+Now in BCNF!
+This FD is now 
+good because it 
+is the key
+Example
+Name SIN City
+Fred 123-45-6789 Vancouver
+Joe 987-65-4321 Burnaby
+SIN PhoneNumber
+123-45-6789 604-555-1234
+123-45-6789 604-555-6543
+987-65-4321 908-555-2121
+987-65-4321 908-555-1234
+CityU DSC5003 46
+
+--- page 47 ---
+BCNF Decomposition Algorithm
+BCNFDecomp(R):
+CityU DSC5003 47
+
+--- page 48 ---
+BCNF Decomposition Algorithm
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+X is not a key, i.e., 
+X+ ≠ [all attributes]
+CityU DSC5003 48
+
+--- page 49 ---
+BCNF Decomposition Algorithm
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+ If no “bad” FDs
+found, in BCNF!
+CityU DSC5003 49
+
+--- page 50 ---
+BCNF Decomposition Algorithm
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+Split R into X+ and X+[rest attributes] X+
+One table is X+
+CityU DSC5003 50
+
+--- page 51 ---
+BCNF Decomposition Algorithm
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+Split R into X+ and X+[rest attributes]
+The other table is 
+X + (R – X+)
+CityU DSC5003 51
+
+--- page 52 ---
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+Split R into X+ and X+[rest attributes]
+Return BCNFDecomp(R1), 
+BCNFDecomp(R2)
+Proceed recursively until
+no more “bad” FDs!
+BCNF Decomposition Algorithm
+CityU DSC5003 52
+
+--- page 53 ---
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+Split R into X+ and X+[rest attributes]
+Return BCNFDecomp(R1), 
+BCNFDecomp(R2)
+Only look at the FD in
+the given set
+Need to imply all FDs for
+R1 and R2
+BCNF Decomposition Algorithm
+CityU DSC5003 53
+
+--- page 54 ---
+Example
+Course → Room
+Studen 
+t
+Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+Student Course
+Mike 5003
+Mary 5003
+Sam 5003
+.. ..
+Course Room
+5003 LT-5
+8005 7303
+CityU DSC5003 54
+
+--- page 55 ---
+R(A,B,C,D,E)
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+Split R into X+ and X+[rest attributes]
+Return BCNFDecomp(R1), 
+BCNFDecomp(R2)
+Exercise - 2
+{A} → {B,C}
+{C} → {D}
+CityU DSC5003 55
+
+--- page 56 ---
+Outline
+ “Good” vs. “Bad” FDs
+ Boyce-Codd Normal Form
+ Decompositions
+CityU DSC5003 56
+
+--- page 57 ---
+Decompositions in General
+R1 = the projection of R on A1, ..., An, B1, ..., Bm 
+R2 = the projection of R on A1, ..., An, C1, ..., Cp
+R(A1,...,An,B1,...,Bm,C1,...,Cp)
+R1(A1,...,An,B1,...,Bm)
+ R2(A1,...,An,C1,...,Cp)
+CityU DSC5003 57
+
+--- page 58 ---
+Lossless Decompositions
+Name Price
+Gizmo 19.99
+OneClick 24.99
+Gizmo 19.99
+It is a Lossless 
+decomposition
+Name Price Category
+Gizmo 19.99 Gadget
+OneClick 24.99 Camera
+Gizmo 19.99 Camera
+Name Category
+Gizmo Gadget
+OneClick Camera
+Gizmo Camera
+CityU DSC5003 58
+
+--- page 59 ---
+Lossless Decompositions
+A decomposition R to (R1, R2) is lossless if R = R1 Join R2
+R(A1,...,An,B1,...,Bm,C1,...,Cp)
+R1(A1,...,An,B1,...,Bm)
+ R2(A1,...,An,C1,...,Cp)
+CityU DSC5003 59
+
+--- page 60 ---
+Lossy Decomposition
+What’s wrong here?
+However sometimes it isn’t
+Name Price Category
+Gizmo 19.99 Gadget
+OneClick 24.99 Camera
+Gizmo 19.99 Camera
+Name Category
+Gizmo Gadget
+OneClick Camera
+Gizmo Camera
+Price Category
+19.99 Gadget
+24.99 Camera
+19.99 Camera
+CityU DSC5003 60
+
+--- page 61 ---
+Lossless Decompositions
+BCNF decomposition is always lossless. Why?
+Note: don’t need
+{A1, ..., An} → {C1, ..., Cp}
+If {A1, ..., An} → {B1, ..., Bm}
+Then the decomposition is lossless
+R(A1,...,An,B1,...,Bm,C1,...,Cp)
+R1(A1,...,An,B1,...,Bm)
+ R2(A1,...,An,C1,...,Cp)
+Lossless decomposition: 𝑅 = 𝑅1 ⋈ 𝑅2
+CityU DSC5003 61
+
+--- page 62 ---
+A Problem with BCNF
+{Unit} → {Company}
+{Company,Product} → {Unit}
+We do a BCNF
+decomposition on a 
+“bad” FD:
+{Unit}+ = {Unit, Company}
+We lose the FD {Company,Product} → {Unit}!!
+{Unit} → {Company}
+Unit Company Product
+… … …
+Unit Company
+… …
+Unit Product
+… …
+CityU DSC5003 62
+
+--- page 63 ---
+The Problem
+ We started with a table R and FDs F
+ We decomposed R into BCNF tables R1, R2, …
+with their own FDs F1, F2, …
+ We insert some tuples into each of the relations—
+which satisfy their local FDs but when reconstruct it 
+violates some FD across tables!
+Practical Problem: To enforce FD, must
+reconstruct R—on each insertion!
+CityU DSC5003 63
+
+--- page 64 ---
+Trade-offs
+ Different Normal Forms
+BCNF still most common- with additional
+steps to keep track of lost FDs…
+Prevent Decomposition Problems
+VS
+Remove Redundancy
+CityU DSC5003 64
+
+--- page 65 ---
+Summary
+ Normal Forms
+ 1st Normal Form (1NF)
+ 2nd Normal Form (2NF)
+ Boyce-Codd Normal Form (BCNF)
+ Functional Dependency
+ Closure
+ Good and Bad FDs
+ Boyce-Codd Normal Form
+ Decompositions
+CityU DSC5003 65

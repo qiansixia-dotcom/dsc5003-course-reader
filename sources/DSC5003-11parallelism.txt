@@ -1,0 +1,729 @@
+--- page 1 ---
+DSC5003
+Parallel Data Processing
+Instructor: Yu Yang
+yuyang@cityu.edu.hk
+
+--- page 2 ---
+Outline
+ Parallel RDBMS
+ Intro to MapReduce
+ Intro to Spark
+
+--- page 3 ---
+Parallel RDBMS
+
+--- page 4 ---
+Why Parallel Computing?
+ Multicores
+ Most processors have multiple cores
+ Big Data
+ Too big to fit in main memory
+ Distributed query processing on hundreds or thousands of servers
+ Widely available now using cloud services
+
+--- page 5 ---
+Why Parallel Computing?
+ Multicores
+ Most processors have multiple cores
+ Big Data
+ Too big to fit in main memory
+ Distributed query processing on hundreds or thousands of servers
+ Widely available now using cloud services
+
+--- page 6 ---
+Performance Metrics for Parallel RDBMS
+ Nodes: processers, computers
+ Speedup: more nodes, same data -> faster 
+computation
+ Scaleup: more nodes, more data -> same 
+speed
+ Why sub-linear speedup and scaleup?
+ Startup cost: cost of starting an operation on 
+many nodes
+ Interference: resource contention among 
+nodes
+ Skew: bottleneck is the slowest node
+
+
+--- page 7 ---
+Architectures for Parallel DBMS
+ Shared memory
+ Shared disk
+ Shared nothing
+
+--- page 8 ---
+Shared Memory
+ Nodes share both RAM and disk
+ Dozens to hundreds of processers
+ SQL Server runs on a single machine
+ Exploits many threads to speed up
+ Easy to use and program
+ Expensive to scale
+
+
+--- page 9 ---
+Shared Disk
+ All nodes access the same disk
+ Every node has its own memory
+ Example: Oracle
+ No need to worry about shared memory
+ Hard to scale: existing deployments 
+typically have fewer than 10 machines
+
+--- page 10 ---
+Shared Nothing
+ Cluster of commodity machines on high-
+speed network (clusters)
+ Every machine has its own memory and 
+disk
+ Example: Google
+ Easy to maintain and scale
+ Most difficult to tune
+
+
+--- page 11 ---
+Approaches to Parallel Query 
+Evaluation
+ Inter-query parallelism
+ Transactions per node
+ Good for transactional workloads
+ Inter-operator parallelism
+ Operator per node
+ Good for analytical workloads
+ Intra-operator parallelism
+ Operator on multiple nodes
+
+
+--- page 12 ---
+Single Node Query Processing
+ Suppose we query relations R(A,B) and S(B,C) without indexes
+ Selection: select * from R where R.A=1
+ Scan data file R, select records with A=1
+ Group by: select A, sum(B) from R group by R.A
+ Scan data file R, insert into a hash table using A as key
+ When a new key equals an existing one, add B to the value
+ Join: select * from R, S where R.B=S.B
+ Scan R, insert into a hash table using B as key
+ Scan S, probe the hash table using B
+
+--- page 13 ---
+Distributed Query Processing
+ Data is partitioned horizontally (by tuples) on many machines
+ Operators may require data reshuffling
+ A key problem: distributing data across multiple nodes
+
+
+--- page 14 ---
+Horizontal Data Partitioning
+ Block partition
+ Partition tuples arbitrarily s.t. size(R1)≈…≈size(Rp)
+ Hash partition based on attribute A 
+ Tuple t goes to chunk i if f(t.A)=I
+ Range partition based on A
+ Partition the range of A into −∞ = 𝑣0 < 𝑣1 < ⋯ < 𝑣𝑝 = ∞
+ Tuple t goes to chunk i if 𝑣𝑖−1 < 𝑡. 𝐴 < 𝑣𝑖
+
+--- page 15 ---
+Uniform Data vs Skewed Data
+ R(K,A,B,C)
+ Block partition: uniform
+ Hash partition
+ On the key K: uniform (if the hash function is “random” enough)
+ On the attribute A: may be skewed (some values may appear more frequently 
+than others)
+ Range partition: may be skewed
+
+--- page 16 ---
+Parallel Execution of RA Operators: 
+Grouping
+ Data: R(K,A,B,C)
+ Query: select A, sum(C) from R group by R.A
+ We consider the following situations
+ R is hash-partitioned on A
+ R is block-partitioned
+ R is hash-partitioned on K
+
+--- page 17 ---
+Parallel Execution of RA Operators: 
+Grouping
+ Data: R(K,A,B,C)
+ Query: select A, sum(C) from R group by R.A
+ If R is block-partitioned or hash-partitioned on K
+
+
+--- page 18 ---
+Speedup and Scaleup
+ Query: select A, sum(C) from R group by R.A
+ Runtime: only consider IO/costs
+ Data distribution can be done in parallel
+ Suppose data is without skew
+ We double the number of nodes
+ Running time becomes a half of the original
+ Each node holds only 50% number of chunks as before
+ We double both the number of nodes and the size of R
+ Running time remains the same
+
+--- page 19 ---
+Parallel Execution of RA Operators: 
+Partitioned Hash-Join
+ Data: R(K1,A,B), S(K2,A,B)
+ Query: R(K1,A,B)⋈S(K2,A,B)
+ Initially, both R and S are partitioned on K1 and K2
+
+
+--- page 20 ---
+Parallel Join
+
+
+--- page 21 ---
+Broadcast Join
+Why do we want to broadcast S?
+
+--- page 22 ---
+Putting it Together: Parallel Query Plan 
+Example
+ Order(oid, item, date), Line(item, …)
+ We want to find all orders from today, along with the items ordered
+
+
+--- page 23 ---
+Parallel Query Plan Example
+
+
+--- page 24 ---
+Parallel Query Plan Example
+
+
+--- page 25 ---
+Parallel Query Plan Example
+
+
+--- page 26 ---
+Why MapReduce?
+
+--- page 27 ---
+Dealing with Large-scale Data
+ Industry applications often involve large-scale datasets
+ Walmart: 2.5 petabytes of data every hour
+ How to store 1PB using 10,000 machines?
+ How to process 1PB using 10,000 machines?
+ Solution: Distributed Computation Systems
+ Challenges
+ How to distribute data?
+ Fault tolerant computing
+ How to make writing distributed programs easier?
+
+--- page 28 ---
+Motivation
+ We learned how to parallelize relational database systems
+ It seems a lot of the distributed computation steps have similar pipelines (system 
+thinking)
+ MapReduce is a programming model for such computation
+
+--- page 29 ---
+Why MapReduce?
+ Fault Tolerant
+ Failure prob. 0.1%
+ 10,000 machines?
+ Complex Analytics
+ Heterogeneous Storage Systems
+
+
+--- page 30 ---
+Hadoop/Spark
+ Distributed Systems
+ Bring computation to data
+ Make copies of data for reliability
+ Storage Infrastructure: Distributed File Systems
+ Google GFS, Hadoop HDFS
+ Programming Model
+ MapReduce
+ Spark
+
+--- page 31 ---
+Distributed File System
+ Chunk Servers/Nodes
+ Files are split into chunks (with a fixed chunk size, normally 16-64MB)
+ Replicates for each chunk (2× or 3×)
+ Replicas are maintained in different chunk servers
+ Master Node/Name Node
+ Stores metadata about where files are stored
+ May be replicated
+ APIs for file access
+ Ask master node to find chunk servers
+ Connect to chunk servers to access data
+ When some nodes fail, the system can recover data
+ Transparent to programmers (you do not need to worry about the recovery)
+
+
+--- page 32 ---
+Chunks on different machines
+ Replicates of chunks are spread across machines
+ If one machine fails, we can recover the data using other machines
+
+
+--- page 33 ---
+MapReduce
+
+--- page 34 ---
+MapReduce: the Programming Model
+ How to distribute data?
+ What part of data should be put in what machines?
+ MapReduce Model
+ Easy parallel programming
+ Management of hardware and software failures are transparent to programmers
+ Easy management of very large-scale datasets
+ Many different implementations of MapReduce
+ Hadoop, Spark, Flink …
+
+--- page 35 ---
+Typical Problems Solved by MR
+ Read a lot of data
+ Map: extract something of interest from each record
+ Shuffle and sort
+ Reduce: aggregate, summarize, filter, transform the intermediate results
+ Write the results
+
+--- page 36 ---
+MapReduce Basics
+ Foundational model is based on a distributed file system
+ Scalability and fault-tolerance
+ Map
+ Apply a user-written Map function to each input element
+ The output of the Map function is a set of key-value pairs
+ Group by key: Sort and shuffle
+ System sorts all the key-value pairs by key, and output key-(list of values) pairs
+ Reduce
+ User-written Reduce function is applied to each key-(list of value) pair
+ Performance can be tweaked based on known details of your source files and cluster 
+shape (size, total number)
+
+--- page 37 ---
+MapReduce Processing Model
+ Define mappers
+ Shuffling is automatic
+ Define reducers
+ For complex work, chain jobs together
+ Use a higher level language or DSL that does this for you
+
+
+--- page 38 ---
+Vanilla MapReduce: Word Count
+ Problem: Count the number of times each distinct word appears in the huge text files
+ Applications
+ Analyze web server logs to find popular URLs
+ Statistical machine translation: Need to count number of times every 5-word sequence occurs in 
+a large corpus of documents
+
+
+--- page 39 ---
+Word Count
+
+
+--- page 40 ---
+Relational Operators in MapReduce
+ Selection
+ Projection
+ Union
+ Intersection
+ Difference
+ Join
+
+--- page 41 ---
+Selection
+ Map process
+Input: (rowkey key, tuple g)
+Check for each tuple, if selection conditions are satisfied. 
+Emit a pair (tuple g, null)
+ Reduce process
+Input: (tuple g, values)
+For each input pair (tuple g, null), emit (tuple g, null)
+Actually Reducer is not needed
+
+--- page 42 ---
+Projection
+ Map process
+Input: (rowkey key, tuple g)
+Tuple g -> Tuple t (by projection)
+Emit(tuple t, null)
+ Reduce process
+Input: (tuple g, values)
+Pairs with same keys are grouped together
+Emit(tuple t, null) Can reducer be skipped?
+
+--- page 43 ---
+Union
+ R∪S
+ Map process
+Input: (rowkey key, tuple g)
+Emit(tuple g, null)
+ Reduce process
+Input: (tuple g, values)
+Pairs with same keys are grouped together
+Emit(tuple g, null)
+
+--- page 44 ---
+Intersection
+R∩S
+Map process
+Input: (rowkey key, tuple g)
+?
+Reduce process
+Input: (tuple g, values)
+?
+
+--- page 45 ---
+Intersection
+R∩S
+Map process
+Input: (rowkey key, tuple g)
+Emit a pair (tuple g, null)
+Reduce process
+Input: (tuple g, values)
+Emit(tuple g, null) if values.length=2
+
+--- page 46 ---
+Difference
+R-S
+Map process
+Input: (rowkey key, tuple g)
+?
+Reduce process
+Input: (tuple g, values)
+?
+
+--- page 47 ---
+Difference
+R-S
+Map process
+Input: (rowkey key, tuple g)
+Emit a pair (tuple g, setName) \\ R or S
+Reduce process
+Input: (tuple g, values)
+Emit(tuple g, null) if values.length=1 and 
+values[0]=R
+
+--- page 48 ---
+Join
+ Compute the natural join 𝑅 𝐴, 𝐵 ⋈ 𝑆(𝐵, 𝐶)
+ 𝑅 and 𝑆 are each stored in files
+ Tuples are pairs (𝑎, 𝑏) or (𝑐, 𝑑)
+𝑨 𝑩
+𝑎1 𝑏1
+𝑎2 𝑏2
+𝑎3 𝑏3
+𝑎4 𝑏4
+𝑩 𝑪
+𝑏2 𝑐1
+𝑏2 𝑐2
+𝑏3 𝑐3
+𝑏5 𝑐4
+⋈ =
+𝑨 𝑩 𝑪
+𝑎2 𝑏2 𝑐1
+𝑎2 𝑏2 𝑐2
+𝑎3 𝑏3 𝑐3
+
+--- page 49 ---
+Join
+Map process
+Input: (rowkey key, tuple g)
+?
+Reduce process
+Input: (tuple g, values)
+?
+
+--- page 50 ---
+Join
+ Map process
+ Each input tuple 𝑅 𝑎, 𝑏 , Emit(𝑏, 𝑎, 𝑅 )
+ Each input tuple S 𝑏, 𝑐 ，Emit(𝑏, 𝑐, 𝑆 )
+ Reduce process
+ Matches all pairs (𝑏, 𝑎, 𝑅 ) with all (𝑏, 𝑐, 𝑆 ) and Emit(𝑏, (𝑎, 𝑐))
+
+--- page 51 ---
+Behind the API
+ Hadoop/Spark does the following jobs (transparent to users)
+ Partitioning the input (heterogeneous) data
+ Scheduling the program’s execution across a set of machines
+ Performing the group by key step
+ Handling machine failures
+ Managing required inter-machine communication
+
+--- page 52 ---
+MapReduce v.s. SQL
+Map(k,v)
+Reduce(k,v_list)
+SELECT Map(v)
+From Table
+SELECT Reduce(v)
+From Table
+GROUP BY k
+MapReduce is a programming model rather than a DB system
+
+--- page 53 ---
+Spark
+
+--- page 54 ---
+Problems with MapReduce
+ Major limitations
+ Difficulty of programming directly in MapReduce
+ many problems aren’t easily described as map-reduce
+ Performance bottlenecks, or batch not fitting the use cases
+ Persistence to disk typically slower than in-memory work
+ Not good for iterative computations (machine learning)
+ In short, MR doesn’t compose well for large applications
+ Many times one needs to chain multiple MapReduce steps
+
+--- page 55 ---
+Spark: Data-Flow System
+ Expressive computing system, not limited to 
+MapReduce model
+ Additions to MapReduce
+ Fast data sharing
+ In-memory computation
+ Caches data for repetitive queries (suitable for 
+typical machine learning tasks)
+ General execution graphs
+ Richer functions (more than just map and reduce)
+ Compatible with Hadoop
+
+--- page 56 ---
+The Spark Community
+
+
+--- page 57 ---
+Overview of Spark
+ Open source
+ Languages supported
+ Java, Scala and Python
+ Key construct/idea: Resilient Distributed Dataset (RDD)
+ Higher-level APIs: DataFrames & Datasets
+ SQL support
+ APIs for aggregating data
+
+--- page 58 ---
+Resilient Distributed 
+Dataset (RDD)
+
+--- page 59 ---
+Resilient Distributed Dataset
+ RDD = Resilient Distributed Datasets
+ A distributed, immutable relation, together with its lineage
+ Lineage = expression that says how that relation was computed = a relational algebra 
+plan
+ Spark stores intermediate results as RDD
+ If a server crashes, its RDD in main memory is lost. However, the driver (=master node) 
+knows the lineage, and will simply recompute the lost partition of the RDD
+ RDDs can be created from Hadoop, or by transforming other RDDs
+ RDDs are best suited for applications that apply the same operation to all elements 
+of a dataset, such as calculating gradients in machine learning tasks
+
+--- page 60 ---
+Programming in Spark
+ A Spark program consists of:
+ Transformations (map, reduce, join…). Lazy
+ Actions (count, reduce, save...). Eager
+ Eager: operators are executed immediately
+ Lazy: operators are not executed immediately
+ An operator tree is constructed in memory instead
+ Similar to a relational algebra tree
+ Collections in Spark
+ RDD<T> = an RDD collection of type T
+ Partitioned, recoverable (through lineage), not nested
+ Seq<T> = a sequence
+ Local to a server, may be nested
+
+--- page 61 ---
+Example: Log Mining (in Java APIs)
+ Given a large log file hdfs://logfile.log retrieve all lines that:
+ Start with “ERROR”
+s = SparkSession.builder()...getOrCreate();
+lines = s.read().textFile(“hdfs://logfile.log”);
+errors = lines.filter(l -> l.startsWith(“ERROR”)); //I -> l.startsWith(“ERROR”) is anonymous 
+functions (lambda expressions) starting in Java 8
+errors.collect(); //JavaRDD<String> is the type of lines and errors
+
+--- page 62 ---
+Example: Log Mining (in Java APIs)
+ Given a large log file hdfs://logfile.log retrieve all lines that:
+ Start with “ERROR”
+s = SparkSession.builder()...getOrCreate();
+lines = s.read().textFile(“hdfs://logfile.log”);
+errors = lines.filter(l -> l.startsWith(“ERROR”)); //I -> l.startsWith(“ERROR”) is anonymous 
+functions (lambda expressions) starting in Java 8
+errors.collect(); //JavaRDD<String> is the type of lines and errors
+Lazy
+Eager
+
+--- page 63 ---
+MapReduce Again
+Steps in Spark resemble MapReduce:
+col.filter(p) applies in parallel the predicate p to 
+all elements x of the partitioned collection, and 
+returns collection with those x where p(x) = true
+col.map(f) applies in parallel the function f to all 
+elements x of the partitioned collection, and 
+returns a new partitioned collection
+
+--- page 64 ---
+Examples of Spark RDD Operations
+
+
+--- page 65 ---
+Task Scheduler: General DAGs
+Spark supports general task graphs (DAGs)
+• Nodes are tasks
+• Edges indicate the flow
+• Acyclic (No loops)
+• Why important? Supports fault-tolerance
+
+--- page 66 ---
+RDD Fault Recovery
+RDDs track lineage information that can be used to efficiently 
+recompute lost data
+msgs = textFile.filter(lambda s: s.startsWith(“ERROR”))
+.map(lambda s: s.split(“\t”)[2])
+HDFS File Filtered RDD Mapped RDD
+filter
+(func = startsWith(…))
+map
+(func = split(...))
+
+--- page 67 ---
+RDD Persistence / Caching
+ Variety of storage levels
+ memory_only (default), memory_and_disk, etc…
+ API Calls
+ persist(StorageLevel)
+ cache() – shorthand for persist(StorageLevel.MEMORY_ONLY)
+ Considerations
+ Read from disk vs. recompute (memory_and_disk)
+ Total memory storage size (memory_only_ser)
+ Replicate to second node for faster fault recovery (memory_only_2)
+ Think about this option if supporting a web application
+http://spark.apache.org/docs/latest/scala-programming-guide.html#rdd-
+persistence
+
+--- page 68 ---
+Spark as a Platform
+
+--- page 69 ---
+Unified Platform
+
+
+--- page 70 ---
+Spark Streaming
+ A scalable fault-tolerant streaming processing system
+ Four major aspects
+ Fast recovery from failures and stragglers
+ Better load balancing and resource usage
+ Combining of streaming data with static datasets and interactive queries
+ Native integration with advanced processing libraries (SQL, machine learning, 
+graph processing)
+
+--- page 71 ---
+Machine Learning - MLlib
+ K-Means
+ L1 and L2-regularized Linear Regression
+ L1 and L2-regularized Logistic Regression
+ Alternating Least Squares
+ Naive Bayes
+ Stochastic Gradient Descent
+ …
+** Mahout is no longer accepting MapReduce algorithm submissions in 
+lieu of Spark
+
+--- page 72 ---
+Data Sources
+ Local Files
+ file:///opt/httpd/logs/access_log
+ S3
+ Hadoop Distributed Filesystem
+ Regular files, sequence files, any other Hadoop InputFormat
+ HBase
+
+--- page 73 ---
+Deploying Spark – Cluster Manager 
+Types
+ Mesos
+ EC2
+ GCE
+ Standalone mode
+ YARN
+
+--- page 74 ---
+Supported Languages
+ Java
+ Scala
+ Python
+ Hive
+
+--- page 75 ---
+Spark SQL
+
+--- page 76 ---
+DataFrames
+ Like RDD, also an immutable distributed collection of data
+ Organized into named columns rather than individual objects
+ Just like a relation
+ Elements are untyped objects called Row’s
+ Similar API as RDDs with additional methods
+people = spark.read().textFile(…);
+ageCol = people.col(“age”);
+ageCol.plus(10); // creates a new DataFrame
+
+--- page 77 ---
+Datasets
+ Similar to DataFrames, except that elements must be typed objects
+ E.g.: Dataset<People> rather than Dataset<Row>
+ Can detect errors during compilation time
+ DataFrames are aliased as Dataset<Row>
+df.createOrReplaceTempView("people"); 
+Dataset<Row> sqlDF = spark.sql("SELECT * FROM people"); 
+sqlDF.show(); 
+// +----+-------+
+// | age| name|
+// +----+-------+
+// |null|Michael|
+// | 30| Andy|
+// | 19| Justin|
+// +----+-------+
+How to use Spark SQL: https://spark.apache.org/docs/2.2.0/sql-programming-guide.html
+
+--- page 78 ---
+Execution Steps
+Logical 
+Plan
+Physica
+l Plan
+Catalog
+Optimizer
+RDDs
+…
+Data
+Source
+API
+S Q L
+C ode
+G enerator
+D ata 
+F rames
+
+--- page 79 ---
+Summary
+ MapReduce
+ Why MapReduce
+ Examples of MapReduce
+ Spark: distributed system based on MapReduce
+ RDD
+ Spark SQL
+
+--- page 80 ---
+Readings
+ RG Chapter 22
+ MapReduce
+ https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html
+ Spark Documentation
+ https://spark.apache.org/docs/latest/

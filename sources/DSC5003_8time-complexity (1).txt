@@ -1,0 +1,219 @@
+--- page 1 ---
+DSC5003
+Intro to Time Complexity & 
+Basic Indexing Structures 
+Instructor: Yu Yang
+yuyang@cityu.edu.hk
+
+--- page 2 ---
+Whythislecture
+Most of you do not have CS background
+Help you better understand the efficiency issue of Data Store and 
+Retrieval
+Computation as an important aspect of Data Science
+Math: there exist a solution
+Statistics: data reveals the underlying mechanism
+Engineering: model real applications as data problems
+Computation: efficiently construct the solution
+Time complexity: measure of efficiency
+
+--- page 3 ---
+Outline
+Intro to Time Complexity
+Basic Data Structures
+
+--- page 4 ---
+Modern PC Architecture
+Main Memory vs I/O
+•Memory is fast, random access, small storage
+•I/O is slow, sequential access, large storage
+CPU
+•Logic/Arithmetic 
+operations (basic 
+computational step)
+•FLOPS: floating point 
+operations per second
+•CPU Frequency
+
+--- page 5 ---
+Main Memory
+Similar to Array A[i]
+
+--- page 6 ---
+Time Complexity
+Resources are limited: time, storage, etc.
+Measures how many computational steps in relation to 
+input
+As input size increases, how much impact on 
+computation time?
+Space Complexity: Similar to Time Complexity
+
+--- page 7 ---
+Big O Notation
+Input size: number of bits needed, denote by n
+Time Complexity O(f(n))
+#Steps, worst case
+#Steps≤ Cf(n)，C is a constant (finite)
+O(1) – Constant. Very Nice!
+O(log n) – Logarithmic. Nice! 
+O(n) – Linear. Good!
+O(n log n) – Log-linear. Not Bad.
+O(𝒏𝟐) – Quadratic. Getting expensive.
+O(𝒏𝟑) – Cubic. Expensive.
+O(𝟐𝒏) – Exponential. Ouch!
+O(n!) – Factorial. Holy Moly!!
+
+--- page 8 ---
+Scalability
+Enumerating all subsets of {1,2,…,200}
+How big is 2200？
+
+--- page 9 ---
+Scalability
+Enumerating all subsets of {1,2,…,200}
+How big is 2200？
+Age of universe≈4.3 × 1017 s , IBM Summit: 2 × 1017 Flops ,
+4.3×1017×2×1017 ≪1.6×1060≈2200
+
+--- page 10 ---
+O(1) Example
+public void setNum(int location, int[] A, int num)
+{
+ A[location] = num;
+}
+Remember that we have random access to A[]
+
+--- page 11 ---
+O(n) Example
+public int findMax(int[] A)
+{
+ int n = A.length;
+ int max_val = Integer.MIN_VALUE;
+ for (int i = 0; i < n; ++i)
+ {
+   if (A[i] > max_val)
+    max_val = A[i];
+ }
+ return max_val;
+}
+
+--- page 12 ---
+O(𝑛2) Example
+public void sortAsc(int[] A)
+{
+ int n = A.length;
+ for (int i = 0; i < n; ++i)
+ {
+   for(int j = i; j < n; ++j)
+   {
+    if (A[j] < A[i])
+    {
+     swap(A[i], A[j]); // tmp=A[i], A[j]=A[i], A[i]=tmp
+    }
+   } 
+ }
+} 
+
+--- page 13 ---
+Exercise: What complexity?
+public boolean isPrime(int n)
+{
+ for(int i = Math.sqrt(n); i >= 2; --i)
+ {
+  if(n % i == 0)
+   return false;
+ }
+ return true;
+} 
+
+--- page 14 ---
+Outline
+Intro to Time Complexity
+Basic Data Structures
+
+--- page 15 ---
+A First Bite: Binary Search
+Suppose array A is sorted in ascending order
+We want to find if num is in A
+low = 0, high = A.length-1
+mid = (low+high)/2
+Check if A[mid] == num
+A[mid] > num: high = mid-1
+A[mid] < num: low = mid+1
+Terminate if low > high
+O(log n)
+
+
+--- page 16 ---
+Sorted Array
+Query complexity O(log n)
+Issue: maintenance
+Insertion: O(n)   (Why?)
+Deletion: O(n)
+
+--- page 17 ---
+Heap
+A complete binary tree
+Fully filled except for 
+the bottom level
+Every node is no 
+greater/smaller than its 
+children
+Max/Min Query: O(1)
+Root deletion: O(log n)
+Insertion: O(log n)
+
+
+--- page 18 ---
+(Balanced) Binary Search Tree
+A binary tree
+|Height(left tree)-Height(right tree)|<=1
+Height?
+Left child <= node <= right child
+Query: O(log n)
+Insertion: O(log n)
+Deletion: O(log n)
+Iteration: O(n)
+Height is important 
+in tree structures!
+
+--- page 19 ---
+Random DS: Hash Table
+Hash function H: D->N
+x MOD p, p is a large prime 
+number
+May have conflicts
+Hash Table: O(n) Array of lists
+Query: O(1)
+Insertion: O(1)
+Deletion: O(1)
+All amortized complexity
+A list often is not continuous in 
+Main Memory
+X, pointer next, pointer pre
+No random access
+ 
+
+
+--- page 20 ---
+I/O Complexity of External 
+Memory Algorithms
+21
+Compared to I/Os, in-memory computation can be ignored. 
+Goal: minimizing I/Os
+
+--- page 21 ---
+Analysis of External 
+Algorithms
+22
+
+
+--- page 22 ---
+External Merge-Sort23
+
+
+--- page 23 ---
+Readings
+Any introductory book/slides/tutorial on data structures 
+& algorithm design
+Data Structures and Algorithms. Aho, Ullman & Hopcroft

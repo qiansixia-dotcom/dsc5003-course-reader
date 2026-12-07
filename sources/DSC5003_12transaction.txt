@@ -1,0 +1,815 @@
+--- page 1 ---
+Overview of 
+Transaction 
+Management
+Instructor: Yu Yang
+yuyang@cityu.edu.hk
+
+--- page 2 ---
+Why this lecture
+ A common issue in broad computing systems, not limited to DBMS
+ What if crash occurs, power goes out, etc?
+ Single user → Multiple users
+
+
+--- page 3 ---
+Outline
+ Transaction Basics
+ Definition
+ Motivation for Transaction
+ ACID Properties
+ Concurrency Control
+ Scheduling
+ Anomaly Types
+ Conflict Serializability
+
+--- page 4 ---
+Transactions: Basic Definition
+Examples:
+• Transfer money between accounts
+• Purchase a group of products
+• Register for a class (either waitlist or allocated)
+A transaction (“TXN”) is a 
+sequence of one or more 
+operations (reads or writes) 
+which reflects a single real-
+world transition.
+In real world, a TXN either 
+happened completely or 
+not at all
+
+--- page 5 ---
+Transactions in SQL
+ In “ad-hoc” SQL:
+ Default: each statement = one transaction
+ In a program, multiple statements can be grouped 
+together as a transaction:
+START TRANSACTION
+UPDATE Bank SET amount = amount – 100 
+WHERE name = ‘Don’
+UPDATE Bank SET amount = amount + 100 
+WHERE name = ‘Joe’
+COMMIT
+
+--- page 6 ---
+Motivation for Transactions
+Grouping user actions (reads & writes) into transactions helps with two 
+goals:
+1. Recovery & Durability:  Keeping the DBMS data consistent  and 
+durable in the face of crashes, aborts, system shutdowns, etc.
+2. Concurrency: Achieving better performance by parallelizing TXNs 
+without creating anomalies
+
+--- page 7 ---
+Motivation
+1. Recovery & Durability of user data is essential 
+for reliable DBMS usage
+ The DBMS may experience crashes (e.g. power outages, 
+etc.)
+ Individual TXNs may be aborted (e.g. by the user)
+Idea: Make sure that TXNs are either durably stored in full, 
+or not at all; keep log to be able to “roll-back” TXNs
+
+--- page 8 ---
+Protection against crashes/aborts
+Client 1:
+INSERT INTO SmallProduct(name, price)
+SELECT pname, price
+FROM Product
+WHERE price <= 0.99
+DELETE Product
+WHERE price <=0.99
+
+--- page 9 ---
+Protection against crashes/aborts
+Client 1:
+INSERT INTO SmallProduct(name, price)
+SELECT pname, price
+FROM Product
+WHERE price <= 0.99
+DELETE Product
+WHERE price <=0.99
+What goes wrong?
+Crash / abort!
+
+--- page 10 ---
+Client 1:
+START TRANSACTION
+INSERT INTO SmallProduct(name, price)
+SELECT pname, price
+FROM Product
+WHERE price <= 0.99
+DELETE Product
+WHERE price <=0.99
+COMMIT OR ROLLBACK
+Now we’d be fine!  
+Protection against crashes/aborts
+
+--- page 11 ---
+Motivation
+2. Concurrent execution of user programs is 
+essential for good DBMS performance.
+ Disk accesses may be frequent and slow- optimize for throughput (# of 
+TXNs), trade for latency (time for any one TXN)
+ Users should still be able to execute TXNs as if in isolation and such that 
+consistency is maintained
+Idea: Have the DBMS handle running several user 
+TXNs concurrently, in order to keep CPUs humming…
+
+--- page 12 ---
+Multiple users: single 
+statements
+Client 1: UPDATE Employee
+SET Salary = Salary + 1000
+Client 2: UPDATE Product
+SET Salary = Salary * 2
+Two managers attempt to increase employee salary concurrently-
+What could go wrong?
+
+--- page 13 ---
+Multiple users: single 
+statements
+Client 1: START TRANSACTION
+UPDATE Employee
+SET Salary = Salary + 1000
+COMMIT
+Client 2: START TRANSACTION
+UPDATE Employee 
+SET Salary = Salary * 2
+COMMIT
+Now works like a charm- we’ll see how / why later…
+
+--- page 14 ---
+Transaction Properties: ACID
+ Atomic
+ State shows either all the effects of txn, or none of them
+ Consistent
+ Txn moves from a state where integrity holds, to another 
+where integrity holds
+ Isolated
+ Effect of txns is the same as txns running one after 
+another (ie looks like batch mode)
+ Durable
+ Once a txn has committed, its effects remain in the 
+database
+ACID continues to be a source of great debate! 
+
+--- page 15 ---
+ACID: Atomic
+ TXN’s activities are atomic: all or nothing
+ Intuitively: in the real world, a transaction is something 
+that would either occur completely or not at all
+ Two possible outcomes for a TXN
+ It commits: all the changes are made
+ It aborts: no changes are made
+
+--- page 16 ---
+ACID: Consistent
+ The tables must always satisfy user-specified constraints
+ Examples:
+ Account number is unique
+ Stock amount can’t be negative
+ Sum of debits and of credits is 0
+ How consistency is achieved:
+ Programmer makes sure a txn takes a consistent state to a consistent state
+ System makes sure that the txn is atomic
+
+--- page 17 ---
+ACID: Isolated
+ A transaction executes concurrently with 
+other transactions
+ Isolation: the effect is as if each 
+transaction executes in isolation of the 
+others.
+ E.g. Should not be able to observe 
+changes from other transactions during the 
+run
+
+--- page 18 ---
+ACID: Durable
+ The effect of a TXN must continue to exist 
+(“persist”) after the TXN
+ And after the whole program has 
+terminated
+ And even if there are power failures, 
+crashes, etc.
+ And etc…
+ Means: Write data to disk
+
+--- page 19 ---
+A Note: ACID is contentious!
+ Many debates over ACID, 
+both historically and currently
+ Many newer “NoSQL” DBMSs 
+relax ACID
+ In turn, now “NewSQL” 
+reintroduces ACID 
+compliance to NoSQL-style 
+DBMSs…
+ACID is an extremely important & 
+successful paradigm, but still debated!
+
+--- page 20 ---
+Transaction Management (Big Picture)
+Storage
+Definition
+Write Read
+Transaction = A list of writes
+and reads
+For example: {Read, Read, Write}
+Two Big Problems
+1. Support multiple 
+transactions at the 
+same time
+2. Make sure the
+data stored is
+reliable
+Techniques
+1.
+Concurrency
+Control
+2.
+Database
+Recovery
+Properties
+Atomicity
+Consistency
+Isolation
+Durability
+
+--- page 21 ---
+Outline
+ Transaction Basics
+ Definition
+ Motivation for Transaction
+ ACID Properties
+ Concurrency Control
+ Scheduling
+ Anomaly types
+ Conflict serializability
+
+--- page 22 ---
+Concurrency: Isolation & 
+Consistency
+ The DBMS must handle concurrency such that…
+1. Isolation is maintained: Users must be able to execute each TXN as 
+if they were the only user
+ DBMS handles the details of interleaving various TXNs
+2. Consistency is maintained: TXNs must leave the DB in a consistent 
+state
+ DBMS handles the details of enforcing integrity constraints
+ACID
+ACID
+
+--- page 23 ---
+Example- consider two TXNs:
+T1: START TRANSACTION
+UPDATE Accounts
+SET Amt = Amt + 100
+WHERE Name = ‘A’
+UPDATE Accounts
+SET Amt = Amt - 100
+WHERE Name = ‘B’
+COMMIT
+T2: START TRANSACTION
+UPDATE Accounts
+SET Amt = Amt * 1.06
+COMMIT
+T1 transfers $100 from B’s 
+account to A’s account
+T2 credits both accounts with 
+a 6% interest payment
+
+--- page 24 ---
+Example- consider two TXNs:
+T1 transfers $100 from B’s 
+account to A’s account
+T2 credits both accounts 
+with a 6% interest payment
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Time
+We can look at the TXNs in a timeline view- serial execution:
+
+--- page 25 ---
+Example- consider two TXNs:
+T1 transfers $100 from B’s 
+account to A’s account
+T2 credits both accounts 
+with a 6% interest payment
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Time
+The TXNs could occur in either order… DBMS allows!
+
+--- page 26 ---
+Example- consider two TXNs:
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Time
+The DBMS can also interleave the TXNs
+T2 credits A’s account with 
+6% interest payment, then 
+T1 transfers $100 to A’s 
+account…
+T2 credits B’s account with 
+a 6% interest payment, 
+then T1 transfers $100 from 
+B’s account…
+
+--- page 27 ---
+Example- consider two TXNs:
+Is it correct?
+The DBMS can also interleave the TXNs
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Time
+
+--- page 28 ---
+Why Interleave TXNs?
+ Interleaving TXNs might lead to anomalous outcomes… why?
+ Several important reasons:
+ Individual TXNs might be slow- don’t want to block 
+other users during!
+ Disk access may be slow- let some TXNs use CPUs 
+while others accessing disk!
+All concern large differences in performance
+
+--- page 29 ---
+Ignore all issues?
+ At Facebook, only 0.0004% of results returned are
+inconsistent
+ But,
+
+
+--- page 30 ---
+Interleaving & Isolation
+ The DBMS has freedom to interleave TXNs
+ However, it must pick an interleaving or schedule such 
+that isolation and consistency are maintained
+ Must be as if the TXNs had executed serially!
+DBMS must pick a schedule which maintains 
+isolation & consistency
+“With great power 
+comes great 
+responsibility”
+ACID
+
+--- page 31 ---
+Scheduling examples
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+A B
+$50 $200
+A B
+$159 $106
+A B
+$159 $106
+Starting 
+Balance
+Same 
+result!
+Serial schedule T1,T2:
+Interleaved schedule 1:
+
+--- page 32 ---
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+A B
+$50 $200
+A B
+$159 $106
+A B
+$159 $112
+Starting 
+Balance
+Different 
+result 
+than 
+serial 
+T1,T2!
+Serial schedule T1,T2:
+Interleaved schedule 2:
+Scheduling examples
+
+--- page 33 ---
+T1
+T2
+A+=100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+A B
+$50 $200
+A B
+$153 $112
+A B
+$159 $112
+Starting 
+Balance
+Different 
+result than 
+serial T2,T1
+ALSO!
+Serial schedule T2,T1:
+Interleaved schedule 2:
+Scheduling examples
+
+--- page 34 ---
+Scheduling examples
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+This schedule is different than 
+any serial order! We say that it 
+is not serializable
+Interleaved schedule B:
+
+--- page 35 ---
+Scheduling Definitions
+ A serial schedule is one that does not interleave the actions of 
+different transactions
+ A serializable schedule is a schedule that is equivalent to some
+serial schedule.
+ Schedule 1 and Schedule 2 are equivalent if, for any database 
+state, the effect on DB of executing Schedule 1 is identical to the 
+effect of Schedule 2
+
+--- page 36 ---
+Serializable?
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Same as a serial schedule 
+for all possible values of 
+A, B = serializable
+Serial schedules:
+A B
+T1,T2 1.06*(A+100) 1.06*(B-100)
+T2,T1 1.06*A + 100 1.06*B - 100
+A B
+1.06*(A+100) 1.06*(B-100)
+
+--- page 37 ---
+Serializable?
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Not equivalent to any 
+serializable schedule = 
+not serializable
+Serial schedules:
+A B
+T1,T2 1.06*(A+100) 1.06*(B-100)
+T2,T1 1.06*A + 100 1.06*B - 100
+A B
+1.06*(A+100) 1.06*B - 100
+
+--- page 38 ---
+Outline
+ Transaction Basics
+ Definition
+ Motivation for Transaction
+ ACID Properties
+ Concurrency Control
+ Scheduling
+ Anomaly types
+ Conflict Serializability
+
+--- page 39 ---
+What else can go wrong with 
+interleaving?
+ Various anomalies which break isolation 
+/ serializability
+ Often referred to by name…
+ Occur because of / with certain 
+“conflicts” between interleaved TXNs
+
+--- page 40 ---
+The DBMS’s view of the schedule
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+R(A)
+R(A)
+W(A)
+W(A) R(B) W(B)
+R(B) W(B)
+Each action in the TXNs 
+reads a value from 
+global memory and then 
+writes one back to it
+Scheduling order 
+matters!
+
+--- page 41 ---
+Conflict Types
+ Thus, there are three types of conflicts:
+ Read-Write conflicts (RW)
+ Write-Read conflicts (WR) 
+ Write-Write conflicts (WW)
+Why no “RR Conflict”?
+Two actions conflict if they are part of different TXNs, involve 
+the same variable, and at least one of them is a write
+Interleaving anomalies occur with / because of these 
+conflicts between TXNs (but these conflicts can occur 
+without causing anomalies!)
+
+--- page 42 ---
+Occurring with / because of a RW conflict
+Classic Anomalies with Interleaved 
+Execution
+“Unrepeatable read”:
+T1
+T2
+R(A) R(A)
+1. T1 reads some data 
+from A
+2. T2 writes to A
+3. Then, T1 reads from A 
+again and now gets a 
+different / inconsistent 
+value
+R(A) W(A) C
+Example:
+
+--- page 43 ---
+Occurring with / because of a WR conflict
+Classic Anomalies with Interleaved 
+Execution
+“Dirty read” / Reading uncommitted data:
+T1
+T2
+W(A) A
+1. T1 writes some data to A
+2. T2 reads from A, then 
+writes back to A & 
+commits
+3. T1 then aborts- now T2’s 
+result is based on an 
+obsolete / inconsistent 
+value
+R(A) W(A) C
+Example:
+
+--- page 44 ---
+“Lost update”:
+T1
+T2
+W(A)
+1. T1 blind writes some data 
+to A
+2. T2 blind writes to A and B
+3. T1 then blind writes to B; 
+now we have T2’s value 
+for B and T1’s value for A-
+not equivalent to any 
+serial schedule!
+Example:
+W(B) C
+W(A) CW(B)
+Occurring because of a WW conflict
+Classic Anomalies with Interleaved 
+Execution
+
+--- page 45 ---
+Outline
+ Transaction Basics
+ Definition
+ Motivation for Transaction
+ ACID Properties
+ Concurrency Control
+ Scheduling
+ Anomaly Types
+ Conflict Serializability
+
+--- page 46 ---
+Schedules
+T1
+T2
+R(A) R(B)W(A) W(B)
+Serial Schedule:
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+Serializable Schedule:
+R(A) R(B)W(A) W(B)
+
+--- page 47 ---
+Conflict Serializable 
+Schedule
+All Schedules
+Serializable 
+Schedule
+Conflict 
+Serializable 
+Schedule
+Serial 
+Schedule
+
+--- page 48 ---
+Conflicts
+ Two actions conflict if all the conditions hold
+ i) they are part of different TXNs, 
+ ii) they involve the same variable, 
+ iii) at least one of them is a write
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+
+--- page 49 ---
+Exercise
+ Two actions conflict if all the conditions hold
+ i) they are part of different TXNs, 
+ ii) they involve the same variable, 
+ iii) at least one of them is a write
+Find all the other 
+conflicts
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+
+--- page 50 ---
+Exercise: Answer
+ Two actions conflict if all the conditions hold
+ i) they are part of different TXNs, 
+ ii) they involve the same variable, 
+ iii) at least one of them is a write
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+
+--- page 51 ---
+Conflict serializable 
+ Schedule S is conflict serializable if S is conflict 
+equivalent to some serial schedule
+ Two schedules are conflict equivalent if:
+ They involve the same actions of the same TXNs
+ Every pair of conflicting actions of two TXNs are ordered 
+in the same way
+
+--- page 52 ---
+Are they conflict 
+equivalent?
+ “They involve the same actions of the same TXNs” does not hold
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+NO
+
+--- page 53 ---
+Are they conflict 
+equivalent?
+ “Every pair of conflicting actions of two TXNs are ordered in 
+the same way” does not hold
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+
+--- page 54 ---
+Are they conflict 
+equivalent?
+ “Every pair of conflicting actions of two TXNs are ordered in 
+the same way” does not hold
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+NO
+
+--- page 55 ---
+Are they conflict 
+equivalent?
+ They involve the same actions of the same TXNs
+ Every pair of conflicting actions of two TXNs are ordered in the 
+same way
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+
+--- page 56 ---
+Are they conflict 
+equivalent?
+ They involve the same actions of the same TXNs
+ Every pair of conflicting actions of two TXNs are ordered in the 
+same way
+YES
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+
+--- page 57 ---
+The Conflict Graph
+ Consider a graph where the nodes are TXNs, and 
+there is an edge from Ti →Tj if any actions in Ti precede 
+and conflict with any actions in Tj
+T1 T2
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+Theorem: Schedule is conflict serializable
+if and only if its conflict graph is acyclic
+
+--- page 58 ---
+Is this schedule conflict 
+serializable ?
+1. Find all conflicts
+2. Model the schedule as a conflict graph
+3. Check whether the graph has a cycle
+ Yes → not conflict serializable
+ No → conflict serializable
+T1 T2
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+NO
+
+--- page 59 ---
+Isolation Levels
+ Transactions in SQLite are serializable 
+(https://www.sqlite.org/isolation.html)
+ Isolation Levels in SQL Server 
+(https://docs.microsoft.com/en-us/sql/t-sql/statements/set-
+transaction-isolation-level-transact-sql?view=sql-server-2017)
+ACID
+
+--- page 60 ---
+Concurrency Control 
+Algorithms
+• Locking
+ • Timestamp Ordering
+2-phase locking Multi-version concurrency control (MVCC)
+
+--- page 61 ---
+Summary
+ Transaction Basics
+ Definition
+ Motivation for Transaction
+ ACID Properties
+ Concurrency Control
+ Scheduling
+ Anomaly Types
+ Conflict Serializability
+
+--- page 62 ---
+Readings
+ RG Chapter 16, Chapter 17
+ GUW Chapter 18

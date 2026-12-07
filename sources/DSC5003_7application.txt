@@ -1,0 +1,479 @@
+--- page 1 ---
+DSC5003
+Database Application
+CityU DSC5003 1
+ RG Chapter 6, Chapter 7
+ GWU Chapter 9
+
+--- page 2 ---
+Why this lecture
+ DB designer: establishes schema
+ DB administrator: tunes systems and keeps whole things running
+ Data scientist: manipulates data to extract insights
+ Data engineer: builds a data-processing pipeline
+ DB application developer: writes programs that query and modify 
+a database
+CityU DSC5003 2
+
+--- page 3 ---
+Outline
+Database Programming
+Application Architecture
+CityU DSC5003 3
+
+--- page 4 ---
+Programming Environment
+SQL
+Program
+(C++, Java,
+Python,
+Ruby) DBMS
+database?
+CityU DSC5003 4
+
+--- page 5 ---
+Connecting to DBMS
+ define database-backed classes
+ magically maps between database rows &
+objects
+ magic is a double-edged sword
+ Fully embed into language (embedded SQL)
+ Low-level library with core database calls (DB API)
+ Stored Procedures
+ Object-relational mapping (ORM)
+ Ruby on rails, django, etc
+CityU DSC5003 5
+
+--- page 6 ---
+Embedded SQL
+ Extend host language (CPP) with SQL syntax
+Declaring Variables
+Embedded
+SQL Query
+CityU DSC5003 6
+
+--- page 7 ---
+Embedded SQL
+Hard to maintain
+• What if SQL evolves?
+• What if Compiler
+evolves?
+Host Language
++
+Embedded SQL
+preprocessor
+Host Language
++
+Functions calls
+host-language
+compiler
+Object-code
+program
+SQL Library
+CityU DSC5003 7
+
+--- page 8 ---
+What does a library need to do?
+ Single interface to possibly multiple DBMS engines
+ Connect to a database
+ Map objects between host language and DBMS
+ Manage query results
+DBMS
+Library
+Ads
+Users
+Billing
+Program
+ConnectionAPI calls CityU DSC5003 8
+
+--- page 9 ---
+ODBC and JDBC
+ODBC (Open DataBase Connectivity)
+JDBC (Java DataBase Connectivity)
+Sun developed as set of Java interfaces
+javax.sql.*
+CityU DSC5003 9
+
+--- page 10 ---
+Connections
+Create a connection
+• Allocate resources for the connection
+• Relatively expensive to set up, libraries often cache connections for
+future use
+conn = connect(dsc5003.db)
+Should close connections when done! Otherwise resource leak.
+CityU DSC5003 10
+
+--- page 11 ---
+Query Execution
+Challenges
+Type Mismatch
+What is the return type of execute()?
+How to pass data between DBMS and host 
+language?
+foo = conn.execute(“select * from
+student”)
+CityU DSC5003 11
+
+--- page 12 ---
+Type Mismatch
+SQL standard defines mappings
+between SQL and several languages
+SQL types 
+CHAR(20) 
+INTEGER 
+SMALLINT 
+REAL
+C types 
+char[20] 
+int 
+short 
+float
+Python types
+str 
+int 
+int 
+float
+CityU DSC5003 12
+
+--- page 13 ---
+Cursor
+SQL relations and results are sets of records
+What is the type of foo?
+foo = conn1.execute(“select * from student”)
+Cursor over the Result Set
+similar to an iterator interface
+Note: relations are unordered!
+Cursors have no ordering guarantees
+Use ORDER BY to ensure an orderingCityU DSC5003 13
+
+--- page 14 ---
+student1
+cursor
+Program DBMS
+student1
+student2
+student3
+student4
+student5
+student6
+student7
+student8
+student9
+student10
+student11
+CityU DSC5003 14
+
+--- page 15 ---
+student2
+cursor
+Program DBMS
+student1
+student2
+student3
+student4
+student5
+student6
+student7
+student8
+student9
+student10
+student11
+CityU DSC5003 15
+
+--- page 16 ---
+Cursor
+Cursor similar to an iterator
+ cursor = conn.execute(“SELECT * FROM student”)
+Cursor methods
+ fetchone()
+ fetchall()
+CityU DSC5003 16
+
+--- page 17 ---
+Cursor
+Cursor similar to an iterator
+CityU DSC5003 17
+
+--- page 18 ---
+SQL Injection!!
+symbol =“RHAT’ OR True --”
+SELECT * FROM stocks WHERE symbol = 'RHAT' OR True -- '
+SELECT * FROM stocks WHERE symbol = 'RHAT'' OR True -- '
+CityU DSC5003 18
+
+--- page 19 ---
+Stored Procedures
+ A stored procedure is a function / procedure written in a general-
+purpose programming language that is executed within the DBS.
+ Performs computations that cannot be expressed in SQL.
+ Procedure executed through a single SQL statement.
+ Executed in the process space of the DB server.
+ SQL standard: PSM (Persistent Stored Modules). Extends SQL by 
+basic concepts of a general-purpose programming language.
+CityU DSC5003 19
+
+--- page 20 ---
+Benefits of Stored Procedures
+ Stored procedures are modular
+ It is easier to change a stored procedure than to edit an
+embedded query
+ This makes it easier to maintain stored procedures, and to
+ Change the procedure to increase its efficiency
+ Stored procedures are registered with the DB server
+ They can be used by multiple applications and
+ Avoid tuple-at-a-time return of records through cursors
+ Separate server-side functions from client-side functions
+CityU DSC5003 20
+
+--- page 21 ---
+Stored Procedures: Examples
+CREATE PROCEDURE ShowNumReservations
+SELECT S.sid, S.sname, COUNT(*)
+FROM Sailors S, Reserves R
+WHERE S.sid = R.sid
+GROUP BY S.sid, S.sname
+Stored procedures can have parameters:
+ Three different modes: IN, OUT, INOUT
+CREATE PROCEDURE IncreaseRating(
+IN sailor_sid INTEGER, IN increase INTEGER)
+UPDATE Sailors
+SET rating = rating + increase 
+WHERE sid = sailor_sid
+CityU DSC5003 21
+
+--- page 22 ---
+Stored Procedures: Examples 
+(Contd.)
+Stored procedure do not have to be written in SQL:
+CREATE PROCEDURE TopSailors(
+IN num INTEGER)
+LANGUAGE JAVA
+EXTERNAL NAME “file:///c:/storedProcs/rank.jar”
+CityU DSC5003 22
+
+--- page 23 ---
+Main SQL/PSM Constructs (Contd.)
+ Local variables (DECLARE)
+ RETURN values for FUNCTION
+ Assign variables with SET
+ Branches and loops:
+ IF (condition) THEN statements;
+ELSEIF (condition) statements;
+… ELSE statements; END IF;
+ LOOP statements; END LOOP
+ Queries can be parts of expressions
+ Can use cursors without “EXEC SQL”
+CityU DSC5003 23
+
+--- page 24 ---
+Calling Stored Procedures
+EXEC SQL BEGIN DECLARE SECTION
+Int sid;
+Int rating;
+EXEC SQL END DECLARE SECTION
+// now increase the rating of this sailor
+EXEC SQL CALL IncreaseRating(:sid,:rating);
+CityU DSC5003 24
+
+--- page 25 ---
+SQL/PSM
+Most DBMSs allow users to write stored procedures in a
+simple, general-purpose language (close to SQL) →
+SQL/PSM standard is a representative
+Declare a stored procedure:
+CREATE PROCEDURE name(p1, p2,…, pn)
+local variable declarations
+procedure code;
+Declare a function:
+CREATE FUNCTION name (p1,…, pn) RETURNS
+sqlDataType
+local variable declarations
+function code;
+CityU DSC5003 25
+
+--- page 26 ---
+Main SQL/PSM Constructs
+CREATE FUNCTION rate Sailor 
+(IN sailorId INTEGER)
+RETURNS INTEGER
+DECLARE rating INTEGER 
+DECLARE numRes INTEGER
+SET numRes = (SELECT COUNT(*)
+FROM Reserves R
+WHERE R.sid = sailorId)
+IF (numRes > 10) THEN rating =1;
+ELSE rating = 0;
+END IF;
+RETURN rating;
+CityU DSC5003 26
+
+--- page 27 ---
+SQL Server Version
+CREATE FUNCTION rateSailor (@sailorId INT) 
+RETURNS INT
+AS 
+BEGIN
+DECLARE @numRes INT
+DECLARE @rating INT
+SET @numRes = (SELECT COUNT(*)
+FROM Reserves R 
+WHERE R.sid = @sailorId)
+IF @numRes > 10 
+SET @rating = 1
+ELSE
+SET @rating = 0 
+RETURN @rating
+END 
+GO;
+SELECT dbo.rateSailor(22); go
+CityU DSC5003 27
+
+--- page 28 ---
+Outline
+Database Programming
+Application Architecture
+CityU DSC5003 28
+
+--- page 29 ---
+Application Architectures
+Single tier
+How things used to be…
+Two tier
+Client-server architecture
+Three tier (and multi-tier)
+Used for many web systems
+Very scalable
+CityU DSC5003 29
+
+--- page 30 ---
+Single Tier Architecture
+Historically, data intensive 
+applications ran on a single tier which
+contained
+The DBMS,
+Application logic and business rules, and
+User interface
+CityU DSC5003 30
+
+--- page 31 ---
+Two-Tier Architecture
+ Client/ server architecture
+The server implements the business logic and data 
+management
+ Separate presentation from the rest of the 
+application
+Application
+Logic
+Client
+Client
+DBMS
+CityU DSC5003 31
+
+--- page 32 ---
+Presentation Layer
+ Responsible for handling the user's interaction with the middle tier
+ One application may have multiple versions that correspond to
+different interfaces
+ Web browsers, mobile phones,…
+ Style sheets can assist in controlling versions
+CityU DSC5003 32
+
+--- page 33 ---
+DBMS
+Three-Tier Architecture
+Separate presentation from the rest of the
+application
+Separate the application logic from the data
+management
+Client
+…networknetwork
+Client
+Presentatio
+n Layer
+Middle 
+Layer
+Data 
+Manageme
+nt Layer
+Application 
+Logic
+CityU DSC5003 33
+
+--- page 34 ---
+Business logic Layer
+ The middle layer is responsible for running the
+business logic of the application which controls
+What data is required before an action is performed
+The control flow of multi-stage actions
+Access to the database layer
+ Multi-stage actions performed by the middle
+tier may require database access
+But will not usually make permanent changes until the 
+end of the process
+e.g. adding items to a shopping basket in an Internet
+shopping site CityU DSC5003 34
+
+--- page 35 ---
+Data Management Layer
+ The data management tier contains one, or
+more databases
+Which may be running on different DBMSs
+ Data needs to be exchanged between the 
+middle tier and the database servers
+This task is not required if a single data source is used
+but,
+May be required if multiple data sources are to be
+integrated
+ XML is a language which can be used as a data 
+exchange format between database servers and the 
+middle tier
+CityU DSC5003 35
+
+--- page 36 ---
+Example: Airline reservations
+Consider the three tiers in a system for airline
+reservations
+Database System
+Airline info, available seats, customer info, etc.
+Application Server
+Logic to make reservations, cancel reservations,
+add new airlines, etc.
+Client Program
+Log in different users, display forms and human-
+readable output
+CityU DSC5003 36
+
+--- page 37 ---
+Example: Course Enrollment
+ Student enrollment system tiers
+ Database System
+Student information, course information, instructor
+information, course availability, pre-requisites, etc.
+ Application Server
+Logic to add a course, drop a course, create a
+new course, etc.
+ Client Program
+Log in different users (students, staff, faculty),
+display forms and human-readable output
+CityU DSC5003 37
+
+--- page 38 ---
+3 Tier Architecture and the
+Web
+ In the domain of web applications three tier architecture usually refers
+to
+ Web server
+ Application server
+ Database server
+HTTP
+CityU DSC5003 38
+
+--- page 39 ---
+Summary
+Database Programming
+Embedded SQL
+DB API
+Application Architecture
+Three Tier Architecture
+CityU DSC5003 39

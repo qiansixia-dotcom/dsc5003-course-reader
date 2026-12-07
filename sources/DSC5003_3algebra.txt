@@ -1,0 +1,1068 @@
+--- page 1 ---
+DSC5003
+Relational Algebra
+CityU DSC5003 1
+RG Chapter 4.1,4.2
+GUW Chapter 2.4
+
+--- page 2 ---
+Relational Query Languages
+ Query languages: Allow manipulation and retrieval of data from a database.
+ Relational model supports simple, powerful QLs:
+ Strong formal foundation based on algebra/logic.
+ Allows for much optimization.
+ A query language is not a general purpose programming language
+ They are not Turing complete, and
+ Are not intended for complex calculations
+CityU DSC5003 2
+
+--- page 3 ---
+Formal Relational Query Languages
+ Two mathematical Query Languages form the basis for “real” languages
+(e.g. SQL), and for implementation:
+ Relational Algebra: More operational, very useful for representing execution
+plans.
+ Relational Calculus: Lets users describe what they want, rather than how to
+compute it. (Non-operational, declarative.) Not covered in course.
+ Understanding formal query languages is important for understanding
+ The origins of SQL
+ Query processing and optimization
+CityU DSC5003 3
+
+--- page 4 ---
+Procedural vs. Non-procedural
+ A procedural query consists of a series of operations
+ Which describe a step-by-step process for calculating the
+answer
+ e.g. giving precise directions on how to get somewhere
+"…, turn left at the blue sign, drive for 1.5 miles, turn right at the
+cat, then left again at the red tower,…"
+ A non-procedural (or declarative) query describes
+what output is desired, and not how to compute it
+ e.g. giving the address someone is to go to
+"go to the HSBC bank at 15th"
+CityU DSC5003 4
+
+--- page 5 ---
+Preliminaries
+ A query is applied to relation instances, and the result of a query is also a 
+relation instance.
+ Schemas of input relations for a query are fixed
+ The schema for the result of a given query is also fixed! Determined by definition 
+of query language constructs.
+CityU DSC5003 5
+
+--- page 6 ---
+Preliminaries
+ Fields in an instance can be referred to either by position or
+by name
+ Positional vs. named-attribute notation:
+ Positional notation
+ Ex: Sailor(1,2,3,4)
+ easier for formal definitions
+ Named-attribute notation
+ Ex: Sailor(sid, sname, rating,age)
+ more readable
+CityU DSC5003 6
+
+--- page 7 ---
+Relational Algebra
+CityU DSC5003 7
+
+--- page 8 ---
+Algebra
+ In math, algebraic operations like +, -, x, /.
+ Operate on numbers: input are numbers, output are numbers.
+ Can also do Boolean algebra on sets, using union, intersect, difference.
+ Focus on algebraic identities, e.g.
+ x (y+z) = xy + xz.
+ (Relational algebra lies between propositional and 1st-order logic.)
+3
+7
+4
+CityU DSC5003 8
+
+--- page 9 ---
+Relational Algebra
+ Every operator takes one or two relation instances
+ A relational algebra expression is recursively defined to be a relation
+ Result is also a relation
+ Can apply operator to
+ Relation from database
+ Relation as a result of another operator
+CityU DSC5003 9
+
+--- page 10 ---
+Relational Algebra Operations
+ Basic operations:
+ Selection () Selects a subset of rows from relation.
+ Projection ( ) Selects a subset of columns from relation.
+ Cross-product () Allows us to combine two relations.
+ Set-difference (−) Tuples in reln. 1, but not in reln. 2.
+ Union ( ) Tuples in reln. 1 and in reln. 2.
+ Additional derived operations:
+ Intersection, join, division, renaming.
+Not essential, but very useful.
+ Since each operation returns a relation, operations can be composed!
+CityU DSC5003 10
+
+--- page 11 ---
+Example Instances
+ “Sailors” and 
+“Reserves” relations
+for our examples.
+ We’ll use positional 
+or named field 
+notation.
+ Assume that names
+of fields in query 
+results are inherited 
+from names of fields 
+in query input 
+relations.
+R1
+S1
+S2
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid sname rating age
+28 yuppy 9 35.0
+31 lubber 8 55.5
+44 guppy 5 35.0
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+CityU DSC5003 11
+
+--- page 12 ---
+Projection
+ The projection operator,
+(pi), specifies the columns to 
+be retained from the input 
+relation
+ A selection has the form:
+ columns(relation)
+ Where columns is a comma
+separated list of column names
+ The list contains the names of
+the columns to be retained in
+the result relation
+ sname,rating(S2)
+age
+35.0
+55.5
+age(S2)
+sname rating
+yuppy 9
+lubber 8
+guppy 5
+rusty 10
+CityU DSC5003 12
+
+--- page 13 ---
+More Projection Example
+age(Customer)
+fname,lname(Customer)
+Customer
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+fname lname
+Buffy Summers
+Xander Harris
+Cordelia Chase
+Rupert Giles
+Dawn Summers
+age
+23
+24
+47
+17
+CityU DSC5003 13
+
+--- page 14 ---
+Selection
+ The selection operator,
+(sigma), specifies the rows to 
+be retained from the input 
+relation
+ A selection has the form:
+condition(relation), where condition is a Boolean 
+expression
+ Terms in the condition are 
+comparisons between two 
+fields (or a field and a 
+constant)
+ Using one of the comparison 
+operators:,,=,,,
+ Terms may be connected by
+(and), or (or),
+ Terms may be negated using
+ (not)
+ rating8(S2)
+ sname,rating rating8 S( ( 2))
+sid sname rating age
+28
+58
+yuppy 
+rusty
+9
+10
+35.0
+35.0
+sname rating
+yuppy 
+rusty
+9
+10
+CityU DSC5003 14
+
+--- page 15 ---
+More Selection Example
+age > 23(Customer)
+Customer
+lname = "Summers"(Customer)
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+sin fname lname age
+333 Cordelia Chase 24
+444 Rupert Giles 47
+sin fname lname age
+111 Buffy Summers 23
+555 Dawn Summers 17
+CityU DSC5003 15
+
+--- page 16 ---
+intermediate relation
+Selection and Projection
+sin, fname(age > 18  lname = "Summers"(Customer))
+Customer
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+sin fname
+111 Buffy
+sin fname lname age
+111 Buffy Summers 23
+CityU DSC5003 16
+
+--- page 17 ---
+Selection and Projection Notes
+Selection and projection eliminate duplicates
+Because relations are sets
+In practice (SQL), duplicate elimination is expensive, 
+therefore it is only done when explicitly requested
+Both operations require one input relation
+The schema of the result of a selection is the same
+as the schema of the input relation
+The schema of the result of a projection contains
+just those attributes in the projection list
+CityU DSC5003 17
+
+--- page 18 ---
+Set Operations
+ Relational algebra includes the standard set 
+operations:
+ Union,
+ Intersection,
+ Set Difference,−
+ Cartesian product (Cross product),
+ All relational algebra operations can be
+implemented using these five basic operations:
+ Selection, projection, union, set difference and Cartesian 
+product
+These are all binary 
+operators
+CityU DSC5003 18
+
+--- page 19 ---
+Set Operations Review
+A B ={(1,1),(1,2),(1,5),(1,6),(3,1),(3,2),(3,5), (3,6),(6,1),(6,2),(6,5),(6,6)}
+* not strictly true, as pairs are ordered
+A = {1, 3, 6} B = {1, 2, 5, 6}
+Union () A  B  B  A A  B = {1, 2, 3, 5, 6}
+Intersection() A  B  B  A A  B = {1, 6}
+Set Difference(−) A − B  B − A A − B = {3} B − A = {2, 5}
+Cartesian Product () A  B  B  A*
+CityU DSC5003 19
+
+--- page 20 ---
+Example Instances
+ “Sailors” and 
+“Reserves” relations for 
+our examples.
+ We’ll use positional or
+named field notation.
+ Assume that names of
+fields in query results 
+are inherited from
+names of fields in query 
+input relations.
+R1
+S1
+S2
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid sname rating age
+28 yuppy 9 35.0
+31 lubber 8 55.5
+44 guppy 5 35.0
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+CityU DSC5003 20
+
+--- page 21 ---
+Union, Intersection, Set-Difference
+ All these operations 
+take two input relations, 
+which must be union-
+compatible:
+ Same number of fields.
+ Corresponding fields have the 
+same type.
+ What is the schema of
+result?
+S1S2
+S1S2S1− S2
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+44 guppy 5 35.0
+28 yuppy 9 35.0
+sid sname rating age
+31
+58
+lubber 
+rusty
+8
+10
+55.5
+35.0
+sid sname rating age
+22 dustin 7 45.0
+CityU DSC5003 21
+
+--- page 22 ---
+Exercise on Union
+Blue blocks (BB)
+Stacked(S)
+1. Which tables are union-
+compatible?
+2. What is the result of the 
+possible unions?
+Yellow blocks(YB)
+Num
+ber
+shape holes
+1 round 2
+2 square 4
+3 rectangle 8
+Num 
+ber
+shape holes
+4 round 2
+5 square 4
+6 rectangle 8
+bottom top
+4 2
+4 6
+6 2
+CityU DSC5003 22
+
+--- page 23 ---
+More Union Compatible Relations
+Intersection of the Employee and Customer relations
+The two relations are not union 
+compatible as age is an INTEGER and 
+salary is a REAL
+Customer Employee
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+sin fname lname salary
+208 Clark Kent 80000.55
+111 Buffy Summers 22000.78
+412 Carol Danvers 64000.00
+CityU DSC5003 23
+
+--- page 24 ---
+However we can carry out some preliminary operations to make the
+relations union compatible:
+More Union Compatible Relations
+sin, fname, lname(Customer)sin, fname, lname(Employee)
+Intersection of the Employee and Customer relations
+The two relations are not union 
+compatible as age is an INTEGER and 
+salary is a REAL
+Customer Employee
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+sin fname lname salary
+208 Clark Kent 80000.55
+111 Buffy Summers 22000.78
+412 Carol Danvers 64000.00
+CityU DSC5003 24
+
+--- page 25 ---
+More Union Example
+R S
+Returns all records in either relation (or both)
+R
+S
+sin fname lname
+111 Buffy Summers
+222 Xander Harris
+333 Cordelia Chase
+444 Rupert Giles
+555 Dawn Summers
+208 Clark Kent
+412 Carol Danverssin fname lname
+208 Clark Kent
+111 Buffy Summers
+412 Carol Danvers
+sin fname lname
+111 Buffy Summers
+222 Xander Harris
+333 Cordelia Chase
+444 Rupert Giles
+555 Dawn Summers
+CityU DSC5003 25
+
+--- page 26 ---
+More Intersection Example
+R S
+Only returns records that are in both
+relations
+R
+S
+sin fname lname
+111 Buffy Summers
+sin fname lname
+208 Clark Kent
+111 Buffy Summers
+412 Carol Danvers
+sin fname lname
+111 Buffy Summers
+222 Xander Harris
+333 Cordelia Chase
+444 Rupert Giles
+555 Dawn Summers
+CityU DSC5003 26
+
+--- page 27 ---
+More Set Difference Example
+R− S
+R− S returns all records in R that are not in S
+S− R
+R
+S
+sin fname lname
+222 Xander Harris
+333 Cordelia Chase
+444 Rupert Giles
+555 Dawn Summers
+sin fname lname
+208 Clark Kent
+111 Buffy Summers
+412 Carol Danvers
+sin fname lname
+111 Buffy Summers
+222 Xander Harris
+333 Cordelia Chase
+444 Rupert Giles
+555 Dawn Summers
+sin fname lname
+208 Clark Kent
+412 Carol Danvers
+CityU DSC5003 27
+
+--- page 28 ---
+Cartesian (Cross) Product
+The schema of the result of R S has one attribute
+for each attribute of the input relations
+All of the fields of R, followed by all of the fields of S
+Names are inherited if possible (i.e. if not duplicated)
+If two field names are the same，a naming conflict occurs and
+the affected columns are referred to by position
+The result relation contains one record for each
+pair of records r R, s S
+Each record in R is paired with each record in S
+If R contains m records, and S contains n records, the result 
+relation will contain m * n records
+CityU DSC5003 28
+
+--- page 29 ---
+Example Instances
+ “Sailors” and 
+“Reserves” relations for 
+our examples.
+ We’ll use positional or
+named field notation.
+ Assume that names of
+fields in query results 
+are inherited from
+names of fields in 
+query input relations.
+R1
+S1
+S2
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid sname rating age
+28 yuppy 9 35.0
+31 lubber 8 55.5
+44 guppy 5 35.0
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+CityU DSC5003 29
+
+--- page 30 ---
+Cross-Product
+ Each row of S1 is paired with each row of R1.
+ Result schema has one field per field of S1 and R1, with field names inherited if 
+possible.
+ Conflict: Both S1 and R1 have a field called sid.
+ (C(1→ sid1,5→ sid2), S1 R1)▪ Renaming operator:
+(sid) sname rating age (sid) bid day
+22 dustin 7 45.0 22 101 10/10/96
+22 dustin 7 45.0 58 103 11/12/96
+31 lubber 8 55.5 22 101 10/10/96
+31 lubber 8 55.5 58 103 11/12/96
+58 rusty 10 35.0 22 101 10/10/96
+58 rusty 10 35.0 58 103 11/12/96
+CityU DSC5003 30
+
+--- page 31 ---
+Renaming
+ It is sometimes useful to assign names to the results of a relational 
+algebra query
+ The rename operator, (rho) allows a relational algebra expression to be 
+renamed
+ x(E) names the result of the expression, or
+ x(A1,A2,…,An)(E) names the result of the expression, and its attributes
+ For example, find the account with the largest balance
+CityU DSC5003 31
+
+--- page 32 ---
+Largest Balance
+ To find the largest balance first find accounts which 
+are less than some other account
+ By performing a comparison on the Cartesian product of 
+the account table with itself
+The Account relation is referred to twice so with no renaming
+we have an ambiguous expression:
+account.balance account.balance (Account× Account)
+ So rename one version of the Account relation
+account.balance d.balance (Account×d (Account))
+ Then use set difference to find the largest balance
+CityU DSC5003 32
+
+--- page 33 ---
+Exercise on Cross-Product
+Blue blocks (BB)
+Stacked(S)
+1. Write down 2 tuples in
+BB x S.
+2. What is the cardinality 
+of BB x S?
+Num
+ber
+shape holes
+1 round 2
+2 square 4
+3 rectangle 8
+Num 
+ber
+shape holes
+4 round 2
+5 square 4
+6 rectangle 8
+bottom top
+4 2
+4 6
+6 2
+CityU DSC5003 33
+
+--- page 34 ---
+Joins
+ It is often useful to simplify some queries that
+require a Cartesian product
+ There is often a natural way to join two relations
+ e.g., finding data about customers and their accounts
+Assume Account has a foreign key, that references Customer
+ Get the Cartesian product of Account and Customer
+Select the tuples where the primary key of Customer equals the
+foreign key attribute in Account
+CityU DSC5003 34
+
+--- page 35 ---
+Example Instances
+ “Sailors” and 
+“Reserves” relations for 
+our examples.
+ We’ll use positional or
+named field notation.
+ Assume that names of
+fields in query results 
+are inherited from 
+names of fields in 
+query input relations.
+R1
+S1
+S2
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid sname rating age
+28 yuppy 9 35.0
+31 lubber 8 55.5
+44 guppy 5 35.0
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+CityU DSC5003 35
+
+--- page 36 ---
+Joins (cont.)
+ Condition Join:
+S1 S1.sidR1.sid R1
+ Result schema same as that of cross-product.
+ Fewer tuples than cross-product, might be able to compute 
+more efficiently. How?
+ Sometimes called a theta-join.
+R  c S =  c (R S)
+(sid) sname rating age (sid) bid day
+22 dustin 7 45.0 58 103 11/12/96
+31 lubber 8 55.5 58 103 11/12/96
+CityU DSC5003 36
+
+--- page 37 ---
+Exercise on Join
+Blue blocks (BB) Yellow blocks(YB)
+BB BB.holesYB.holesYB
+Write down 2 tuples in this join.
+Num
+ber
+shape holes
+1 round 2
+2 square 4
+3 rectangle 8
+Num 
+ber
+shape holes
+4 round 2
+5 square 4
+6 rectangle 8
+CityU DSC5003 37
+
+--- page 38 ---
+Joins (cont.)
+ Equi-Join: A special case of condition join where the condition c contains
+only equalities.
+ Result schema similar to cross-product, but only one copy of fields for which 
+equality is specified.
+ Natural Join: Equi-join on all common fields.
+Without specified condition
+means the natural join of A and B.
+S1
+ R.sid=S.sid R1
+A B
+sid sname rating age bid day
+22 dustin 7 45.0 101 10/10/96
+58 rusty 10 35.0 103 11/12/96
+CityU DSC5003 38
+
+--- page 39 ---
+Example for Natural Join
+Blue blocks (BB) Yellow blocks(YB)
+What is the natural join of BB and YB?
+Num
+ber
+shape holes
+1 round 2
+2 square 4
+3 rectangle 8
+shape holes
+round 2
+square 4
+rectangle 8
+CityU DSC5003 39
+
+--- page 40 ---
+More Natural Join Example
+Customer Employee
+Customer Employee
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+sin fname lname salary
+208 Clark Kent 80000.55
+111 Buffy Summers 22000.78
+396 Dawn Allen 41000.21
+412 Carol Danvers 64000.00
+sin fname lname age salary
+111 Buffy Summers 23 22000.78
+CityU DSC5003 40
+
+--- page 41 ---
+More Theta Join Example
+Customer Customer.sin < Employee.sin Employee
+Customer Employee
+sin fname lname age
+111 Buffy Summers 23
+222 Xander Harris 23
+333 Cordelia Chase 24
+444 Rupert Giles 47
+555 Dawn Summers 17
+sin fname lname salary
+208 Clark Kent 80000.55
+111 Buffy Summers 22000.78
+412 Carol Danvers 64000.00
+1 2 3 age 5 6 7 salary
+111 Buffy Summers 23 208 Clark Kent 80000
+111 Buffy Summers 23 412 Carol Danvers 64000
+222 Xander Harris 23 412 Carol Danvers 64000
+333 Cordelia Chase 17 412 Carol Danvers 64000
+CityU DSC5003 41
+
+--- page 42 ---
+Complex Exercises
+ “Sailors” and 
+“Reserves” relations 
+for our examples.
+ We’ll use positional 
+or named field 
+notation.
+ Assume that names of
+fields in query results 
+are inherited from
+names of fields in 
+query input relations.
+Reserves
+Sailors
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+CityU DSC5003 42
+
+--- page 43 ---
+Find names of sailors who’ve 
+reserved boat #103
+Reserves Sailors
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+CityU DSC5003 43
+
+--- page 44 ---
+Find names of sailors who’ve 
+reserved boat #103
+ Solution 1:
+ Solution 2:
+ Solution 3:
+ sname(( bid=103Reserves)  Sailors)
+ (Temp1,  bid=103 Reserves)
+ (Temp2, Temp1  Sailors)
+ sname (Temp2)
+ sname( bid=103(Reserves Sailors))
+CityU DSC5003 44
+
+--- page 45 ---
+Exercise: Find names of sailors 
+who’ve reserved a red boat
+Reserves Sailors
+Boats
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+bid color
+101 red
+102 green
+103 green
+CityU DSC5003 45
+
+--- page 46 ---
+Exercise: Find names of sailors who’ve
+reserved a red boat
+ Information about boat color only available in Boats; so need
+an extra join:
+ sname(( color=' red ' Boats)  Reserves  Sailors)
+CityU DSC5003 46
+
+--- page 47 ---
+Exercise: Find names of sailors who’ve
+reserved a red boat
+ Information about boat color only available in Boats; so need
+an extra join:
+ sname(( color=' red ' Boats)  Reserves  Sailors)
+ A more efficient solution:
+ sname( sid((bid color=' red ' Boats)  Res) Sailors)
+A query optimizer can find this, given the first solution!
+CityU DSC5003 47
+
+--- page 48 ---
+Find sailors who’ve reserved a red or 
+a green boat
+Reserves Sailors
+Boats
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+bid color
+101 red
+102 green
+103 green
+CityU DSC5003 48
+
+--- page 49 ---
+Find sailors who’ve reserved a red
+or a green boat
+ Can identify all red or green boats, then find sailors who have reserved
+one of these boats:
+ (Tempboats, ( color=' red '  color=' green ' Boats))
+ sname(Tempboats Reserves Sailors)
+CityU DSC5003 49
+
+--- page 50 ---
+Find sailors who’ve reserved a red
+or a green boat
+ Can identify all red or green boats, then find sailors who have reserved
+one of these boats:
+ (Tempboats, ( color=' red '  color=' green ' Boats))
+ sname(Tempboats Reserves Sailors)
+ Can also define Tempboats using union! (How?)
+ What happens if is replaced by in this query?
+CityU DSC5003 50
+
+--- page 51 ---
+Find sailors who’ve reserved a red 
+and a green boat
+Reserves Sailors
+Boats
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+bid color
+101 red
+102 green
+103 green
+CityU DSC5003 51
+
+--- page 52 ---
+Exercise: Find sailors who’ve
+reserved a red and a green boat
+ Previous approach won’t work! Must identify sailors who’ve reserved 
+red boats, sailors who’ve reserved green boats, then find the intersection
+(note that sid is a key for Sailors):
+CityU DSC5003 52
+
+--- page 53 ---
+Exercise: Find sailors who’ve
+reserved a red and a green boat
+ Previous approach won’t work! Must identify sailors who’ve reserved 
+red boats, sailors who’ve reserved green boats, then find the intersection
+(note that sid is a key for Sailors):
+ (Tempred, sid ((color=' red ' Boats) Reserves))
+ (Tempgreen, sid((color=' green' Boats) Reserves))
+ sname((Tempred Tempgreen)  Sailors)
+CityU DSC5003 53
+
+--- page 54 ---
+Division
+Division is useful for queries which return
+records associated with all of the records in some
+subset
+Find people who like all types of music
+Country and Western
+Find tourists who have visited all of the provinces in
+Canada
+This operator is always implemented in DBMSs
+But it can be expressed in terms of the basic set
+operators
+Implementing a division query in SQL is a fun exercise
+CityU DSC5003 54
+
+--- page 55 ---
+Examples of Division A/B
+pno
+p2
+sno
+s1
+A
+B1
+B2
+B3
+A/B1 A/B2 A/B3
+sno pno
+s1 p1
+s1 p2
+s1 p3
+s1 p4
+s2 p1
+s2 p2
+s3 p2
+s4 p2
+s4 p4
+pno
+p2
+p4
+pno
+p1
+p2
+p4
+sno
+s1
+s2
+s3
+s4
+sno
+s1
+s4
+CityU DSC5003 55
+
+--- page 56 ---
+Find the names of sailors who’ve 
+reserved all boats
+Reserves Sailors
+Boats
+sid sname rating age
+22 dustin 7 45.0
+31 lubber 8 55.5
+58 rusty 10 35.0
+sid bid day
+22
+58
+101
+103
+10/10/96
+11/12/96
+bid color
+101 red
+102 green
+103 green
+CityU DSC5003 56
+
+--- page 57 ---
+Find the names of sailors who’ve 
+reserved all boats
+ Uses division; schemas of the input relations to / must be carefully
+chosen:
+ (Tempsids, ( sid,bidReserves) / ( bid Boats))
+ sname (Tempsids  Sailors)
+CityU DSC5003 57
+
+--- page 58 ---
+Find the names of sailors who’ve 
+reserved all boats
+ Uses division; schemas of the input relations to / must be carefully
+chosen:
+ (Tempsids, ( sid,bidReserves) / ( bid Boats))
+ sname (Tempsids  Sailors)
+ To find sailors who have reserved all red boats:
+CityU DSC5003 58
+
+
+--- page 59 ---
+Summary
+ Relational algebra is a procedural language that is
+used as the internal representation of SQL
+ There are five basic operators: selection, projection, 
+cross-product, union and set difference
+ Additional operators are defined in terms of the basic
+operators: intersection, join, and division
+ There are often several equivalent ways to express a 
+relational algebra
+ These equivalencies are exploited by query optimizers to
+re-order the operations in a relational algebra expression
+(choose the most efficient one)
+CityU DSC5003 59

@@ -1,0 +1,47 @@
+.original-reader-grid{grid-template-columns:140px minmax(0,1fr)}
+.original-reader-grid .toc button{display:flex;flex-wrap:wrap;padding:8px;margin-bottom:9px}
+.page-thumbnail{width:100%;height:auto;display:block;border:1px solid #cdd7c4;box-shadow:0 2px 5px #21351b12;background:white;margin-bottom:4px}
+.original-reader-grid .toc button span:last-child{font-size:10px;width:calc(100% - 30px);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.original-reader-grid>.context{grid-column:2;position:static;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.original-reader-grid>.context>.context-card:last-child{grid-column:1/-1}
+.original-bilingual{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:visible;align-items:start}
+.reader-navigation{flex-wrap:wrap}
+.reader-layout-controls{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+.reader-layout-controls button{font-size:12px;padding:5px 9px}
+.reader-layout-controls button[aria-pressed="true"]{background:var(--forest);color:white}
+.original-bilingual .column-label{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;letter-spacing:0;font-size:12px}
+.original-bilingual .column-label span{font-weight:400}
+.chinese-column{min-width:0;overflow-wrap:anywhere}
+.chinese-translation h3,.plain-explanation h3{margin:0 0 14px;font-size:16px}
+.plain-explanation{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.original-bilingual.stacked-reading{grid-template-columns:minmax(0,1fr)}
+.original-bilingual.stacked-reading .column+.column{border-left:0;border-top:1px solid var(--line);max-height:none}
+.original-bilingual .original-column{padding:16px 12px;min-width:0}
+.original-bilingual .column+.column{padding:20px;max-height:950px;overflow:auto;border-radius:0 12px 12px 0}
+.pdf-toolbar,.pdf-footer{display:flex;align-items:center;gap:4px;background:#e5e9e2;border:1px solid #d2d9cc;padding:5px 7px;font-size:11px;color:#52644c}
+.pdf-toolbar{border-radius:7px 7px 0 0;flex-wrap:wrap}
+.pdf-toolbar button,.pdf-footer button{padding:5px 7px;font-size:11px}
+.pdf-page{font-size:11px;font-weight:600}
+.pdf-footer{border-radius:0 0 7px 7px;flex-wrap:wrap}
+.pdf-footer input{width:55px;padding:3px 4px;font-size:11px}
+.original-viewport{width:100%;overflow:auto;max-height:750px;background:#d6d9d4;padding:0;min-height:160px;border:1px solid #d1d5ce;border-top:0;border-bottom:0;line-height:0}
+.original-page-image{display:block;width:100%;height:auto;max-width:none;cursor:zoom-in;background:white}
+.original-page-image.zoomed{width:auto}
+.visual-caption{font-size:10px;color:#7b8875;line-height:1.7;margin:9px 3px}
+.visual-loading{padding:35px 22px;background:#ebeee8;border:1px solid #d3dccb;border-radius:8px;text-align:center;font-size:13px;min-height:230px;display:flex;align-items:center;flex-direction:column;justify-content:center;color:#62745b}
+.visual-loading strong{color:#304d35;font-size:15px}
+.visual-loading p{max-width:460px}
+.extracted-details{margin-top:22px;border:1px solid #e1e6d9;padding:12px;border-radius:7px;background:#fafbf6}
+.extracted-details summary{font-size:12px;color:#5d7353;line-height:1.8}
+.extracted-details[open] summary{margin-bottom:15px}
+.original-dialog{max-width:98vw;width:max-content;padding:12px}
+.original-dialog img{max-width:94vw;max-height:87vh;display:block;margin-top:10px}
+.concrete-case{margin:16px 0;padding:16px;background:#fff9e9;border:1px solid #dfcf9f;border-radius:10px;line-height:1.9;overflow-wrap:anywhere}
+.concrete-case summary{cursor:pointer;font-weight:700;color:#634d20;line-height:1.7}
+.concrete-case h4{margin:16px 0 5px;font-size:14px;color:#514327}
+.concrete-case p{margin:6px 0 14px}
+.concrete-case .case-label{font-size:11px;color:#7d7054;margin-top:10px}
+.page-examples{margin-bottom:24px}
+@media(max-width:1000px){.original-reader-grid{grid-template-columns:110px minmax(0,1fr)}.original-reader-grid>.context{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.original-reader-grid{grid-template-columns:1fr}.original-reader-grid>.context{grid-column:1}.original-bilingual .column{padding:14px 10px}.original-bilingual .column+.column{padding:14px 10px}}
+@media(max-width:560px){.original-reader-grid>.context{grid-template-columns:1fr}.original-reader-grid>.context>.context-card:last-child{grid-column:1}.original-bilingual .original-column{padding:14px 8px}.original-bilingual .column+.column{padding:14px 8px}.pdf-toolbar{gap:0}.pdf-toolbar button{padding:5px}.original-viewport{min-height:120px}.reader-layout-controls{margin-left:0}}

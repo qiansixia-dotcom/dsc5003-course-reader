@@ -1,0 +1,856 @@
+[
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 10,
+    "collection_page": 1,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 15,
+    "collection_page": 1,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 17,
+    "collection_page": 2,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 22,
+    "collection_page": 2,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 27,
+    "collection_page": 3,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 28,
+    "collection_page": 3,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 29,
+    "collection_page": 4,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 30,
+    "collection_page": 4,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 31,
+    "collection_page": 5,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 33,
+    "collection_page": 5,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 34,
+    "collection_page": 6,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 35,
+    "collection_page": 6,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 36,
+    "collection_page": 7,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 41,
+    "collection_page": 7,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 42,
+    "collection_page": 8,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 51,
+    "collection_page": 8,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 55,
+    "collection_page": 9,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 56,
+    "collection_page": 9,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 57,
+    "collection_page": 10,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 58,
+    "collection_page": 10,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 59,
+    "collection_page": 11,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 61,
+    "collection_page": 11,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 62,
+    "collection_page": 12,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 67,
+    "collection_page": 12,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 68,
+    "collection_page": 13,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 69,
+    "collection_page": 13,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 70,
+    "collection_page": 14,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 73,
+    "collection_page": 14,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 75,
+    "collection_page": 15,
+    "slot": 1
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 76,
+    "collection_page": 15,
+    "slot": 2
+  },
+  {
+    "topic": 4,
+    "source_pdf": "DSC5003_4sql.pdf",
+    "source_page": 77,
+    "collection_page": 16,
+    "slot": 1
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 42,
+    "collection_page": 16,
+    "slot": 2
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 43,
+    "collection_page": 17,
+    "slot": 1
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 44,
+    "collection_page": 17,
+    "slot": 2
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 45,
+    "collection_page": 18,
+    "slot": 1
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 46,
+    "collection_page": 18,
+    "slot": 2
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 47,
+    "collection_page": 19,
+    "slot": 1
+  },
+  {
+    "topic": 5,
+    "source_pdf": "DSC5003_5constraint.pdf",
+    "source_page": 48,
+    "collection_page": 19,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 15,
+    "collection_page": 20,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 16,
+    "collection_page": 20,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 17,
+    "collection_page": 21,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 26,
+    "collection_page": 21,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 28,
+    "collection_page": 22,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 34,
+    "collection_page": 22,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 35,
+    "collection_page": 23,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 40,
+    "collection_page": 23,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 45,
+    "collection_page": 24,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 46,
+    "collection_page": 24,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 55,
+    "collection_page": 25,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 58,
+    "collection_page": 25,
+    "slot": 2
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 60,
+    "collection_page": 26,
+    "slot": 1
+  },
+  {
+    "topic": 6,
+    "source_pdf": "DSC5003_6design-theory (3).pdf",
+    "source_page": 62,
+    "collection_page": 26,
+    "slot": 2
+  },
+  {
+    "topic": 7,
+    "source_pdf": "DSC5003_7application.pdf",
+    "source_page": 26,
+    "collection_page": 27,
+    "slot": 1
+  },
+  {
+    "topic": 7,
+    "source_pdf": "DSC5003_7application.pdf",
+    "source_page": 27,
+    "collection_page": 27,
+    "slot": 2
+  },
+  {
+    "topic": 7,
+    "source_pdf": "DSC5003_7application.pdf",
+    "source_page": 36,
+    "collection_page": 28,
+    "slot": 1
+  },
+  {
+    "topic": 7,
+    "source_pdf": "DSC5003_7application.pdf",
+    "source_page": 37,
+    "collection_page": 28,
+    "slot": 2
+  },
+  {
+    "topic": 8,
+    "source_pdf": "DSC5003_8time-complexity.pdf",
+    "source_page": 13,
+    "collection_page": 29,
+    "slot": 1
+  },
+  {
+    "topic": 8,
+    "source_pdf": "DSC5003_8time-complexity.pdf",
+    "source_page": 22,
+    "collection_page": 29,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 17,
+    "collection_page": 30,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 23,
+    "collection_page": 30,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 25,
+    "collection_page": 31,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 26,
+    "collection_page": 31,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 27,
+    "collection_page": 32,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 28,
+    "collection_page": 32,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 29,
+    "collection_page": 33,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 30,
+    "collection_page": 33,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 31,
+    "collection_page": 34,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 39,
+    "collection_page": 34,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 40,
+    "collection_page": 35,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 41,
+    "collection_page": 35,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 47,
+    "collection_page": 36,
+    "slot": 1
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 48,
+    "collection_page": 36,
+    "slot": 2
+  },
+  {
+    "topic": 9,
+    "source_pdf": "DSC5003_9storage and indexing.pdf",
+    "source_page": 49,
+    "collection_page": 37,
+    "slot": 1
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 12,
+    "collection_page": 37,
+    "slot": 2
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 13,
+    "collection_page": 38,
+    "slot": 1
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 14,
+    "collection_page": 38,
+    "slot": 2
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 21,
+    "collection_page": 39,
+    "slot": 1
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 22,
+    "collection_page": 39,
+    "slot": 2
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 24,
+    "collection_page": 40,
+    "slot": 1
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 25,
+    "collection_page": 40,
+    "slot": 2
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 29,
+    "collection_page": 41,
+    "slot": 1
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 30,
+    "collection_page": 41,
+    "slot": 2
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 31,
+    "collection_page": 42,
+    "slot": 1
+  },
+  {
+    "topic": 10,
+    "source_pdf": "DSC5003_10query evaluation.pdf",
+    "source_page": 32,
+    "collection_page": 42,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 16,
+    "collection_page": 43,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 17,
+    "collection_page": 43,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 18,
+    "collection_page": 44,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 19,
+    "collection_page": 44,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 20,
+    "collection_page": 45,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 21,
+    "collection_page": 45,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 22,
+    "collection_page": 46,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 23,
+    "collection_page": 46,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 24,
+    "collection_page": 47,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 25,
+    "collection_page": 47,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 38,
+    "collection_page": 48,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 39,
+    "collection_page": 48,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 42,
+    "collection_page": 49,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 44,
+    "collection_page": 49,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 45,
+    "collection_page": 50,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 46,
+    "collection_page": 50,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 47,
+    "collection_page": 51,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 48,
+    "collection_page": 51,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 49,
+    "collection_page": 52,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 50,
+    "collection_page": 52,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 64,
+    "collection_page": 53,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 76,
+    "collection_page": 53,
+    "slot": 2
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 77,
+    "collection_page": 54,
+    "slot": 1
+  },
+  {
+    "topic": 11,
+    "source_pdf": "DSC5003-11parallelism.pdf",
+    "source_page": 78,
+    "collection_page": 54,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 31,
+    "collection_page": 55,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 32,
+    "collection_page": 55,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 33,
+    "collection_page": 56,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 36,
+    "collection_page": 56,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 37,
+    "collection_page": 57,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 49,
+    "collection_page": 57,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 50,
+    "collection_page": 58,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 52,
+    "collection_page": 58,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 53,
+    "collection_page": 59,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 54,
+    "collection_page": 59,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 55,
+    "collection_page": 60,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 56,
+    "collection_page": 60,
+    "slot": 2
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 57,
+    "collection_page": 61,
+    "slot": 1
+  },
+  {
+    "topic": 12,
+    "source_pdf": "DSC5003_12transaction.pdf",
+    "source_page": 58,
+    "collection_page": 61,
+    "slot": 2
+  }
+]

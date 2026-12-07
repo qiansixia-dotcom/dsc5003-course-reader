@@ -1,0 +1,83 @@
+{
+  "total_pages": 772,
+  "lecture_pages": 699,
+  "status_counts": {
+    "text_draft": 760,
+    "original_chinese": 12
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "filename": "DSC5003_1introduction%26ER.pdf",
+      "pages": 90,
+      "draft_pages": 90
+    },
+    {
+      "chapter": 2,
+      "filename": "DSC5003_2relational.pdf",
+      "pages": 67,
+      "draft_pages": 67
+    },
+    {
+      "chapter": 3,
+      "filename": "DSC5003_3algebra.pdf",
+      "pages": 59,
+      "draft_pages": 59
+    },
+    {
+      "chapter": 4,
+      "filename": "DSC5003_4sql.pdf",
+      "pages": 77,
+      "draft_pages": 77
+    },
+    {
+      "chapter": 5,
+      "filename": "DSC5003_5constraint.pdf",
+      "pages": 49,
+      "draft_pages": 49
+    },
+    {
+      "chapter": 6,
+      "filename": "DSC5003_6design-theory (3).pdf",
+      "pages": 65,
+      "draft_pages": 65
+    },
+    {
+      "chapter": 7,
+      "filename": "DSC5003_7application.pdf",
+      "pages": 39,
+      "draft_pages": 39
+    },
+    {
+      "chapter": 8,
+      "filename": "DSC5003_8time-complexity (1).pdf",
+      "pages": 23,
+      "draft_pages": 23
+    },
+    {
+      "chapter": 9,
+      "filename": "DSC5003_9storage and indexing.pdf",
+      "pages": 54,
+      "draft_pages": 54
+    },
+    {
+      "chapter": 10,
+      "filename": "DSC5003_10query evaluation.pdf",
+      "pages": 34,
+      "draft_pages": 34
+    },
+    {
+      "chapter": 11,
+      "filename": "DSC5003-11parallelism.pdf",
+      "pages": 80,
+      "draft_pages": 80
+    },
+    {
+      "chapter": 12,
+      "filename": "DSC5003_12transaction.pdf",
+      "pages": 62,
+      "draft_pages": 62
+    }
+  ],
+  "notice": "页覆盖不等于全文完成核校：这是逐页中文译稿，图表与公式尚未全部人工核校。原中文资料不计为新增翻译。"
+}

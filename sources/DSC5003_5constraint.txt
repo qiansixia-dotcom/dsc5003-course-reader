@@ -1,0 +1,594 @@
+--- page 1 ---
+DSC5003
+SQL Constraints & Triggers
+CityU DSC5003 1
+ RG Chapter 5
+ GUW Chapter 7
+
+--- page 2 ---
+SQL Constraints
+ Constraints
+ Primary Key
+ Foreign Key
+ General table constraints
+ Domain constraints
+ Assertions
+ Triggers
+CityU DSC5003 2
+
+--- page 3 ---
+Primary and Foreign Keys
+CityU DSC5003 3
+
+--- page 4 ---
+Primary Key Constraints
+ Every table should have a primary key
+ When a primary key constraint is created it specifies 
+that:
+ The attributes of the primary key cannot be null
+ The primary key must be unique
+ Violating a primary key causes the violating update to
+be rejected
+CityU DSC5003 4
+
+--- page 5 ---
+SQL Server Primary Keys
+ A primary key constraint can be specified in a number 
+of ways
+ Create or alter table statement
+ PRIMARY KEY (<attribute>)
+ Selecting the attribute(s) and choosing the primary key 
+menu item in the context menu
+ By default SQL server creates a clustered index on the
+primary key attributes
+ Clustered indexes support range queries
+CityU DSC5003 5
+
+--- page 6 ---
+Foreign Key Constraints
+ Represents a relationship between two tables
+ If table R contains a foreign key, on attributes {a}, that references
+table S
+ {a} must correspond to the primary key of S
+ Must have the same number of attributes, and
+ The same domains
+ Values for {a} in R must also exist in S except that
+ If {a} is not part of the primary key of R it may be null
+ There may be values for {a} in S that are not in R
+CityU DSC5003 6
+
+--- page 7 ---
+Foreign Key Specification
+ Foreign keys specify the actions to be taken if referenced records are
+updated or deleted
+ For example, create a foreign key in Account that references Branch
+ Assign accounts of a deleted branch to Granville
+ Cascade any change in branch names
+…
+brName CHAR(20) DEFAULT ‘Granville’,
+FOREIGN KEY (brName) REFERENCES Branch 
+ON DELETE SET DEFAULT
+ON UPDATE CASCADE)
+CityU DSC5003 7
+
+--- page 8 ---
+Cascading Changes
+ It is possible that there can be a chain of foreign key 
+dependencies
+ e.g. branches, accounts, transactions
+ A cascading deletion in one table may cause similar
+deletions in a table that references it
+ If any cascading deletion or update causes a violation,
+the entire transaction is aborted
+CityU DSC5003 8
+
+--- page 9 ---
+Foreign Keys in DBMS
+ Foreign keys can often be specified in a number of
+different ways
+ A separate foreign key statement
+ Very similar to the SQL standard
+ A References statement following a column name
+ Using the GUI
+ Updates and deletions in the referenced table can be
+set to a number of actions
+ No action (the default)– the transaction is rejected
+ Cascade, set null or set default
+CityU DSC5003 9
+
+--- page 10 ---
+Referencing non Primary
+Keys
+ By default SQL foreign keys reference the primary key 
+(of the referenced table)
+ It is possible to reference a list of attributes
+ The list must be specified after the name of the
+referenced table
+ The specified list of attributes must be declared as a
+candidate key of the referenced table (UNIQUE)
+ In SQL Server in Create or Alter Table statement or
+ Select Indexes/Keys from the context menu
+CityU DSC5003 10
+
+--- page 11 ---
+General Constraints
+CityU DSC5003 11
+
+--- page 12 ---
+General Constraints
+ A general or table constraint is a constraint over a 
+single table
+ Included in a table'sCREATE TABLE statement
+ Table constraints may refer to other tables
+ Defined with the CHECK keyword followed by a 
+description of the constraint
+ The constraint description is a Boolean expression,
+evaluating to true or false
+ If the condition evaluates to false the update is rejected
+CityU DSC5003 12
+
+--- page 13 ---
+Constraint Example
+ Check that a customer's age is greater than 18, and that a customer
+is not an employee
+CREATE
+(sin
+TABLE Customer
+CHAR(11),
+…,
+income REAL, 
+PRIMARY KEY (sin),
+CONSTRAINT CustAge
+CONSTRAINT notEmp
+CHECK (age > 18),
+INCHECK (sin NOT
+(SELECT empSIN FROM Employee)))
+this wouldn’t work
+CityU DSC5003 13
+
+--- page 14 ---
+Check Constraints in DBMS
+ Check constraint are often limited to comparisons with
+scalar expressions
+ That is, expressions that contain single values
+ Expressions that contain SQL queries are therefore not
+allowed
+ Check expressions can include comparisons to results 
+of User Defined Functions (UDFs) for some DBMS
+ As long as the function returns a scalar value
+CityU DSC5003 14
+
+--- page 15 ---
+UDF (in SQL Server)
+ A UDF is an SQL Server function
+ UDFs purpose and output vary widely
+ They can return scalar values or tables
+ They can be written in T-SQL or a .NET language
+ UDF are useful for a number of reasons
+ Modular programming
+ Faster execution
+ Reduced network traffic
+CityU DSC5003 15
+
+--- page 16 ---
+UDFs and Check Constraints
+CREATE FUNCTION checkEmpNotCustomer() 
+RETURNS int
+AS 
+BEGIN
+DECLARE @result int
+if (select COUNT(*) from Employee e, Customer c
+where c.cid = e.sin) = 0
+SET @result = 1 
+ELSE
+SET @result = 0
+RETURN @result
+END
+The corresponding check expression
+is
+dbo.checkEmpNotCustomer = 1
+CityU DSC5003 16
+
+--- page 17 ---
+Domains and Types
+CityU DSC5003 17
+
+--- page 18 ---
+Domain Constraints
+ New domains can be created using the CREATE 
+DOMAIN statement
+ Each such domain must have an underlying source type
+(i.e. an SQL base type)
+ A domain must have a name, base type, a restriction,
+and a default optional value
+ The restriction is defined with a CHECK statement
+ Domains are part of the DB schema but are not
+attached to individual table schemata
+CityU DSC5003 18
+
+--- page 19 ---
+Domain Constraint Example
+ Create a domain for minors, who have ages between 0 and 18
+ Make the default age 10 (!)
+CREATE
+CHECK
+DOMAIN 
+(VALUE
+minorAge INTEGER
+> 0 AND VALUE <=
+DEFAULT 10
+18)
+CityU DSC5003 19
+
+--- page 20 ---
+Using Domain Constraints
+ A domain can be used instead of one of the base types in aCREATE 
+TABLE statement
+ Comparisons between two domains are made in terms of the underlying
+base types
+ e.g. comparing an age with an account number domain simply compares two 
+integers
+ SQL also allows distinct types to be created
+ Types are distinct so that values of different types cannot be compared
+CityU DSC5003 20
+
+--- page 21 ---
+Creating Types
+ The SQLCREATE TYPE clause defines new types
+ To create distinct age and account number types:
+ CREATE TYPE Ages AS INTEGER
+ CREATE TYPE Accounts AS INTEGER
+ Assignments, or comparisons between ages and
+account numbers would now be illegal
+ Although it is possible to cast one type to another
+CityU DSC5003 21
+
+--- page 22 ---
+SQL Server Base Types
+bigint binary( n ) bit char( n )
+8 bytes fixed length binary single bit fixed length
+date datetime datetime2 datetimeoffset
+yyyy-mm-dd date and time larger range includes time zones
+decimal float image int
+select precision, scale approximate variable length binary 4 bytes
+money nchar( n ) ntext numeric
+8 byte monetary fixed length unicode variable length unicode equivalent to decimal
+nvarchar( n | max) real smalldatetime smallint
+variable length unicode 4 byte float limited range 2 bytes
+smallmoney sql_variant text time
+4 byte monetary allows many types variable length time (not date)
+tinyint uniqueidentifier varbinary( n | 
+max)
+varchar( n | max)
+1 byte used for keys variable length binary variable length
+CityU DSC5003 22
+
+--- page 23 ---
+Creating SQL Server Types
+ SQL Server allows types to be created using syntax
+similar to the SQL standard
+ CREATE TYPE SSN FROM varchar(11);
+CityU DSC5003 23
+
+--- page 24 ---
+Assertions
+CityU DSC5003 24
+
+--- page 25 ---
+Assertions
+ Table constraints apply to only one table
+ Assertions are constraints that are separate from
+CREATE TABLE statements
+ Similar to domain constraints, they are separate
+statements in the DB schema
+ Assertions are tested whenever the DB is updated
+ Therefore they may introduce significant overhead
+ T-SQL (Microsoft SQL) does not implement assertions
+CityU DSC5003 25
+
+--- page 26 ---
+Example Assertion
+ Check that a branch's assets are greater than the total account
+balances held in the branch
+CREATE ASSERTION assetCoverage 
+CHECK (NOT EXISTS
+(SELECT *
+FROM Branch B
+WHERE B.assets <
+(SELECT SUM (A.balance) 
+FROM Account A
+WHERE A.brName = B.brName)))
+This prevents changes to
+both the Branch and 
+Account tables CityU DSC5003 26
+
+--- page 27 ---
+Assertion Limitations
+ There are some constraints that cannot be modeled with table
+constraints or assertions
+ What if there were participation constraints between customers and
+accounts?
+ Every customer must have at least one account and every account must be 
+held by at least one customer
+ An assertion could be created to check this situation
+ But would prevent new customers or accounts being added!
+CityU DSC5003 27
+
+--- page 28 ---
+Triggers
+CityU DSC5003 28
+
+--- page 29 ---
+Triggers
+ A trigger is a procedure that is invoked by the DBMS as a response to
+a specified change
+ A DB that has a set of associated triggers is referred to as an active
+database
+ Triggers are available in most current commercial DB products
+ And are part of the SQL standard
+ Triggers carry out actions when their triggering conditions are met
+ Generally SQL constraints only reject transactions
+CityU DSC5003 29
+
+--- page 30 ---
+Why Use Triggers?
+ Triggers can implement business rules
+ e.g. creating a new loan when a customer's account is
+overdrawn
+ Triggers may also be used to maintain data in related 
+database tables
+ e.g. Updating derived attributes when underlying data is
+changed, or maintaining summary data
+ Many trigger actions can also be performed by stored 
+procedures (not supported by SQLite)
+CityU DSC5003 30
+
+--- page 31 ---
+Trigger Components
+ Event
+ A specified modification to the DB
+ May be an insert, deletion, or change
+ May be limited to specific tables
+ A trigger may fire before or after the transaction
+ Condition
+ Action
+CityU DSC5003 31
+
+--- page 32 ---
+Trigger Components
+ Event
+ Condition
+ A Boolean expression or a query
+ If the query answer set is non-empty it evaluates to true, otherwise false
+ If the condition is true the trigger action occurs
+ Action
+CityU DSC5003 32
+
+--- page 33 ---
+Trigger Components
+ Event
+ Condition
+ Action
+ A trigger's action can be very far-ranging, e.g.
+ Execute queries
+ Make modifications to the DB
+ Create new tables
+ Call host-language procedures
+CityU DSC5003 33
+
+--- page 34 ---
+Trigger Syntax
+ The SQL standard gives a syntax for triggers
+ In practice, trigger syntax varies from system to system
+ Many features of triggers are common to the major DBMS
+products, and the SQL standard
+CityU DSC5003 34
+
+--- page 35 ---
+SQLite Trigger Example
+ This trigger sends a message
+ When customer data is added
+ The trigger has three components
+ Event– insertion into the Customer table
+ Condition – always!
+ Action– stop insertion and print a message
+ Performed for every row affected in Event (time-consuming!)
+CREATE TRIGGER reminder
+AFTER INSERT ON Customer
+BEGIN
+SELECT RAISE(ABORT, 'Notify Customer Relations'); 
+END;
+CityU DSC5003 35
+
+--- page 36 ---
+SQLite Trigger Syntax
+CREATE TRIGGER [IF NOT EXISTS] trigger_name
+[BEFORE|AFTER|INSTEAD OF] [INSERT|UPDATE|DELETE]
+ON table_name
+[WHEN condition] 
+BEGIN
+statements; 
+END;
+table that the trigger applies to
+CityU DSC5003 36
+
+--- page 37 ---
+SQLite Trigger Syntax
+CREATE TRIGGER [IF NOT EXISTS] trigger_name
+[BEFORE|AFTER|INSTEAD OF] [INSERT|UPDATE|DELETE]
+ON table_name
+[WHEN condition] 
+BEGIN
+statements;
+END;
+table that the trigger applies to
+event
+CityU DSC5003 37
+
+--- page 38 ---
+SQLite Trigger Syntax
+CREATE TRIGGER [IF NOT EXISTS] trigger_name
+[BEFORE|AFTER|INSTEAD OF] [INSERT|UPDATE|DELETE]
+ON table_name
+[WHEN condition] 
+BEGIN
+statements;
+END;
+table that the trigger applies to
+event
+Actions performed
+CityU DSC5003 38
+
+--- page 39 ---
+SQLite Trigger Events
+ Triggers can apply changes to tables
+ Deletion, insertion or update
+ Or any combination of the three
+ Triggers can be specified as
+ BEFORE/AFTER
+ Occur before/after the transaction has taken place
+ INSTEAD OF
+ The trigger takes the place of the triggering statement
+ Only one instead of trigger is allowed for each insert, update 
+or delete statement for a table
+CityU DSC5003 39
+
+--- page 40 ---
+Trigger Actions
+ A trigger’s action can be almost anything (for some DBMS)
+ SQL statements
+ Here is an example of the trigger that sends an email (in SQL 
+Server)
+CREATE TRIGGER reminder2
+ON Customer
+AFTER INSERT
+AS
+EXEC msdb.dbo.sp_send_dbmail
+@profile_name = 'AdventureWorks Administrator',
+@recipients = 'danw@Adventure-Works.com',
+@body = 'Don''t forget to print a report for the sales force.',
+@subject = 'Reminder';
+CityU DSC5003 40
+
+--- page 41 ---
+Trigger Conditions
+ Trigger conditions are contained in an if statement
+ IF should be followed by a Boolean expression
+ The Boolean expression is commonly an SQL expression
+ e.g. IF EXISTS(subquery)
+ If statements in triggers may have an else clause
+CityU DSC5003 41
+
+--- page 42 ---
+Balance Limit
+ Reject the insertion of new accounts whose balance is greater than
+twice the current highest balance
+CREATE TRIGGER balance
+BEFORE INSERT on Transactions
+WHEN NOT EXISTS (select * from Account where balance*2 <
+NEW.balance)
+BEGIN
+SELECT RAISE(ABORT, 'This transaction is invalid. Insufficient
+balance.’);
+END;
+Could also be implemented as 
+a check constraint with a UDF 
+(for some DBMS)
+CityU DSC5003 42
+
+--- page 43 ---
+SQLite RAISE Function
+ RAISE(ROLLBACK,...), RAISE(ABORT,...) or RAISE(FAIL,...)
+ Current query terminates
+ The specified ON CONFLICT processing is performed
+ Error message
+ RAISE(IGNORE), terminate
+ Remainder of the current trigger
+ Statement that caused the trigger
+ Any subsequent trigger
+CityU DSC5003 43
+
+--- page 44 ---
+NEW and OLD
+ NEW
+ Reference to the new row
+ Available in INSERT and UPDATE
+ OLD
+ Reference to the old row
+ Available in UPDATE and DELETE
+CityU DSC5003 44
+
+--- page 45 ---
+Invalid Transactions
+ Forbid invalid transactions where the amount is greater than the
+balance of the payer
+CREATE TRIGGER balance1
+BEFORE INSERT on Transactions
+WHEN (select balance from Account where aid=NEW.aidFrom) <
+NEW.amount
+BEGIN
+SELECT RAISE(ABORT, 'This transaction is invalid. Insufficient
+balance.’);
+END;
+CityU DSC5003 45
+
+--- page 46 ---
+Balancing Balance
+ Add/Subtract the amount of a transaction to the balance of the
+associated account
+CREATE TRIGGER balance2
+BEFORE INSERT on Transactions
+WHEN (select balance from Account where aid=NEW.aidFrom) >=
+NEW.amount
+BEGIN
+update Account
+set balance=balance-NEW.amount
+where aid=NEW.aidFrom;
+update Account
+set balance=balance+NEW.amount
+where aid=NEW.aidTo;
+END;
+CityU DSC5003 46
+
+--- page 47 ---
+INSTEAD OF
+ Work on Views
+ Views in SQLite are read only
+ INSERT, UPDATE and DELETE are not allowed for views
+ INSTEAD OF makes views modifiable
+CREATE TRIGGER [IF NOT EXISTS] trigger_name
+INSTEAD OF [DELETE | INSERT | UPDATE OF column_name]
+ON table_name
+BEGIN
+statements
+END;
+CityU DSC5003 47
+
+--- page 48 ---
+INSERT INTO AccountInfo
+create view AccountInfo (aid, cid, name, brName, balance)
+as
+select A.aid, A.cid, C.name, A.brName, A.balance
+from Account A, Customer C
+where A.cid=C.cid;
+CREATE TRIGGER insert_account_info1
+INSTEAD OF INSERT ON AccountInfo
+WHEN NOT EXISTS (select * from Branch where brName=NEW.brN
+ame)
+BEGIN
+INSERT INTO Branch(brName)
+VALUES (NEW.brName);
+END;
+CityU DSC5003 48
+
+--- page 49 ---
+Trigger Summary
+ Triggers can be used for many purposes
+ Enforcing business rows
+ Adding functionality to the database
+ ...
+ Triggers do carry overhead (FOR EACH ROW in SQLite)
+ Constraints should be enforced by PKs, FKs and simple
+check constraints where possible
+ Triggers should be made as efficient as possible
+CityU DSC5003 49

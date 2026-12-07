@@ -1,0 +1,1983 @@
+--- page 1 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.10 | DSC5003_4sql.pdf
+Required Range Variables
+ Find the names and SINs of customers who have an
+income greater than Rupert Giles
+ By comparing each customer’s income to Rupert’s income
+ Using two references to the customer table
+SELECT C.osin, C.fname, C.lname
+FROM Customer C, Customer RG
+'Rupert' AND RG.lname =WHERE RG.fname =
+'Giles' AND C.income > RG.income
+The implicit range name, Customer, cannot distinguish 
+between the two references to the Customer table
+What would the query return if there are two customers called 
+Rupert Giles?
+CityU DSC5003 10
+Topic 4 | source PDF p.15 | DSC5003_4sql.pdf
+Expressions and Strings
+SELECT InvoiceId, CustomerId as cid, BillingCity, Total/1.12 as original_cost
+FROM invoices
+WHERE BillingCity LIKE ‘D_%n’
+ LIKE is used for string matching. `_’ stands for any one character and `%’
+stands for 0 or more arbitrary characters. case sensitvity Oracle on Strings
+CityU DSC5003 15
+1 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 2 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.17 | DSC5003_4sql.pdf
+Like This …
+Return the SINs, and first and last names of 
+customers whose last name is similar to 
+'Smith'
+SELECT sin, fname, lname 
+FROM Customer
+WHERE lname LIKE 'Sm_t%'
+This query would return customers whose last name 
+is Smit, or Smith, or Smythe, or Smittee, or Smut (!) 
+but not Smeath, or Smart, or Smt
+CityU DSC5003 17
+Topic 4 | source PDF p.22 | DSC5003_4sql.pdf
+More Fun with Nulls
+Let's say there are 2,753 records in Customer
+How many rows would a query return that selects 
+customers who are 45 or younger, or older than
+SELECT sin, fname, lname
+FROM Customer
+WHERE age <= 45 OR age > 45
+45?
+This should return 2,753 customers, but what happens
+when we don't know a customer's age (i.e. it is null)?
+CityU DSC5003 22
+2 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 3 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.27 | DSC5003_4sql.pdf
+Find sid’s of sailors who’ve reserved a red or a
+green boat
+ If we replace OR by 
+AND in the first version, 
+what do we get?
+ Also available: EXCEPT 
+(What do we get if we 
+replace UNION by 
+EXCEPT?)
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R 
+WHERE S.sid=R.sid AND R.bid=B.bid 
+AND (B.color=‘red’ OR B.color=‘green’)
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘red’
+UNION
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘green’
+CityU DSC5003 27
+Topic 4 | source PDF p.28 | DSC5003_4sql.pdf
+Find sid’s of sailors who’ve reserved a red and a
+green boat
+SELECT S.sid
+FROM Sailors S, Boats B1, Reserves R1,
+Boats B2, Reserves R2
+WHERE S.sid=R1.sid AND R1.bid=B1.bid 
+AND S.sid=R2.sid AND R2.bid=B2.bid 
+AND (B1.color=‘red’ AND B2.color=‘green’)
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘red’
+INTERSECT
+SELECT S.sid
+FROM Sailors S, Boats B, Reserves R
+WHERE S.sid=R.sid AND R.bid=B.bid
+AND B.color=‘green’CityU DSC5003 28
+3 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 4 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.29 | DSC5003_4sql.pdf
+No Account in Robson
+ Find the SINs of customers who have an account in the
+Lonsdale branch
+ But who do not have an account in the Robson branch
+SELECT O.osin
+FROM Owns O, Account A
+WHERE O.accnum = A.accnum AND A.brname = 
+'Lonsdale' AND A.brname <> 'Robson'
+What does this query return?
+Customers who own an account at Lonsdale (and
+note that Lonsdale is not the same as Robson…)
+CityU DSC5003 29
+Topic 4 | source PDF p.30 | DSC5003_4sql.pdf
+No Account in Robson Again
+ Find the SINs of customers who have an account in 
+the Lonsdale branch but don't have one in Robson
+ And get it right this time!
+SELECT O1.osin
+FROM Owns
+Owns
+O1, Account A1,
+O2, Account A2
+WHERE O1.osin = O2.osin AND O1.accnum = 
+A2.accnum
+AND
+A1.accnum AND O2.accnum =
+AND A1.brname = 'Lonsdale'
+A2.brname <> 'Robson'
+What does this query return?
+The SINs of customers who own an account at
+Lonsdale and any account that isn't at the Robson
+branch
+ CityU DSC5003 30
+4 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 5 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.31 | DSC5003_4sql.pdf
+Accounts EXCEPT Robson
+ This time find the SINs of customers who have an
+account at the Lonsdale branch but not at Robson
+SELECT O1.osin
+FROM Owns O1, Account A1
+WHERE A1.accnum = O1.accnum AND 
+A1.brname = 'Lonsdale'
+EXCEPT
+SELECT O2.osin
+FROM Owns O2, Account A2
+WHERE A2.accnum = O2.accnum AND 
+A2.brname = 'Robson'
+CityU DSC5003 31
+Topic 4 | source PDF p.33 | DSC5003_4sql.pdf
+EXCEPT, without ALL
+SELECT fname, lname 
+FROM Customer 
+EXCEPT
+SELECT fname, lname
+FROM Employee
+fname,lname(Customer) fname,lname(Employee)
+fname lname
+Arnold Alliteration
+Bob Boyd
+Bob Boyd
+Charlie Clements
+Bob Boyd
+fname lname
+Bob Boyd
+Charlie Clements
+Susie SummerTree
+Desmond Dorchester
+fname lname
+Arnold Alliteration
+CityU DSC5003 33
+5 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 6 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.34 | DSC5003_4sql.pdf
+EXCEPT ALL
+SELECT fname, lname 
+FROM Customer 
+EXCEPT ALL
+SELECT fname, lname
+FROM Employee
+fname,lname(Customer) fname,lname(Employee)
+fname lname
+Arnold Alliteration
+Bob Boyd
+Bob Boyd
+Charlie Clements
+Bob Boyd
+fname lname
+Bob Boyd
+Charlie Clements
+Susie SummerTree
+Desmond Dorchester
+fname lname
+Arnold Alliteration
+Bob Boyd
+Bob Boyd
+CityU DSC5003 34
+Topic 4 | source PDF p.35 | DSC5003_4sql.pdf
+Exercise 5.2
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string) 
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers. 
+Write the following queries in SQL:
+1. Find the pnames of parts for which there is some supplier.
+2. Find the sids of suppliers who supply a red part or a green
+part.
+3. Find the sids of suppliers who supply a red part and a 
+green part.
+CityU DSC5003 35
+6 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 7 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.36 | DSC5003_4sql.pdf
+1.
+select DISTINCT P.pname
+from Parts P, Suppliers S, Catalog C
+where C.pid=P.pid and
+2.
+select DISTINCT C.sid
+from Parts P, Catalog
+where P.pid=C.pid and
+3.
+select DISTINCT C.sid
+from Parts P, Catalog
+where P.pid=C.pid and
+INTERSECT
+select DISTINCT C.sid
+from Parts P, Catalog
+where P.pid=C.pid and
+C.sid=S.sid;
+C
+(P.color='red' or P.color='green');
+C
+P.color='red'
+C
+P.color='green';
+CityU DSC5003 36
+Topic 4 | source PDF p.41 | DSC5003_4sql.pdf
+Employees who are Customers
+ Return the SINs and salaries of all employees, if they
+are customers also return their income
+ A left outer join is often preferred to a right outer join
+ As any nulls will appear on the right-hand side of the result
+SELECT E.empSIN, E.salary, 
+FROM Employee E LEFT OUTER
+C.income 
+JOIN
+C.osinCustomer C ON E.empSIN =
+In this example the income column will contain nulls 
+for those employees who are not also customers
+CityU DSC5003 41
+7 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 8 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.42 | DSC5003_4sql.pdf
+Left Outer Join Results
+SELECT E.empSIN, E.salary, 
+FROM Employee E LEFT OUTER
+C.income 
+JOIN
+C.osinCustomer C ON E.empSIN =
+all the 
+employees
+incomes of 
+employees 
+who are 
+customers
+empSIN salary income
+111 29000 29000
+222 73000 null
+333 48000 null
+444 83000 150000
+555 48000 null
+666 53000 53000
+777 3200 null
+CityU DSC5003 42
+Topic 4 | source PDF p.51 | DSC5003_4sql.pdf
+Division using NOT EXISTS
+ Find the names and SINs of customers who have 
+an account in all branches
+This is an example of a query that would use division
+However division is often not implemented in SQL
+But can be computed using NOT EXISTS or EXCEPT
+ To build a division query start by finding all the
+branch names
+As this part is easy!
+SELECT B.brname 
+FROM Branch B
+CityU DSC5003 51
+8 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 9 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.55 | DSC5003_4sql.pdf
+And Finally…
+Putting it all together we have
+SELECT C.osin , C.fname, C.lname 
+CFROM Customer 
+WHERE NOT EXISTS
+(SELECT B.brname 
+FROM Branch B 
+EXCEPT
+SELECT A.brname
+FROM Account A, Owns O 
+WHERE O.osin = C.osin AND
+O.accnum = A.accnum);
+CityU DSC5003 55
+Topic 4 | source PDF p.56 | DSC5003_4sql.pdf
+Exercise 5.2 ctd.
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string) 
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers. 
+Write the following queries in SQL. You can use NOT 
+EXISTS.
+1. Find the sids of suppliers who supply only red parts.
+2. Find the snames of suppliers who supply every part. 
+(difficult)
+CityU DSC5003 56
+9 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 10 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.57 | DSC5003_4sql.pdf
+1.
+select DISTINCT C.sid from Parts P, 
+where C.pid=P.pid and P.color='red'
+Catalog C
+and NOT EXISTS
+(select * from Parts P1, Catalog C1 where C1.sid=C.sid and
+C1.pid=P1.pid and P1.color<>'red');
+select DISTINCT S.sname from Suppliers S 
+where NOT EXISTS
+(select DISTINCT P.pid from Parts P 
+EXCEPT
+select DISTINCT P1.pid from Parts P1,
+C.sid=S.sid and C.pid=P1.pid
+);
+Catalog C where
+select DISTINCT C.sid from Parts P, Catalog C
+where C.pid=P.pid and P.color='red'
+EXCEPT
+select DISTINCT C.sid from Parts P, Catalog C
+where C.pid=P.pid and P.color<>'red';
+2.
+CityU DSC5003 57
+Topic 4 | source PDF p.58 | DSC5003_4sql.pdf
+UNIQUE and NOT UNIQUE
+TheUNIQUE operator tests to see if there are
+no duplicate records in a query
+UNIQUE returnsTRUE if no row appears twice in 
+the answer to the subquery
+Two rows are equal if, for each attribute, the attribute 
+values in one row equal the values in the second
+Also, if the subquery contains only one row or is 
+emptyUNIQUE returnsTRUE
+NOT UNIQUE tests to see if there are at least
+two identical rows in the subquery
+CityU DSC5003 58
+10 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 11 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.59 | DSC5003_4sql.pdf
+UNIQUE Accounts
+Find the SINs, first names, and last names of
+customers who have only one account
+SELECT C.osin, C.fname, C.lname
+CFROM Customer
+WHERE UNIQUE
+(SELECT O.osin 
+FROM Owns O
+WHERE C.osin = O.osin)
+This is a correlated query, using NOT UNIQUE would 
+return customers with at least two accounts
+What happens if a customer doesn't have an
+account? CityU DSC5003 59
+Topic 4 | source PDF p.61 | DSC5003_4sql.pdf
+ANYone Richer Than Bruce
+Find the SINs and names, of customers who
+earn more than any customer called Bruce
+SELECT C1.osin, C1.fname, C1.lname 
+FROM Customer C1
+WHERE C1.income > ANY 
+(SELECT Bru.income
+FROM Customer Bru
+WHERE Bru.fname = 'Bruce')
+Customers in the result table must have incomes 
+greater than at least one of the rows in the
+subquery result
+CityU DSC5003 61
+11 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 12 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.62 | DSC5003_4sql.pdf
+Richer Than ALL Bruce(s)
+Find the SINs and names, of customers who
+earn more than all customers called Bruce
+SELECT C1.osin, C1.fname, C1.lname 
+FROM Customer C1
+WHERE C1.income > ALL 
+(SELECT Bru.income
+FROM Customer Bru
+WHERE Bru.fname = 'Bruce')
+If there were no customers called Bruce this query
+would return all customers
+CityU DSC5003 62
+Topic 4 | source PDF p.67 | DSC5003_4sql.pdf
+Aggregations and SELECT
+ Find the SIN and income of the customer with 
+the lowest income
+SELECT osin, MIN (income)
+FROM Customer
+There may be two people with the same minimum income
+What is wrong with this query?
+This query is therefore illegal, if any aggregation is used in the 
+SELECT clause it can only contain aggregations, unless the 
+query also contains a GROUP BY clause
+CityU DSC5003 67
+12 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 13 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.68 | DSC5003_4sql.pdf
+Aggregations and SELECT
+ In the previous query a single aggregate value
+was, potentially, matched to a set of values
+ In the query below, a set of pairs is returned
+The income in each pair matches the single value
+returned by the subquery
+SELECT C1.osin, C1.income 
+FROM Customer C1
+WHERE C1.income =
+(SELECT MIN (C2.income)
+FROM Customer C2)
+CityU DSC5003 68
+Topic 4 | source PDF p.69 | DSC5003_4sql.pdf
+Exercise 5.2 ctd.
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string) 
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers. Write the 
+following query in SQL:
+1. Find the average cost of Part 70 (over all suppliers of Part 70).
+2. Find the names of suppliers who charge more for Part 70 than the 
+average cost of Part 70.
+3. Find the sids of suppliers who charge more for some part than the 
+average cost of that part.
+CityU DSC5003 69
+13 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 14 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.70 | DSC5003_4sql.pdf
+1.
+select 
+where 
+2.
+select 
+where
+Avg(C.cost) from Catalog C
+C.pid=70;
+S.sname from Suppliers S, Catalog C
+C.sid=S.sid and C.pid=70 and C.cost >
+C1(select Avg(C1.cost) from Catalog
+where 
+3.
+select
+C1.pid=70);
+S.sid, C.pid from Suppliers S, Catalog C
+where C.sid=S.sid and C.cost >
+(select Avg(C1.cost)from Catalog C1
+where C1.pid=C.pid);
+CityU DSC5003 70
+Topic 4 | source PDF p.73 | DSC5003_4sql.pdf
+Query Example – HAVING
+ Find the number of accounts held by each 
+branch
+Only for branches that have budgets over $500,000
+and total account balances greater than $1,000,000
+SELECT B.brname, COUNT
+FROM Account A, Branch
+(A.accnum) AS accs
+B
+WHERE A.brname = B.brname AND 
+B.budget > 500000
+GROUP BY B.brname
+HAVING SUM (A.balance) > 1000000
+The HAVING clause is essentially a condition that is 
+applied to each group rather than to each row
+CityU DSC5003 73
+14 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 15 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.75 | DSC5003_4sql.pdf
+Exercise 5.2 cont’d.
+Consider the following schema.
+Suppliers(sid: integer, sname: string, address: string)
+Parts(pid: integer, pname: string, color: string) 
+Catalog(sid: integer, pid: integer, cost: real)
+The Catalog lists the prices charged for parts by Suppliers.
+Write the following queries in SQL:
+1. For every supplier that supplies only green parts, print the
+name of the supplier and the total number of parts that she
+supplies.
+2. For every supplier that supplies at least a green part and at 
+least a red part, print the name(s) and price of the most 
+expensive part(s) that she supplies.CityU DSC5003 75
+Topic 4 | source PDF p.76 | DSC5003_4sql.pdf
+select S.sname, COUNT(C.pid)
+from Suppliers S,
+where C.sid=S.sid 
+(
+select DISTINCT
+Catalog C
+and S.sid IN
+C1.sid
+from Parts P1, Catalog C1
+where C1.pid=P1.pid and P1.color='red'
+EXCEPT
+select DISTINCT C2.sid 
+from Parts P2, Catalog C2
+where C2.pid=P2.pid and P2.color<>'red'
+)
+group by S.sid;
+CityU DSC5003 76
+15 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 16 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 4 | source PDF p.77 | DSC5003_4sql.pdf
+select S.sname, P.pname, C.cost  
+from Suppliers S, Parts P, Catalog C
+where C.sid=S.sid and P.pid=C.pid and S.sid in 
+(
+select DISTINCT C1.sid
+from Parts P1, Catalog C1
+where P1.pid=C1.pid and P1.color='red' 
+INTERSECT
+select DISTINCT C2.sid
+from Parts P2, Catalog C2
+where P2.pid=C2.pid and P2.color='green'
+)
+and C.cost=(
+select max(C3.cost)
+from Catalog C3
+where C3.sid=S.sid
+);
+CityU DSC5003 77
+Topic 5 | source PDF p.42 | DSC5003_5constraint.pdf
+Balance Limit
+ Reject the insertion of new accounts whose balance is greater than
+twice the current highest balance
+CREATE TRIGGER balance
+BEFORE INSERT on Transactions
+WHEN NOT EXISTS (select * from Account where balance*2 <
+NEW.balance)
+BEGIN
+SELECT RAISE(ABORT, 'This transaction is invalid. Insufficient
+balance.’);
+END;
+Could also be implemented as 
+a check constraint with a UDF 
+(for some DBMS)
+CityU DSC5003 42
+16 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 17 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 5 | source PDF p.43 | DSC5003_5constraint.pdf
+SQLite RAISE Function
+ RAISE(ROLLBACK,...), RAISE(ABORT,...) or RAISE(FAIL,...)
+ Current query terminates
+ The specified ON CONFLICT processing is performed
+ Error message
+ RAISE(IGNORE), terminate
+ Remainder of the current trigger
+ Statement that caused the trigger
+ Any subsequent trigger
+CityU DSC5003 43
+Topic 5 | source PDF p.44 | DSC5003_5constraint.pdf
+NEW and OLD
+ NEW
+ Reference to the new row
+ Available in INSERT and UPDATE
+ OLD
+ Reference to the old row
+ Available in UPDATE and DELETE
+CityU DSC5003 44
+17 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 18 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 5 | source PDF p.45 | DSC5003_5constraint.pdf
+Invalid Transactions
+ Forbid invalid transactions where the amount is greater than the
+balance of the payer
+CREATE TRIGGER balance1
+BEFORE INSERT on Transactions
+WHEN (select balance from Account where aid=NEW.aidFrom) <
+NEW.amount
+BEGIN
+SELECT RAISE(ABORT, 'This transaction is invalid. Insufficient
+balance.’);
+END;
+CityU DSC5003 45
+Topic 5 | source PDF p.46 | DSC5003_5constraint.pdf
+Balancing Balance
+ Add/Subtract the amount of a transaction to the balance of the
+associated account
+CREATE TRIGGER balance2
+BEFORE INSERT on Transactions
+WHEN (select balance from Account where aid=NEW.aidFrom) >=
+NEW.amount
+BEGIN
+update Account
+set balance=balance-NEW.amount
+where aid=NEW.aidFrom;
+update Account
+set balance=balance+NEW.amount
+where aid=NEW.aidTo;
+END;
+CityU DSC5003 46
+18 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 19 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 5 | source PDF p.47 | DSC5003_5constraint.pdf
+INSTEAD OF
+ Work on Views
+ Views in SQLite are read only
+ INSERT, UPDATE and DELETE are not allowed for views
+ INSTEAD OF makes views modifiable
+CREATE TRIGGER [IF NOT EXISTS] trigger_name
+INSTEAD OF [DELETE | INSERT | UPDATE OF column_name]
+ON table_name
+BEGIN
+statements
+END;
+CityU DSC5003 47
+Topic 5 | source PDF p.48 | DSC5003_5constraint.pdf
+INSERT INTO AccountInfo
+create view AccountInfo (aid, cid, name, brName, balance)
+as
+select A.aid, A.cid, C.name, A.brName, A.balance
+from Account A, Customer C
+where A.cid=C.cid;
+CREATE TRIGGER insert_account_info1
+INSTEAD OF INSERT ON AccountInfo
+WHEN NOT EXISTS (select * from Branch where brName=NEW.brN
+ame)
+BEGIN
+INSERT INTO Branch(brName)
+VALUES (NEW.brName);
+END;
+CityU DSC5003 48
+19 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 20 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.15 | DSC5003_6design-theory (3).pdf
+Example
+An FD holds, or does not hold on a table:
+Position → Phone
+Phone → Position
+Phone, Name → Position
+EmpID Name Phone Position
+E0045 Smith 1234 Clerk
+E3542 Mike 9876 Salesrep
+E1111 Smith 9876 Salesrep
+E9999 Mary 1234 Lawyer
+CityU DSC5003 15
+Topic 6 | source PDF p.16 | DSC5003_6design-theory (3).pdf
+Exercise - 1
+An FD holds, or does not hold on a table:
+Name → Color Name → Price
+Category → Department Name, Category → Price
+Color, Category → Color
+Name Category Color Department Price
+Gizmo Gadget Green Toys 49
+Tweaker Gadget Green Toys 49
+Gizmo Stationary Green Office-supply 59
+CityU DSC5003 16
+20 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 21 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.17 | DSC5003_6design-theory (3).pdf
+Exercise - 2
+Find at least three FDs 
+which do not hold on this 
+table:
+{ } → { }
+{ } → { }
+{ } → { }
+A B C D E
+1 2 4 3 6
+3 2 5 1 8
+1 4 4 5 7
+1 2 4 3 6
+3 2 5 1 8
+CityU DSC5003 17
+Topic 6 | source PDF p.26 | DSC5003_6design-theory (3).pdf
+Inferred FDs
+1. {Name} → {Color}
+2. {Category} →
+{Dept.}
+3. {Color, Category}
+→ {Price}
+Which / how many other FDs hold?
+Provided FDs:Inferred FDs:
+Example:
+Inferred FD Rule used
+4. Name, Category → Name ?
+5. Name, Category → Color ?
+6. Name, Category → Category ?
+7. Name, Category → Color, 
+Category
+?
+8. Name, Category → Price ?
+CityU DSC5003 26
+21 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 22 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.28 | DSC5003_6design-theory (3).pdf
+Closure of a set of Attributes
+Given a set of attributes A1,…, An and a set of FDs F:
+Then the closure, {A1,…, An}+ is the set of attributes B s.t. {A1,…, An} → B
+name → color
+category → department
+color, category → price
+Example: F =
+Closures:
+{name}+ = {name, color}
+{name, category}+ = {name, category, color, dept, price}
+{color}+ = {color}
+CityU DSC5003 28
+Topic 6 | source PDF p.34 | DSC5003_6design-theory (3).pdf
+Exercise - 3
+Compute {A,B}+ = {A, B, }
+Compute {A, F}+ = {A, F, }
+R(A,B,C,D,E,F)
+ A,B → C
+A,D → E
+B → D 
+A,F → B
+CityU DSC5003 34
+22 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 23 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.35 | DSC5003_6design-theory (3).pdf
+Exercise - 4
+ Find all FD’s implied by
+A,B → C 
+A,D → B
+B → D
+Requirements
+1. Non-trivial FD (i.e., no need to return A, B → A)
+2. The right-hand side contains a single attribute (i.e., no need to 
+return A, B → C, D)
+CityU DSC5003 35
+Topic 6 | source PDF p.40 | DSC5003_6design-theory (3).pdf
+Exercise
+Student, Course → Room
+Course → Room
+Good FD!
+Bad FD!
+(Student, Course) is the key
+Student Course Room
+Mike 5003 LT-5
+Mary 5003 LT-5
+Sam 5003 LT-5
+.. .. ..
+CityU DSC5003 40
+23 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 24 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.45 | DSC5003_6design-theory (3).pdf
+Example
+What is the key?
+{PhoneNumber}
+{SIN} → {Name,City}
+⟹ Not in BCNF
+This FD is bad 
+because it is not a 
+key
+Is this table in BCNF?
+Name SIN PhoneNumber City
+Fred 123-45-6789 604-555-1234 Vancouver
+Fred 123-45-6789 604-555-6543 Vancouver
+Joe 987-65-4321 908-555-2121 Burnaby
+Joe 987-65-4321 908-555-1234 Burnaby
+CityU DSC5003 45
+Topic 6 | source PDF p.46 | DSC5003_6design-theory (3).pdf
+{SIN} → {Name,City}
+Now in BCNF!
+This FD is now 
+good because it 
+is the key
+Example
+Name SIN City
+Fred 123-45-6789 Vancouver
+Joe 987-65-4321 Burnaby
+SIN PhoneNumber
+123-45-6789 604-555-1234
+123-45-6789 604-555-6543
+987-65-4321 908-555-2121
+987-65-4321 908-555-1234
+CityU DSC5003 46
+24 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 25 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.55 | DSC5003_6design-theory (3).pdf
+R(A,B,C,D,E)
+BCNFDecomp(R):
+Find a non-trivial bad FD: X → Y
+if (not found) then Return R
+Split R into X+ and X+[rest attributes]
+Return BCNFDecomp(R1), 
+BCNFDecomp(R2)
+Exercise - 2
+{A} → {B,C}
+{C} → {D}
+CityU DSC5003 55
+Topic 6 | source PDF p.58 | DSC5003_6design-theory (3).pdf
+Lossless Decompositions
+Name Price
+Gizmo 19.99
+OneClick 24.99
+Gizmo 19.99
+It is a Lossless 
+decomposition
+Name Price Category
+Gizmo 19.99 Gadget
+OneClick 24.99 Camera
+Gizmo 19.99 Camera
+Name Category
+Gizmo Gadget
+OneClick Camera
+Gizmo Camera
+CityU DSC5003 58
+25 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 26 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 6 | source PDF p.60 | DSC5003_6design-theory (3).pdf
+Lossy Decomposition
+What’s wrong here?
+However sometimes it isn’t
+Name Price Category
+Gizmo 19.99 Gadget
+OneClick 24.99 Camera
+Gizmo 19.99 Camera
+Name Category
+Gizmo Gadget
+OneClick Camera
+Gizmo Camera
+Price Category
+19.99 Gadget
+24.99 Camera
+19.99 Camera
+CityU DSC5003 60
+Topic 6 | source PDF p.62 | DSC5003_6design-theory (3).pdf
+A Problem with BCNF
+{Unit} → {Company}
+{Company,Product} → {Unit}
+We do a BCNF
+decomposition on a 
+“bad” FD:
+{Unit}+ = {Unit, Company}
+We lose the FD {Company,Product} → {Unit}!!
+{Unit} → {Company}
+Unit Company Product
+… … …
+Unit Company
+… …
+Unit Product
+… …
+CityU DSC5003 62
+26 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 27 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 7 | source PDF p.26 | DSC5003_7application.pdf
+Main SQL/PSM Constructs
+CREATE FUNCTION rate Sailor 
+(IN sailorId INTEGER)
+RETURNS INTEGER
+DECLARE rating INTEGER 
+DECLARE numRes INTEGER
+SET numRes = (SELECT COUNT(*)
+FROM Reserves R
+WHERE R.sid = sailorId)
+IF (numRes > 10) THEN rating =1;
+ELSE rating = 0;
+END IF;
+RETURN rating;
+CityU DSC5003 26
+Topic 7 | source PDF p.27 | DSC5003_7application.pdf
+SQL Server Version
+CREATE FUNCTION rateSailor (@sailorId INT) 
+RETURNS INT
+AS 
+BEGIN
+DECLARE @numRes INT
+DECLARE @rating INT
+SET @numRes = (SELECT COUNT(*)
+FROM Reserves R 
+WHERE R.sid = @sailorId)
+IF @numRes > 10 
+SET @rating = 1
+ELSE
+SET @rating = 0 
+RETURN @rating
+END 
+GO;
+SELECT dbo.rateSailor(22); go
+CityU DSC5003 27
+27 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 28 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 7 | source PDF p.36 | DSC5003_7application.pdf
+Example: Airline reservations
+Consider the three tiers in a system for airline
+reservations
+Database System
+Airline info, available seats, customer info, etc.
+Application Server
+Logic to make reservations, cancel reservations,
+add new airlines, etc.
+Client Program
+Log in different users, display forms and human-
+readable output
+CityU DSC5003 36
+Topic 7 | source PDF p.37 | DSC5003_7application.pdf
+Example: Course Enrollment
+ Student enrollment system tiers
+ Database System
+Student information, course information, instructor
+information, course availability, pre-requisites, etc.
+ Application Server
+Logic to add a course, drop a course, create a
+new course, etc.
+ Client Program
+Log in different users (students, staff, faculty),
+display forms and human-readable output
+CityU DSC5003 37
+28 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 29 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 8 | source PDF p.13 | DSC5003_8time-complexity.pdf
+Exercise: What complexity?
+public boolean isPrime(int n)
+{
+ for(int i = Math.sqrt(n); i >= 2; --i)
+ {
+  if(n % i == 0)
+   return false;
+ }
+ return true;
+} 
+Topic 8 | source PDF p.22 | DSC5003_8time-complexity.pdf
+External Merge-Sort23
+29 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 30 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.17 | DSC5003_9storage and indexing.pdf
+Example of Alternative 1 (cont.)
+8bluerectangle6
+4bluesquare5
+2blueround4
+Red
+Red
+Red
+color
+3
+2
+1
+id
+8rectangle
+4square
+2round
+holesshape
+Suppose each page 
+contain only 3 tuples.
+Search key is color.
+Data entries for will be 
+Red, blue
+How about clustered 
+alternative 2?
+How about unclustered
+alternative 2?
+Topic 9 | source PDF p.23 | DSC5003_9storage and indexing.pdf
+Example B+ Tree
+ Search begins at root, and key comparisons direct it to 
+a leaf.
+ Search for 5*, 15*, all data entries >= 24* ...
+17 24 30
+2* 3* 5* 7* 14* 16* 19* 20* 22* 24* 27* 29* 33* 34* 38* 39*
+13
+30 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 31 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.25 | DSC5003_9storage and indexing.pdf
+Inserting a Data Entry into a B+ Tree
+ Find correct leaf L.
+ Put data entry onto L.
+ If L has enough space, done!
+ Else, must split L (into L and a new node L2)
+ Redistribute entries evenly, copy up middle key.
+ Insert index entry pointing to L2 into parent of L.
+ This can happen recursively
+ To split index node, redistribute entries evenly, but push up middle key.  
+(Contrast with leaf splits.)
+Topic 9 | source PDF p.26 | DSC5003_9storage and indexing.pdf
+Inserting 8* into Example B+ Tree
+Note:
+ why minimum 
+occupancy is 
+guaranteed.
+ Difference between 
+copy-up and push-
+up.
+2* 3* 5* 7* 8*
+5
+Entry to be inserted in parent node.
+(Note that 5 is
+continues to appear in the leaf.)
+s copied up and
+appears once in the index. Contrast
+5 24 30
+17
+13
+Entry to be inserted in parent node.
+(Note that 17 is pushed up and only
+this with a leaf split.)
+2* 3* 5* 7*
+17 24 3013
+How many index 
+pages are involved 
+in insert?
+31 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 32 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.27 | DSC5003_9storage and indexing.pdf
+Example B+ Tree After Inserting 8*
+Notice that root was split, leading to increase in height.
+2* 3*
+Root
+17
+24 30
+14* 16* 19* 20* 22* 24* 27* 29* 33* 34* 38* 39*
+135
+7*5* 8*
+Topic 9 | source PDF p.28 | DSC5003_9storage and indexing.pdf
+Deleting a Data Entry from a B+ Tree
+ Start at root, find leaf L where entry belongs.
+ Remove the entry.
+ If L is at least half-full, done! 
+ If L has only d-1 entries,
+Try to re-distribute, borrowing from sibling
+(adjacent node with same parent as L).
+If re-distribution fails, merge L and sibling.
+ If merge occurred, must delete entry (pointing to L or sibling) from parent 
+of L.
+ Merge could propagate to root, decreasing height.
+32 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 33 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.29 | DSC5003_9storage and indexing.pdf
+Example Tree After (Inserting 8*, 
+Then) Deleting 19* and 20* ...
+ Deleting 19* is easy.
+ Deleting 20* is done with re-distribution. Notice how middle key is 
+copied up.
+2* 3*
+Root
+17
+24 30
+14* 16* 19* 20* 22* 24* 27* 29* 33* 34* 38* 39*
+135
+7*5* 8*
+Topic 9 | source PDF p.30 | DSC5003_9storage and indexing.pdf
+Example Tree After (Inserting 8*, 
+Then) Deleting 19* and 20* ...
+ Deleting 19* is easy.
+ Deleting 20* is done with re-distribution. Notice how middle key is 
+copied up.
+2* 3*
+Root
+17
+30
+14* 16* 33* 34* 38* 39*
+135
+7*5* 8* 22* 24*
+27
+27* 29*
+33 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 34 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.31 | DSC5003_9storage and indexing.pdf
+... And Then Deleting 24*
+ Must merge.
+ Observe `toss’ of index entry 
+(on right), and `pull down’ of 
+index entry (below).
+30
+22* 27* 29* 33* 34* 38* 39*
+2* 3* 7* 14* 16* 22* 27* 29* 33* 34* 38* 39*5* 8*
+30135 17
+30
+22* 24*
+27
+27* 29*
+17
+30
+135
+27
+Topic 9 | source PDF p.39 | DSC5003_9storage and indexing.pdf
+Exercise for Group Work
+1. Estimate how long an equality search takes in 
+(i) a heap file (ii) a sorted file (iii) a hash file, hashed on the 
+search key, with at most one record matching the search 
+key (i.e., the search is on a key field).
+2. Estimate how long an insertion takes in 
+(i) a heap file (ii) a sorted file (iii) a hash file.
+Assume that insertion in a heap file is at the end, and 
+that the sorted file has no empty slots.
+B = # data 
+pages
+R = 
+#records/p
+age
+D = disk 
+page I/O 
+time
+C = 
+process 
+single 
+record
+H = apply 
+Hash 
+function
+F = index 
+tree fan-
+out
+Typical 
+value
+15 msec 100 
+nanosec
+100 
+nanosec
+100
+34 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 35 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.40 | DSC5003_9storage and indexing.pdf
+Cost of Operations 
+ (a) Scan (b) 
+Equality 
+(c ) Range (d) Insert (e) Delete 
+(1) Heap       
+(2) Sorted       
+(3) Clustered      
+(4) Unclustered 
+Tree index 
+     
+(5) Unclustered 
+Hash index 
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Several assumptions underlie these (rough) estimates!
+Order of magnitude results, omit R,C, H.
+Topic 9 | source PDF p.41 | DSC5003_9storage and indexing.pdf
+I/O Cost of Operations 
+O(BD) if need to 
+keep file compact
+35 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 36 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.47 | DSC5003_9storage and indexing.pdf
+Examples of Clustered Indexes
+ B+ tree index on E.age can be used to get 
+qualifying tuples.
+ How selective is the condition?
+ Is the index clustered?
+ Consider the GROUP BY query.
+ If many tuples have E.age > 10, using E.age
+index and sorting the retrieved tuples may 
+be costly.
+ Clustered E.dno index may be better!
+ Equality queries and duplicates:
+ Clustering on E.hobby helps!
+SELECT E.dno
+FROM Emp E
+WHERE E.age>40
+SELECT E.dno, COUNT (*)
+FROM Emp E
+WHERE E.age>10
+GROUP BY E.dno
+SELECT E.dno
+FROM Emp E
+WHERE E.hobby=‘Stamps’
+Topic 9 | source PDF p.48 | DSC5003_9storage and indexing.pdf
+Indexes with Composite Search Keys
+ Composite Search Keys: Search on 
+a combination of fields.
+ Equality query: Every field value is 
+equal to a constant value. E.g. wrt
+<sal,age> index: age=20 and sal =75
+ Range query:Some field value is not 
+a constant. E.g.: age =20; or age=20 
+and sal > 10
+ Data entries in index sorted by 
+search key to support range 
+queries.
+36 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 37 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 9 | source PDF p.49 | DSC5003_9storage and indexing.pdf
+Index-Only Plans
+With a suitable index, 
+some queries can be 
+answered without 
+retrieving any tuples from 
+one or more relations 
+involved
+SELECT D.mgr, E.eid
+FROM Dept D, Emp E
+WHERE D.dno=E.dno
+SELECT E.dno, COUNT(*)
+FROM Emp E
+GROUP BY  E.dno
+SELECT E.dno, MIN(E.sal)
+FROM Emp E
+GROUP BY  E.dno
+SELECT AVG(E.sal)
+FROM Emp E
+WHERE  E.age=25 AND
+E.sal BETWEEN 3000 AND 5000
+<E.dno,E.eid>
+Tree index!
+<E.dno>
+<E.dno,E.sal>
+Tree index!
+<E. age,E.sal>
+or
+<E.sal, E.age>
+Tree!
+Topic 10 | source PDF p.12 | DSC5003_10query evaluation.pdf
+Access Paths
+❖ An access path is a method of retrieving tuples:
+▪ File scan, or index that matches a selection (in the query) 
+❖ A tree index matches (a conjunction of) terms that 
+involve only attributes in a prefix of the search key.
+▪ E.g., Tree index on <a, b, c>  matches the selection a=5 
+AND b=3, and a=5 AND b>6, but not b=3.
+❖ A hash index matches (a conjunction of) terms that 
+has a term attribute = value for every attribute in the 
+search key of the index.
+▪ E.g., Hash index on <a, b, c>  matches a=5 AND b=3 AND
+c=5; but it does not match b=3, or a=5 AND b=3, or a>5 
+AND b=3 AND c=5.
+37 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 38 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 10 | source PDF p.13 | DSC5003_10query evaluation.pdf
+Exercise 12.4
+Consider the following schema with the Sailors relation:
+Sailors(sid: integer, sname: string, rating: integer, age: real)
+ For each of the following indexes, list whether the index 
+matches the given selection conditions. 
+1. A hash index on the search key <Sailors.sid>
+a. sid<50,000 (Sailors) 
+b. sid=50,000 (Sailors)
+2. A B+-tree on the search key <Sailors.sid>
+a. sid<50,000 (Sailors) 
+b. sid=50,000 (Sailors)
+Topic 10 | source PDF p.14 | DSC5003_10query evaluation.pdf
+Exercise 12.4
+Consider the following schema with the Sailors relation:
+Sailors(sid: integer, sname: string, rating: integer, age: real)
+ For each of the following indexes, list whether the index 
+matches the given selection conditions. 
+1. A hash index on the search key <Sailors.sid>
+a. sid<50,000 (Sailors) No. Hash index cannot deal with inequalities
+b. sid=50,000 (Sailors) Yes
+2. A B+-tree on the search key <Sailors.sid>
+a. sid<50,000 (Sailors) Yes
+b. sid=50,000 (Sailors) Yes
+38 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 39 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 10 | source PDF p.21 | DSC5003_10query evaluation.pdf
+Examples of Index Nested Loops
+ Hash-index (Alt. 2) on sid of Sailors (as inner):
+ Scan Reserves:  1000 page I/Os, 100*1000 tuples.
+ For each Reserves tuple:  1.2 I/Os to get data entry in index, plus 1 I/O to get 
+(the exactly one) matching Sailors tuple.  Total:  220,000 I/Os for finding 
+matches.
+ Hash-index (Alt. 2) on sid of Reserves (as inner):
+ Scan Sailors:  500 page I/Os, 80*500 tuples.
+ For each Sailors tuple:  1.2 I/Os to find index page with data entries, plus 
+cost of retrieving matching Reserves tuples.  Assuming uniform distribution, 
+2.5 reservations per sailor (100,000 R/ 40,000 S).  Cost of retrieving them  is 1 
+or 2.5 I/Os depending on whether the index is clustered.
+Topic 10 | source PDF p.22 | DSC5003_10query evaluation.pdf
+Exercise 14.4.1
+ Consider the join R.a with S.b given the following 
+information. The cost measure is the number of page 
+I/Os, ignoring the cost of writing out the result.
+ Relation R contains 10,000 tuples and has 10 tuples per 
+page.
+ Relation S contains 2000 tuples, also 10 tuples per page.
+ Attribute b is the primary key for S.
+ Both relations are stored as heap files. No indexes are 
+available.
+ What is the cost of joining R and S using nested loop 
+join? R is the outer relation.
+ How many tuples does the join of R and S produce, at 
+most, and how many pages are required to store the 
+result of the join back on disk?
+39 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 40 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 10 | source PDF p.24 | DSC5003_10query evaluation.pdf
+Example of Sort-Merge Join
+ Cost:  sort + scan = 
+(M log M + N log N) + (M+N) [sid is key]
+ The cost of scanning, M+N, could be M*N (very unlikely!)
+ With enough buffer pages, both Reserves and Sailors can 
+be sorted in 2 passes; total join I/O cost: 7500. (M=500, 
+N=1000) 
+sid sname rating age
+22 dustin 7 45.0
+28 yuppy 9 35.0
+31 lubber 8 55.5
+44 guppy 5 35.0
+58 rusty 10 35.0
+sid bid day rname
+28 103 12/4/96 guppy
+28 103 11/3/96 yuppy
+31 101 10/10/96 dustin
+31 102 10/12/96 lubber
+31 101 10/11/96 lubber
+58 103 11/12/96 dustin
+Topic 10 | source PDF p.25 | DSC5003_10query evaluation.pdf
+Exercise 14.4.3
+ Consider the join R.a with S.b given the following 
+information. The cost measure is the number of page 
+i/Os, ignoring the cost of writing out the result.
+ Relation R contains 10,000 tuples and has 10 tuples per page.
+ Relation S contains 2000 tuples, also 10 tuples per page.
+ Attribute b is the primary  key for S.
+ Both relations are stored as heap files. No indexes are 
+available.
+ What is the cost of joining R and S using a sort-merge 
+join? Assume that the number of I/Os for sorting a table 
+T is 4 *pages_in_T .
+40 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 41 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 10 | source PDF p.29 | DSC5003_10query evaluation.pdf
+Schema for Examples
+ Similar to old schema; rname added for variations.
+ Reserves:
+ Each tuple is 40 bytes long,  100 tuples per page, 1000 pages.
+ Sailors:
+ Each tuple is 50 bytes long,  80 tuples per page, 500 pages. 
+Sailors (sid: integer, sname: string, rating: integer, age: real)
+Reserves (sid: integer, bid: integer, day: dates, rname: string)
+Topic 10 | source PDF p.30 | DSC5003_10query evaluation.pdf
+Motivating Example
+ Page based selection Cost:  
+1000+1000*500 I/Os
+ By no means the worst plan! 
+ Misses several opportunities: 
+selections could have been 
+‘pushed’ earlier, no use is 
+made of any available 
+indexes, etc.
+ Goal of optimization:  To find 
+more efficient plans that 
+compute the same answer. 
+SELECT S.sname
+FROM Reserves R, Sailors S
+WHERE R.sid=S.sid AND
+R.bid=100 AND S.rating>5
+Reserves Sailors
+sid=sid
+bid=100 rating > 5
+sname
+Reserves Sailors
+sid=sid
+bid=100 rating > 5
+sname
+(Simple Nested Loops)
+(On-the-fly)
+(On-the-fly)
+RA Tree:
+Plan:
+𝜋
+𝜋
+σ
+41 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 42 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 10 | source PDF p.31 | DSC5003_10query evaluation.pdf
+Alternative Plans 1 
+(No Indexes)
+ Main difference:  push selects.
+ With 5 buffer pages, cost of plan:
+ Scan Reserves (1000) + write temp T1 (10 pages, if we have 
+100 boats, uniform distribution).
+ Scan Sailors (500) + write temp T2 (250 pages, if we have 
+10 ratings, uniform distribution).
+ Sort T1 (2*2*10), sort T2 (2*4*250), merge (10+250)
+ Total:  (1000+10+500+250)+(40+2000+260) = 4060 page 
+I/Os.
+Reserves Sailors
+sid=sid
+bid=100 
+sname (On-the-fly)
+rating > 5(Scan;write to temp T1) (Scan;write totemp T2)
+(Sort-Merge Join)
+σ σ
+𝜋
+Topic 10 | source PDF p.32 | DSC5003_10query evaluation.pdf
+Alternative Plan 2
+With Indexes
+ An unclustered hash index on sid of 
+Sailors
+ And clustered index on bid of 
+Reserves, we get 100,000/100 =  1000 
+tuples on 1000/100 = 10 pages for 
+selection.
+Join column sid is a key for Sailors.
+⇒ At most one matching tuple, unclustered index on sid OK. 
+Decision not to push rating>5 before the join:
+there is an index on sid of Sailors, don’t want to compute 
+selection
+Cost:  Selection of Reserves tuples (10 I/Os).
+For each, must get matching Sailors tuple (1000*(1.2+1)).
+Total 2210 page I/Os.
+Reserves
+Sailors
+sid=sid
+bid=100 
+sname (On-the-fly)
+rating > 5
+(Use hash
+index; do
+not write
+result to 
+temp)
+(Index Nested Loops,
+with pipelining )
+(On-the-fly)
+σ
+σ
+𝜋
+42 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 43 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.16 | DSC5003-11parallelism.pdf
+Parallel Execution of RA Operators: 
+Grouping
+ Data: R(K,A,B,C)
+ Query: select A, sum(C) from R group by R.A
+ We consider the following situations
+ R is hash-partitioned on A
+ R is block-partitioned
+ R is hash-partitioned on K
+Topic 11 | source PDF p.17 | DSC5003-11parallelism.pdf
+Parallel Execution of RA Operators: 
+Grouping
+ Data: R(K,A,B,C)
+ Query: select A, sum(C) from R group by R.A
+ If R is block-partitioned or hash-partitioned on K
+43 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 44 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.18 | DSC5003-11parallelism.pdf
+Speedup and Scaleup
+ Query: select A, sum(C) from R group by R.A
+ Runtime: only consider IO/costs
+ Data distribution can be done in parallel
+ Suppose data is without skew
+ We double the number of nodes
+ Running time becomes a half of the original
+ Each node holds only 50% number of chunks as before
+ We double both the number of nodes and the size of R
+ Running time remains the same
+Topic 11 | source PDF p.19 | DSC5003-11parallelism.pdf
+Parallel Execution of RA Operators: 
+Partitioned Hash-Join
+ Data: R(K1,A,B), S(K2,A,B)
+ Query: R(K1,A,B)⋈S(K2,A,B)
+ Initially, both R and S are partitioned on K1 and K2
+44 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 45 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.20 | DSC5003-11parallelism.pdf
+Parallel Join
+Topic 11 | source PDF p.21 | DSC5003-11parallelism.pdf
+Broadcast Join
+Why do we want to broadcast S?
+45 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 46 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.22 | DSC5003-11parallelism.pdf
+Putting it Together: Parallel Query Plan 
+Example
+ Order(oid, item, date), Line(item, …)
+ We want to find all orders from today, along with the items ordered
+Topic 11 | source PDF p.23 | DSC5003-11parallelism.pdf
+Parallel Query Plan Example
+46 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 47 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.24 | DSC5003-11parallelism.pdf
+Parallel Query Plan Example
+Topic 11 | source PDF p.25 | DSC5003-11parallelism.pdf
+Parallel Query Plan Example
+47 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 48 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.38 | DSC5003-11parallelism.pdf
+Vanilla MapReduce: Word Count
+ Problem: Count the number of times each distinct word appears in the huge text files
+ Applications
+ Analyze web server logs to find popular URLs
+ Statistical machine translation: Need to count number of times every 5-word sequence occurs in 
+a large corpus of documents
+Topic 11 | source PDF p.39 | DSC5003-11parallelism.pdf
+Word Count
+48 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 49 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.42 | DSC5003-11parallelism.pdf
+Projection
+ Map process
+Input: (rowkey key, tuple g)
+Tuple g -> Tuple t (by projection)
+Emit(tuple t, null)
+ Reduce process
+Input: (tuple g, values)
+Pairs with same keys are grouped together
+Emit(tuple t, null) Can reducer be skipped?
+Topic 11 | source PDF p.44 | DSC5003-11parallelism.pdf
+Intersection
+R∩S
+Map process
+Input: (rowkey key, tuple g)
+?
+Reduce process
+Input: (tuple g, values)
+?
+49 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 50 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.45 | DSC5003-11parallelism.pdf
+Intersection
+R∩S
+Map process
+Input: (rowkey key, tuple g)
+Emit a pair (tuple g, null)
+Reduce process
+Input: (tuple g, values)
+Emit(tuple g, null) if values.length=2
+Topic 11 | source PDF p.46 | DSC5003-11parallelism.pdf
+Difference
+R-S
+Map process
+Input: (rowkey key, tuple g)
+?
+Reduce process
+Input: (tuple g, values)
+?
+50 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 51 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.47 | DSC5003-11parallelism.pdf
+Difference
+R-S
+Map process
+Input: (rowkey key, tuple g)
+Emit a pair (tuple g, setName) \\ R or S
+Reduce process
+Input: (tuple g, values)
+Emit(tuple g, null) if values.length=1 and 
+values[0]=R
+Topic 11 | source PDF p.48 | DSC5003-11parallelism.pdf
+Join
+ Compute the natural join 𝑅 𝐴, 𝐵 ⋈ 𝑆(𝐵, 𝐶)
+ 𝑅 and 𝑆 are each stored in files
+ Tuples are pairs (𝑎, 𝑏) or (𝑐, 𝑑)
+𝑨 𝑩
+𝑎1 𝑏1
+𝑎2 𝑏2
+𝑎3 𝑏3
+𝑎4 𝑏4
+𝑩 𝑪
+𝑏2 𝑐1
+𝑏2 𝑐2
+𝑏3 𝑐3
+𝑏5 𝑐4
+⋈ =
+𝑨 𝑩 𝑪
+𝑎2 𝑏2 𝑐1
+𝑎2 𝑏2 𝑐2
+𝑎3 𝑏3 𝑐3
+51 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 52 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.49 | DSC5003-11parallelism.pdf
+Join
+Map process
+Input: (rowkey key, tuple g)
+?
+Reduce process
+Input: (tuple g, values)
+?
+Topic 11 | source PDF p.50 | DSC5003-11parallelism.pdf
+Join
+ Map process
+ Each input tuple 𝑅 𝑎, 𝑏 , Emit(𝑏, 𝑎, 𝑅 )
+ Each input tuple S 𝑏, 𝑐 ，Emit(𝑏, 𝑐, 𝑆 )
+ Reduce process
+ Matches all pairs (𝑏, 𝑎, 𝑅 ) with all (𝑏, 𝑐, 𝑆 ) and Emit(𝑏, (𝑎, 𝑐))
+52 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 53 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.64 | DSC5003-11parallelism.pdf
+Examples of Spark RDD Operations
+Topic 11 | source PDF p.76 | DSC5003-11parallelism.pdf
+DataFrames
+ Like RDD, also an immutable distributed collection of data
+ Organized into named columns rather than individual objects
+ Just like a relation
+ Elements are untyped objects called Row’s
+ Similar API as RDDs with additional methods
+people = spark.read().textFile(…);
+ageCol = people.col(“age”);
+ageCol.plus(10); // creates a new DataFrame
+53 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 54 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 11 | source PDF p.77 | DSC5003-11parallelism.pdf
+Datasets
+ Similar to DataFrames, except that elements must be typed objects
+ E.g.: Dataset<People> rather than Dataset<Row>
+ Can detect errors during compilation time
+ DataFrames are aliased as Dataset<Row>
+df.createOrReplaceTempView("people"); 
+Dataset<Row> sqlDF = spark.sql("SELECT * FROM people"); 
+sqlDF.show(); 
+// +----+-------+
+// | age| name|
+// +----+-------+
+// |null|Michael|
+// | 30| Andy|
+// | 19| Justin|
+// +----+-------+
+How to use Spark SQL: https://spark.apache.org/docs/2.2.0/sql-programming-guide.html
+Topic 11 | source PDF p.78 | DSC5003-11parallelism.pdf
+Execution Steps
+Logical 
+Plan
+Physica
+l Plan
+Catalog
+Optimizer
+RDDs
+…
+Data
+Source
+API
+S Q L
+C ode
+G enerator
+D ata 
+F rames
+54 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 55 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.31 | DSC5003_12transaction.pdf
+Scheduling examples
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+A B
+$50 $200
+A B
+$159 $106
+A B
+$159 $106
+Starting 
+Balance
+Same 
+result!
+Serial schedule T1,T2:
+Interleaved schedule 1:
+Topic 12 | source PDF p.32 | DSC5003_12transaction.pdf
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+A B
+$50 $200
+A B
+$159 $106
+A B
+$159 $112
+Starting 
+Balance
+Different 
+result 
+than 
+serial 
+T1,T2!
+Serial schedule T1,T2:
+Interleaved schedule 2:
+Scheduling examples
+55 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 56 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.33 | DSC5003_12transaction.pdf
+T1
+T2
+A+=100 B -= 100
+A *= 1.06 B *= 1.06
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+A B
+$50 $200
+A B
+$153 $112
+A B
+$159 $112
+Starting 
+Balance
+Different 
+result than 
+serial T2,T1
+ALSO!
+Serial schedule T2,T1:
+Interleaved schedule 2:
+Scheduling examples
+Topic 12 | source PDF p.36 | DSC5003_12transaction.pdf
+Serializable?
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Same as a serial schedule 
+for all possible values of 
+A, B = serializable
+Serial schedules:
+A B
+T1,T2 1.06*(A+100) 1.06*(B-100)
+T2,T1 1.06*A + 100 1.06*B - 100
+A B
+1.06*(A+100) 1.06*(B-100)
+56 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 57 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.37 | DSC5003_12transaction.pdf
+Serializable?
+T1
+T2
+A += 100 B -= 100
+A *= 1.06 B *= 1.06
+Not equivalent to any 
+serializable schedule = 
+not serializable
+Serial schedules:
+A B
+T1,T2 1.06*(A+100) 1.06*(B-100)
+T2,T1 1.06*A + 100 1.06*B - 100
+A B
+1.06*(A+100) 1.06*B - 100
+Topic 12 | source PDF p.49 | DSC5003_12transaction.pdf
+Exercise
+ Two actions conflict if all the conditions hold
+ i) they are part of different TXNs, 
+ ii) they involve the same variable, 
+ iii) at least one of them is a write
+Find all the other 
+conflicts
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+57 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 58 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.50 | DSC5003_12transaction.pdf
+Exercise: Answer
+ Two actions conflict if all the conditions hold
+ i) they are part of different TXNs, 
+ ii) they involve the same variable, 
+ iii) at least one of them is a write
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+Topic 12 | source PDF p.52 | DSC5003_12transaction.pdf
+Are they conflict 
+equivalent?
+ “They involve the same actions of the same TXNs” does not hold
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+NO
+58 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 59 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.53 | DSC5003_12transaction.pdf
+Are they conflict 
+equivalent?
+ “Every pair of conflicting actions of two TXNs are ordered in 
+the same way” does not hold
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+Topic 12 | source PDF p.54 | DSC5003_12transaction.pdf
+Are they conflict 
+equivalent?
+ “Every pair of conflicting actions of two TXNs are ordered in 
+the same way” does not hold
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+NO
+59 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 60 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.55 | DSC5003_12transaction.pdf
+Are they conflict 
+equivalent?
+ They involve the same actions of the same TXNs
+ Every pair of conflicting actions of two TXNs are ordered in the 
+same way
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+Topic 12 | source PDF p.56 | DSC5003_12transaction.pdf
+Are they conflict 
+equivalent?
+ They involve the same actions of the same TXNs
+ Every pair of conflicting actions of two TXNs are ordered in the 
+same way
+YES
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+60 | Source slides retained verbatim; corrections are in the audited cheat sheet.
+
+--- page 61 ---
+DSC5003 | ORIGINAL EXERCISES / EXAMPLES
+Topic 12 | source PDF p.57 | DSC5003_12transaction.pdf
+The Conflict Graph
+ Consider a graph where the nodes are TXNs, and 
+there is an edge from Ti →Tj if any actions in Ti precede 
+and conflict with any actions in Tj
+T1 T2
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+Theorem: Schedule is conflict serializable
+if and only if its conflict graph is acyclic
+Topic 12 | source PDF p.58 | DSC5003_12transaction.pdf
+Is this schedule conflict 
+serializable ?
+1. Find all conflicts
+2. Model the schedule as a conflict graph
+3. Check whether the graph has a cycle
+ Yes → not conflict serializable
+ No → conflict serializable
+T1 T2
+T1
+T2
+R(A) R(B)W(A) W(B)
+R(A) R(B)W(A) W(B)
+NO
+61 | Source slides retained verbatim; corrections are in the audited cheat sheet.

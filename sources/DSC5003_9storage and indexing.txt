@@ -1,0 +1,727 @@
+--- page 1 ---
+DSC 5003
+Overview of Storage 
+and Indexing
+Instructor: Yu Yang
+yuyang@cityu.edu.hk
+
+--- page 2 ---
+System Issues: How to Build a DBMS
+Query Optimization
+and Execution
+Relational Operators
+Files and Access Methods
+Buffer Management
+Disk Space Management
+DB
+Discussed so far
+New topic
+
+--- page 3 ---
+Data on External Storage
+ Disks: Can retrieve random page at fixed cost
+ But reading several consecutive pages is much cheaper 
+than reading them in random order
+ Tapes: Can read pages only in sequence
+ Cheaper than disks; used for archival storage
+ File organization: Method of arranging a file of records on external 
+storage.
+ Record id (rid) is sufficient to physically locate record
+ Indexes are data structures that allow us to find the record 
+ids of records with given values in index search key fields
+ Architecture:
+ Buffer manager gets pages from external storage to main memory buffer 
+pool. 
+ File and index layers make calls to the buffer manager.
+
+--- page 4 ---
+Alternative File Organizations
+Many alternatives exist, each ideal for some situations, but not so 
+good in others:
+ Heap (random order) files: Suitable when typical access is a file scan 
+retrieving all records.
+ Sorted Files: Best if records must be retrieved in some order, or only a 
+‘range’ of records is needed.
+ Indexes: Data has some structures and can be organized via trees or 
+hashing.  
+ Like sorted files, they speed up searches for a subset of records, based on 
+values in certain (“search key”) fields
+ Updates are much faster than in sorted files.
+
+--- page 5 ---
+How about relations?
+ Relation is typically stored as a file of records (= tuples)
+ A file corresponds to several pages
+ Page size is typically 4KB – 8KB.
+ If use Sorted files: can sort on only one order.
+
+--- page 6 ---
+Indexes
+
+--- page 7 ---
+Indexes
+ An index on a file speeds up selections on the search key fields 
+for the index.
+ Any subset of the fields of a relation can be the search key for an 
+index on the relation (e.g., age or color).
+ Search key is not the same as key (minimal set of fields that uniquely 
+identify a record in a relation).
+ An index contains a collection of data entries, and supports 
+efficient retrieval of all data entries k* with a given search key 
+value k.
+
+--- page 8 ---
+Alternatives for Data Entry k* in Index
+ Three alternatives:
+ Data record with search key value k
+ <k, rid of data record with search key value k>
+ <k, list of rids of data records with search key value k>
+
+--- page 9 ---
+Example of Alternative 1
+8bluerectangle6
+4bluesquare5
+2blueround4
+Red
+Red
+Red
+color
+3
+2
+1
+Loca-
+tion
+8rectangle
+4square
+2round
+holesshape
+6 data entries, 
+sorted by color
+
+--- page 10 ---
+Alternatives for Data Entries (Contd.)
+ Alternative 1:
+ If this is used, index structure is actually a special file organization (like a 
+Heap file or sorted file).
+ At most one index on a given collection of data records can use 
+Alternative 1.
+ If data records are very large,  # of pages containing data entries is high.  
+ Implies size of auxiliary information in the index is also large, typically. 
+ Otherwise, data records are duplicated
+
+--- page 11 ---
+Example of Alternative 2
+blue6
+blue5
+blue4
+Red
+Red
+Red
+color
+3
+2
+1
+Loca-
+tion
+6 data entries, 
+sorted by color
+
+--- page 12 ---
+Example of Alternative 3
+Loca-
+tions
+color
+1, 2, 3 Red
+4,5,6 Blue
+2 data entries, 
+variable length
+
+--- page 13 ---
+Alternatives for Data Entries (Contd.)
+ Alternatives 2 and 3:
+ Data entries typically much smaller than data records.  
+ So, better than Alternative 1 with large data records.
+ Alternative 3 more compact than Alternative 2.
+
+--- page 14 ---
+Index Types
+
+--- page 15 ---
+Index Classification
+ Primary vs. secondary:  If search key contains primary key, then 
+called primary index.
+ Unique index:  Search key uniquely identifies record.
+ Clustered vs. unclustered:  If order of data records is the same as, or 
+‘close to’, order of data entries, then called clustered index.
+ Alternative 1 implies clustered; in practice, clustered also 
+implies Alternative 1 (since sorted files are rare); strictly, not 
+vise-versa.
+ A file can be clustered on at most one search key.
+ Cost of retrieving data records through index varies greatly
+based on whether index is clustered or not!
+
+--- page 16 ---
+Clustered vs. Unclustered Index
+ Suppose that Alternative (2) is used for data entries, and that the data 
+records are stored in a Heap file.
+ To build clustered index, first sort the Heap file (with some free space on 
+each page for future inserts).  
+ Overflow pages may be needed for insertions.  (Thus, order of data records is 
+‘close to’, but not identical to, the sort order.)
+Index entries
+Data entries
+direct search for 
+(Index File)
+(Data file)
+Data Records
+data entries
+Data entries
+Data Records
+CLUSTERED UNCLUSTERED
+
+--- page 17 ---
+Example of Alternative 1 (cont.)
+8bluerectangle6
+4bluesquare5
+2blueround4
+Red
+Red
+Red
+color
+3
+2
+1
+id
+8rectangle
+4square
+2round
+holesshape
+Suppose each page 
+contain only 3 tuples.
+Search key is color.
+Data entries for will be 
+Red, blue
+How about clustered 
+alternative 2?
+How about unclustered
+alternative 2?
+
+--- page 18 ---
+Hash-Based Indexes
+ Good for equality selections.
+Index is a collection of buckets. Bucket = 
+primary page plus zero or more overflow
+pages.
+Hashing function h:  h(r) = bucket in which 
+record r belongs. h looks at the search key
+fields of r.
+ If Alternative (1) is used, the buckets contain the data records; 
+otherwise, they contain <key, rid> or <key, rid-list> pairs.
+
+--- page 19 ---
+An example
+
+
+--- page 20 ---
+Tree-Based Indexes
+ ``Find all students with gpa > 3.0’’
+ If data is in sorted file, do binary search to find first such student, then 
+scan to find others.
+ Cost of binary search can be quite high.
+ Simple idea:  Create an `index’ file.
+Can do binary search on (smaller) index file!
+Page 1 Page 2 Page NPage 3 Data File
+k2 kNk1 Index File
+
+--- page 21 ---
+Tree-Based Indexes (2)
+P0 K 1 P 1 K 2 P 2 K m P m
+index entry
+10* 15* 20* 27* 33* 37* 40* 46* 51* 55* 63* 97*
+20 33 51 63
+40 Root
+
+--- page 22 ---
+B+ Tree:  The Most Widely Used Index
+ Insert/delete at log F N cost; keep tree height-balanced.   (F = fanout, 
+N = # leaf pages)
+ Minimum 50% occupancy (except for root).  Each node contains d <=  
+m <= 2d entries.  The parameter d is called the order of the tree.
+Index Entries
+Data Entries
+Root
+
+--- page 23 ---
+Example B+ Tree
+ Search begins at root, and key comparisons direct it to 
+a leaf.
+ Search for 5*, 15*, all data entries >= 24* ...
+17 24 30
+2* 3* 5* 7* 14* 16* 19* 20* 22* 24* 27* 29* 33* 34* 38* 39*
+13
+
+--- page 24 ---
+B+ Trees in Practice
+ Typical order: 100.  Typical fill-factor: 67%.
+ average fanout = 133
+ Typical capacities:
+ Height 4: 1334 = 312,900,700 records
+ Height 3: 1333 =     2,352,637 records
+ Can often hold top levels in buffer pool:
+ Level 1 =           1 page  =     8 Kbytes
+ Level 2 =      133 pages =     1 Mbyte
+ Level 3 = 17,689 pages = 133 MBytes
+
+--- page 25 ---
+Inserting a Data Entry into a B+ Tree
+ Find correct leaf L.
+ Put data entry onto L.
+ If L has enough space, done!
+ Else, must split L (into L and a new node L2)
+ Redistribute entries evenly, copy up middle key.
+ Insert index entry pointing to L2 into parent of L.
+ This can happen recursively
+ To split index node, redistribute entries evenly, but push up middle key.  
+(Contrast with leaf splits.)
+
+--- page 26 ---
+Inserting 8* into Example B+ Tree
+Note:
+ why minimum 
+occupancy is 
+guaranteed.
+ Difference between 
+copy-up and push-
+up.
+2* 3* 5* 7* 8*
+5
+Entry to be inserted in parent node.
+(Note that 5 is
+continues to appear in the leaf.)
+s copied up and
+appears once in the index. Contrast
+5 24 30
+17
+13
+Entry to be inserted in parent node.
+(Note that 17 is pushed up and only
+this with a leaf split.)
+2* 3* 5* 7*
+17 24 3013
+How many index 
+pages are involved 
+in insert?
+
+--- page 27 ---
+Example B+ Tree After Inserting 8*
+Notice that root was split, leading to increase in height.
+2* 3*
+Root
+17
+24 30
+14* 16* 19* 20* 22* 24* 27* 29* 33* 34* 38* 39*
+135
+7*5* 8*
+
+--- page 28 ---
+Deleting a Data Entry from a B+ Tree
+ Start at root, find leaf L where entry belongs.
+ Remove the entry.
+ If L is at least half-full, done! 
+ If L has only d-1 entries,
+Try to re-distribute, borrowing from sibling
+(adjacent node with same parent as L).
+If re-distribution fails, merge L and sibling.
+ If merge occurred, must delete entry (pointing to L or sibling) from parent 
+of L.
+ Merge could propagate to root, decreasing height.
+
+--- page 29 ---
+Example Tree After (Inserting 8*, 
+Then) Deleting 19* and 20* ...
+ Deleting 19* is easy.
+ Deleting 20* is done with re-distribution. Notice how middle key is 
+copied up.
+2* 3*
+Root
+17
+24 30
+14* 16* 19* 20* 22* 24* 27* 29* 33* 34* 38* 39*
+135
+7*5* 8*
+
+--- page 30 ---
+Example Tree After (Inserting 8*, 
+Then) Deleting 19* and 20* ...
+ Deleting 19* is easy.
+ Deleting 20* is done with re-distribution. Notice how middle key is 
+copied up.
+2* 3*
+Root
+17
+30
+14* 16* 33* 34* 38* 39*
+135
+7*5* 8* 22* 24*
+27
+27* 29*
+
+--- page 31 ---
+... And Then Deleting 24*
+ Must merge.
+ Observe `toss’ of index entry 
+(on right), and `pull down’ of 
+index entry (below).
+30
+22* 27* 29* 33* 34* 38* 39*
+2* 3* 7* 14* 16* 22* 27* 29* 33* 34* 38* 39*5* 8*
+30135 17
+30
+22* 24*
+27
+27* 29*
+17
+30
+135
+27
+
+--- page 32 ---
+Efficiency Analysis
+When to use what index
+
+--- page 33 ---
+Cost Model for Our Analysis
+Notations:
+ B:  The number of data pages
+ R:  Number of records per page
+ H:  time to apply the hash function
+ D:  (Average) time to read or write disk page
+ C:  (Average) time to process a record (e.g., to compare a field value 
+to a selection constant)
+ Average-case analysis; based on several simplistic assumptions.
+Good enough to show the overall trends!
+
+--- page 34 ---
+The I/O cost dominates
+ Efficiency gap between memory and disk
+ And, 
+B = # data 
+pages
+R = 
+#records/p
+age
+D = disk 
+page I/O 
+time
+C = 
+process 
+single 
+record
+H = apply 
+Hash 
+function
+F = index 
+tree fan-
+out
+Typical 
+value
+15 mlsec 100 
+nanosec
+100 
+nanosec
+100
+Parameters of the Analysis Mlsec=10−3s      Nanosec=10−9s   
+
+--- page 35 ---
+Comparing File Organizations
+ Heap files (random order; insert at eof)
+ Sorted files
+ Clustered B+ tree file, Alternative (1)
+ Heap file with unclustered B + tree index 
+ Heap file with unclustered hash index
+ NOTE indexes are on <age,sal>
+
+--- page 36 ---
+Assumptions in Our Analysis
+ Heap Files:
+ Equality selection on key; exactly one match.
+ Sorted Files:
+ Files compacted after deletions.
+ Clustered files: pages typically 67% full.
+⇒ Total number pages needed = 1.5 B.
+ (Unclustered) Indexes: 
+ Alt (2), (3): data entry size = 10% size of record 
+ Hash: No overflow buckets.
+ 80% page occupancy.
+⇒ Index size = 1.25 B data size.
+⇒ #data entries/page = 10 (0.8R) = 8R.
+ Tree: 67% page occupancy of index pages (this is typical).
+⇒ #leaf pages = (1.5 B) 0.1 = 0.15 B.
+⇒ #data entries/page = 10 (0.67R) = 6.7R.
+
+--- page 37 ---
+Operations to Compare
+ Scan: Fetch all records from disk
+ Equality search (e.g., “age = 30”)
+ Range selection (e.g., “age > 30”)
+ Insert a record
+ Delete a record
+
+--- page 38 ---
+Scanning Cost
+ Heap file: B(D + RC).
+ for each page (B)
+ Read the page (D)
+ For each record (R), process the record (C).
+ Sorted File: B(D + RC). 
+ Have to go through all pages.
+ Clustered File: 1.5B (D+RC).
+ Pages only 67% full.
+ Unclustered Tree Index: >BR(D+C). Bad!
+ for each record (BR)
+ retrieve page and find record (D + C).
+
+--- page 39 ---
+Exercise for Group Work
+1. Estimate how long an equality search takes in 
+(i) a heap file (ii) a sorted file (iii) a hash file, hashed on the 
+search key, with at most one record matching the search 
+key (i.e., the search is on a key field).
+2. Estimate how long an insertion takes in 
+(i) a heap file (ii) a sorted file (iii) a hash file.
+Assume that insertion in a heap file is at the end, and 
+that the sorted file has no empty slots.
+B = # data 
+pages
+R = 
+#records/p
+age
+D = disk 
+page I/O 
+time
+C = 
+process 
+single 
+record
+H = apply 
+Hash 
+function
+F = index 
+tree fan-
+out
+Typical 
+value
+15 msec 100 
+nanosec
+100 
+nanosec
+100
+
+--- page 40 ---
+Cost of Operations 
+ (a) Scan (b) 
+Equality 
+(c ) Range (d) Insert (e) Delete 
+(1) Heap       
+(2) Sorted       
+(3) Clustered      
+(4) Unclustered 
+Tree index 
+     
+(5) Unclustered 
+Hash index 
+     
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Several assumptions underlie these (rough) estimates!
+Order of magnitude results, omit R,C, H.
+
+--- page 41 ---
+I/O Cost of Operations 
+O(BD) if need to 
+keep file compact
+
+--- page 42 ---
+Selecting Indexes
+
+--- page 43 ---
+Create Indexes in SQL
+ SQL supports many options for creating index (more 
+than we can cover).
+ Sample Syntax: 
+create index IX_Product_Color
+on Product (Color);
+ More examples:
+CREATE [UNIQUE] INDEX index_name
+ON table_name (column_name)
+
+--- page 44 ---
+Understanding the Workload
+ For each query in the workload:
+ Which relations does it access?
+ Which attributes are retrieved?
+ Which attributes are involved in selection/join conditions?  How 
+selective are these conditions likely to be? 
+ For each update in the workload:
+ Which attributes are involved in selection/join conditions?  How 
+selective are these conditions likely to be?
+ The type of update (INSERT/DELETE/UPDATE), and the attributes 
+that are affected.
+
+--- page 45 ---
+Choice of Indexes
+ What indexes should we create?
+ Which relations should have indexes?  
+ What field(s) should be the search key?  
+ Should we build several indexes?
+ For each index, what kind of an index should it be?
+ Clustered?  Hash/tree?  
+
+--- page 46 ---
+Choice of Indexes (Contd.)
+ One approach: Consider the most important queries in turn.  Consider 
+the best plan using the current indexes, and see if a better plan is 
+possible with an additional index.  If so, create it.
+ Obviously, this implies that we must understand how a DBMS evaluates 
+queries and creates query evaluation plans!
+ For now, we discuss simple 1-table queries.
+ Before creating an index, must also consider the impact on updates in 
+the workload!
+ Trade-off: Indexes can make queries go faster, updates slower.  Require disk 
+space, too.
+
+--- page 47 ---
+Examples of Clustered Indexes
+ B+ tree index on E.age can be used to get 
+qualifying tuples.
+ How selective is the condition?
+ Is the index clustered?
+ Consider the GROUP BY query.
+ If many tuples have E.age > 10, using E.age
+index and sorting the retrieved tuples may 
+be costly.
+ Clustered E.dno index may be better!
+ Equality queries and duplicates:
+ Clustering on E.hobby helps!
+SELECT E.dno
+FROM Emp E
+WHERE E.age>40
+SELECT E.dno, COUNT (*)
+FROM Emp E
+WHERE E.age>10
+GROUP BY E.dno
+SELECT E.dno
+FROM Emp E
+WHERE E.hobby=‘Stamps’
+
+--- page 48 ---
+Indexes with Composite Search Keys
+ Composite Search Keys: Search on 
+a combination of fields.
+ Equality query: Every field value is 
+equal to a constant value. E.g. wrt
+<sal,age> index: age=20 and sal =75
+ Range query:Some field value is not 
+a constant. E.g.: age =20; or age=20 
+and sal > 10
+ Data entries in index sorted by 
+search key to support range 
+queries.
+
+
+--- page 49 ---
+Index-Only Plans
+With a suitable index, 
+some queries can be 
+answered without 
+retrieving any tuples from 
+one or more relations 
+involved
+SELECT D.mgr, E.eid
+FROM Dept D, Emp E
+WHERE D.dno=E.dno
+SELECT E.dno, COUNT(*)
+FROM Emp E
+GROUP BY  E.dno
+SELECT E.dno, MIN(E.sal)
+FROM Emp E
+GROUP BY  E.dno
+SELECT AVG(E.sal)
+FROM Emp E
+WHERE  E.age=25 AND
+E.sal BETWEEN 3000 AND 5000
+<E.dno,E.eid>
+Tree index!
+<E.dno>
+<E.dno,E.sal>
+Tree index!
+<E. age,E.sal>
+or
+<E.sal, E.age>
+Tree!
+
+--- page 50 ---
+Index Selection Guidelines
+ Attributes in WHERE clause are candidates for index keys.
+ Exact match condition suggests hash index.
+ Range query suggests tree index.
+Clustering is especially useful for range queries; can also help 
+on equality queries if there are many duplicates.
+ Multi-attribute search keys should be considered when a WHERE 
+clause contains several conditions.
+ Order of attributes is important for range queries.
+ Such indexes can sometimes enable index-only strategies 
+for important queries.
+For index-only strategies, clustering is not important!
+ Try to choose indexes that benefit as many queries as possible.  
+ Since only one index can be clustered per relation, choose it based on 
+important queries that would benefit the most from clustering.
+
+--- page 51 ---
+Summary
+ Many alternative file organizations exist, each appropriate in 
+some situation.
+ If selection queries are frequent, sorting the file or building an 
+index is important.
+ Hash-based indexes only good for equality search.
+ Sorted files and tree-based indexes best for range search; also good 
+for equality search.  (Files rarely kept sorted in practice; B+ tree index 
+is better.)
+ Index is a collection of data entries plus a way to quickly find 
+entries with given key values.
+
+--- page 52 ---
+Summary (Contd.)
+ Data entries can be actual data records, <key, rid> pairs, or 
+<key, rid-list> pairs.
+ Choice orthogonal to indexing technique used to locate data entries 
+with a given key value.
+ Can have several indexes on a given file of data records, each 
+with a different search key.
+ Indexes can be classified as clustered vs. unclustered, and 
+primary vs. secondary.
+ Differences have important consequences for utility/performance.
+
+--- page 53 ---
+Summary (Contd.)
+ Understanding the nature of the workload for the application, and 
+the performance goals, is essential to developing a good design.
+ What are the important queries and updates?  What attributes/relations 
+are involved? 
+ Indexes must be chosen to speed up important queries (and perhaps 
+some updates!).
+ Index maintenance overhead on updates to key fields.
+ Choose indexes that can help many queries, if possible.
+ Build indexes to support index-only strategies.
+ Clustering is an important decision, demanding on DBMS but potentially 
+high payoff.
+
+--- page 54 ---
+Readings
+ RG Chapter 8, Chapter 9
+ GUW Chapter 13, Chapter 14

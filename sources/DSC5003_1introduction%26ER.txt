@@ -1,0 +1,1239 @@
+--- page 1 ---
+DSC5003
+Introduction
+Instructor: 
+Yu Yang yuyang@cityu.edu.hk
+Terence Chan CITYUDS.terenceChan@cityu.edu.hk
+1CityU DSC5003
+
+--- page 2 ---
+DSC5003 Topics
+ DB specification and implementation
+ Database design – the relational model and the ER model
+ Creating and accessing a database
+Relational algebra
+Creating and querying a DB using SQL
+Query optimization, transaction processing, …
+ Database application development
+ Spark/Hadoop (more of data processing systems)
+Solution to parallel massive data manipulation
+Basic programming model
+2CityU DSC5003
+
+--- page 3 ---
+Tentative Schedule: 
+Sat 9-12am in BOC LT401 and 1-4pm in MMW 2450 Campus Map
+Terence CHAN
+Week 1 Introduction & ER Model
+Week 2
+Week 3
+Week 4
+Week 5
+Week 6 
+Week 7
+Relational Model
+Relational Algebra
+SQL Queries I (23/9 Wed 9-12am and 2-5pm in LI 3505) 
+No teaching due to CityU Info Day (Oct 3)
+SQL Queries II & SQL Constraints
+Design Theory
+Yu YANG
+Week 8 Time Complexity & Storage and Indexing I
+Week 9 Storage and Indexing II
+Week 10 Storage and Indexing III & Query Evaluation
+Week 11 Parallel Data Processing & MapReduce
+Week 12 Spark & Overview of Transaction Management
+Week 13 Vector DB & Course Review
+CityU DSC5003 3
+
+--- page 4 ---
+Textbook
+ [RG] Database Management Systems (3rdedition), Raghu
+Ramakrishnan and Johannes Gehrke.
+The website for the book is http://www.cs.wisc.edu/~dbbook/. 
+The website contains solutions to odd-numbered exercises and 
+other resources.
+ [GUW] Database Systems: The Complete Book 
+(2ndedition), Hector Garcia-Molina, Jeffrey Ullman, and 
+Jennifer Widom.
+4CityU DSC5003
+
+--- page 5 ---
+Method of Assessment 
+ Academic Calendar 2026/27
+ Individual Assignments: 15%
+ Final Exam: 50% (Dec 
+7-19) Group Project:  35%
+ Track 1: Database Application Development
+ Track 2: Research Paper Replication
+ 4-8 students per team
+ Assessment weighing
+Source Code (30%)
+Video Demonstration (20%)
+Written Report (50%)
+5CityU DSC5003
+
+--- page 6 ---
+Group Project(Tentative)
+This course project offers students two distinct but equally rigorous pathways to 
+demonstrate their understanding of database systems concepts and practical 
+skills. Students may choose one of the following two tracks:
+Track 1: Database Application Development
+Design and implement a full-stack application centered around a relational or 
+non-relational database system. The application should solve a real-world 
+problem, demonstrate efficient data modeling, support meaningful queries, 
+and incorporate proper software and database engineering practices.
+Track 2: Research Paper Replication (SIGMOD/VLDB/ICDE-style)
+Select and replicate a published research paper from a top-tier database 
+conference such as SIGMOD, VLDB, ICDE, or EDBT. The goal is to understand, 
+reimplement (at least the core ideas or algorithms), and evaluate the 
+technical contributions of the paper. This track emphasizes critical reading, 
+systems implementation, and experimental validation.
+CityU DSC5003 6
+
+--- page 7 ---
+Project Deliverables and Grading Scheme
+1. Source Code (30%)
+• For Track 1: Submit all source code for your application, including database 
+schema, backend logic, frontend (if applicable), and any scripts for data 
+generation or testing.
+• For Track 2: Submit your implementation of the paper’s core algorithm(s) or system 
+components, along with test scripts, synthetic/real datasets, and evaluation code.
+• Make an online code repo (e.g. GitHub) for all your code.
+• Include a clear README explaining the structure, dependencies, and how to run 
+the code.
+2. Video Demonstration (20%)
+• Track 1: Record a 8–10 minute screencast demonstrating key features of your 
+application: user interface, query execution, data flow, and backend operations.
+• Track 2: Present a 8-10 minute video explaining the selected paper, your 
+implementation approach, and experimental results (e.g., performance figures, 
+correctness validation).
+• Use screen recording tools (e.g., OBS, Zoom, Loom) and upload the video to a file-
+sharing service (e.g., Google Drive, Dropbox, OneDrive). Ensure the link is 
+accessible.
+• Include the video link in your final report.
+CityU DSC5003 7
+
+--- page 8 ---
+CityU DSC5003 8
+3. Written Report (50%)
+Submit a comprehensive report in PDF format named XXXX-report.pdf. The report should include:
+1.Group Information:
+•Names and undergraduate majors of all group members
+2.Contribution Statement:
+•A clear breakdown of each member’s role and contributions
+3.Project Overview:
+•For Track 1: Problem statement, application goals, and target users
+•For Track 2: Title, authors, and venue of the replicated paper; motivation for selection
+4.Technical Design:
+•Track 1: Software architecture (e.g., MVC, microservices), technology stack, and system diagram
+•Track 2: Summary of the paper’s technical approach, your implementation strategy, and deviations
+(if any)
+5.Database Design (Track 1) or Algorithm/System Implementation (Track 2):
+•Track 1: ER diagram, schema design, normalization level, indexing strategy, and sample queries
+•Track 2: Description of the core algorithm(s), data structures, and how you validated correctness
+6.Evaluation and Results:
+•Track 1: Demonstration of query efficiency, scalability, or usability
+•Track 2: Experimental setup, datasets used, performance metrics, and comparison (if applicable)
+with original results
+7.Challenges and Lessons Learned
+8.References: Include the paper being replicated (for Track 2)
+9.Links to Deliverables:
+•Source code repository (e.g., GitHub)
+•Video demonstration (with working link)
+
+--- page 9 ---
+Additional Guidelines
+• Groups may consist of 4-8 students.
+• For Track 2, papers must be from SIGMOD, VLDB, ICDE, or 
+equivalent DB venues (approval required by instructor if venue 
+is unclear).
+• All code and reports must be original. Proper citation is required 
+for any external resources or code snippets.
+• Late submissions will be penalized per course policy.
+This project is designed to deepen your understanding of 
+database systems through either hands-on development or 
+rigorous scientific replication—both valuable paths in modern 
+data management research and engineering.
+Let your curiosity guide your choice, and aim for depth, clarity, 
+and technical excellence.
+CityU DSC5003 9
+
+--- page 10 ---
+A Survey
+ HKQF
+Qualifications Search
+ What is your undergraduate major?
+ Computer Science (including Software Engineering, IoT and 
+other closed related majors)
+ Engineering (Industrial/System/Electrial &
+Electronic/Mechanical/...)
+ Math/Statistics/Physics
+ Business
+ Others
+10CityU DSC5003
+
+--- page 11 ---
+CityU DSC5003 11
+
+
+--- page 12 ---
+CityU DSC5003 12
+
+
+--- page 13 ---
+What is Data Storing and
+Retrieving?
+ Data Management (Both Engineering and Science)
+ Database
+ How to Design and Use Databases
+13CityU DSC5003
+
+--- page 14 ---
+What is a Database?
+ A database contains information that is relevant to 
+some enterprise
+ The main goal of a database is to store and retrieve this 
+information, e.g. CityU (student, faculty, course, classroom, 
+office…)
+ Databases typically contain large amounts of 
+information
+ It should be possible to access this information 
+efficiently and securely, e.g. Amazon has 40+ 
+categories of products, 10K+ sub-categories, > 12 
+million products, over 100 million users …
+14CityU DSC5003
+
+--- page 15 ---
+What is a Database System?
+ A database system consists of two components
+ Database (DB) and
+ Database Management System (DBMS)
+ The DB contains the data
+ The DBMS is software that stores, manages and 
+retrieves the information in the DB
+15CityU DSC5003
+
+--- page 16 ---
+Why We Need
+Databases?
+16CityU DSC5003
+
+--- page 17 ---
+Data in the Current
+Millenium
+ Consider Walmart
+ Which handles more than 1 million customer transactions per 
+hour
+ Imported into databases estimated to contain more than
+2.5 petabytes (2,560 terabytes) of data
+ Gigabyte – 230 bytes
+ Terabyte – 240 bytes
+ Petabyte – 250 bytes
+Customer Transactions
+17CityU DSC5003
+
+--- page 18 ---
+Database Applications
+ Any application that has to store large 
+amounts of data probably needs a database
+ Banking
+ Airlines
+ Universities
+ Credit card transactions
+ Finances
+ Sales
+ On-line retailers
+ Manufacturing
+ Human resources
+ MMORPGs
+ …
+18CityU DSC5003
+
+--- page 19 ---
+Database to Data Scientists
+ Massive data
+ Preparing Data often takes 80% of time
+19CityU DSC5003
+
+--- page 20 ---
+Data Storage Without DBMS
+ Different data sources and data formats
+ Parsing different data formats is tedious!
+ DATA.GOV.HK
+20CityU DSC5003
+
+--- page 21 ---
+Data Storage Without DBMS
+ Data would be collected in many different files
+and
+ Used by many application programs
+File 1
+File 2
+…
+File m
+Application Program 1
+Application Program 2
+…
+Application Program n
+21CityU DSC5003
+
+--- page 22 ---
+What Happens If …
+ An attribute is added to one of the files?
+ Information that is in more than one file is 
+changed by a program that only interacts with 
+one file?
+ We need to access a single record out of 
+millions of records?
+ Several programs need to access and
+modify the same record at the same time?
+ The system crashes while one of the 
+application programs is running?
+22CityU DSC5003
+
+--- page 23 ---
+Data Storage with a DBMS
+DBMS
+File 1
+File 2
+…
+File m
+Application Program 1
+Application Program 2
+…
+Application Program n
+23CityU DSC5003
+
+--- page 24 ---
+DBMS Advantages
+ All access to data is centralized and managed by the 
+DBMS which provides
+ Logical data independence
+ Physical data independence
+ Reduced application development time
+ Efficient access
+ Data integrity and security
+ Concurrent access and concurrency control
+ Crash recovery
+24CityU DSC5003
+
+--- page 25 ---
+Database
+Overview
+25CityU DSC5003
+
+--- page 26 ---
+Data Models
+ A database models a real-world enterprise,
+e.g. CityU
+ A data model is a formal language for
+describing data
+ A schema is a description of a particular 
+collection of data using a particular data 
+model
+ The most widely used data model is the
+relational data model
+ The main concept relation, essentially a table with 
+rows and columns
+ Each relation has a schema, e.g. Enrolled(sid: string, cid: string, 
+gpa: real)
+26CityU DSC5003
+
+--- page 27 ---
+Data Abstraction
+ Physical schema
+ Describes how data are 
+stored and indexed
+ Conceptual (or logical)
+schema
+ Describes data in terms of 
+the data model
+ External (or view) schema
+ Describes how some users
+access the data
+ There can be many different views, 
+e.g., students who takes DSC5003 and 
+is older than 20 years old.
+DB
+Physical Schema
+Conceptual Schema
+View 2 View 3View 1
+27CityU DSC5003
+
+--- page 28 ---
+Data Independence
+ Physical data independence
+ Allows the physical schema to be modified without 
+rewriting application programs
+e.g. adding or removing an index or moving
+a file to a different disk
+ Logical data independence
+ Allows the logical schema to be modified without 
+rewriting application programs
+e.g. adding an attribute to a relation
+This results in reduced application development and 
+maintenance time
+28CityU DSC5003
+
+--- page 29 ---
+Example: University Database
+ Conceptual schema:
+• Students(sid: string, name: string, login: 
+string, age: integer, gpa:real)
+• Courses(cid: string, cname:string, 
+credits:integer)
+• Enrolled(sid:string, cid:string, grade:string)
+ Physical schema:
+• Relations stored as unordered files.
+• Index on first column of Students.
+ External Schema (View):
+• Course_info(cid:string,enrollment:integer)
+29CityU DSC5003
+
+--- page 30 ---
+Efficient Access
+ What happens when a user wants to find one record 
+out of millions?
+ An index structure maps the desired attribute values to 
+the address of the record
+ The desired records can be retrieved without scanning 
+the whole relation
+30CityU DSC5003
+
+--- page 31 ---
+Concurrency Control
+ What happens if two users try to change the 
+same record at the same time?
+ A DBMS system ensures that concurrent 
+transactions leave the DB in a consistent state
+ While still allowing for maximal possible access of 
+the data e.g. many users can read the same 
+record at the same time but only one user at a 
+time can modify a record
+31CityU DSC5003
+
+--- page 32 ---
+Data Integrity
+ Data should be consistent with the information that it is 
+modeling
+ A DBMS cannot actually understand what data 
+represents
+ Users can specify integrity constraints on data and a DBMS will 
+then enforce these constraints
+ e.g. not allowing ages to be negative
+32CityU DSC5003
+
+--- page 33 ---
+Transactions
+ Changes to a DB occur as a result of transactions
+ A transaction is a sequence of reads and writes to the 
+DB caused by one execution of a user program
+ Transactions must have the ACID properties:
+ Atomic: all or nothing
+ Consistent: the DB must be in a consistent state 
+after the transaction
+ Isolated: transactions are performed serially
+ Durable: the effects of a transaction are 
+permanent
+ Log transactions for redo or undo (crash recovery)
+33CityU DSC5003
+
+--- page 34 ---
+Database
+Languages
+34CityU DSC5003
+
+--- page 35 ---
+Database Languages
+ A database language is divided into 
+two parts
+ Data definition language (DDL)
+ Data manipulation language (DML)
+Structured query language (SQL) is 
+both a DDL and a DML
+ Most commercial databases use SQL 
+and we will cover it in detail in this course
+35CityU DSC5003
+
+--- page 36 ---
+Data Definition Language
+ The DDL allows entire databases to be 
+created, and allows integrity constraints 
+to be specified
+ Domain constraints
+ Referential integrity
+ Assertions
+ Authorization
+ The DDL is also used to modify existing DB schema
+ Addition of new tables
+ Deletion of tables
+ Addition of attributes
+36CityU DSC5003
+
+--- page 37 ---
+Data Manipulation
+Language
+The DML allows users to access or 
+change data in a database
+Retrieve information stored in the
+database
+Insert new information into database
+Delete information from the database
+Modify information stored in the
+database
+37CityU DSC5003
+
+--- page 38 ---
+Database Users
+38CityU DSC5003
+
+--- page 39 ---
+Database Users
+ End users
+ May have specialized knowledge (CAD etc.) 
+and may be familiar with SQL
+ The majority have no DB knowledge
+ DB Administrators
+ Have central control over data and programs that access that data
+ Database Application Programmers
+ Write programs that need to interact with the 
+DB
+ DB Implementers and Vendors
+ Build and sell DB products
+39CityU DSC5003
+
+--- page 40 ---
+CityU DSC5003 40
+
+
+--- page 41 ---
+Exercise
+Which of the following plays an important role in 
+representing information about the real world in a 
+database?
+1. The data definition language.
+2. The data manipulation language.
+3. The buffer manager.
+4. The data model.
+41CityU DSC5003
+
+--- page 42 ---
+The Entity Relationship Model
+ Database design
+ The ER model
+ Key Constraints.
+ Participation Constraints.
+ Weak Entities.
+ ISA Hierarchy.
+CityU DSC5003 42
+
+--- page 43 ---
+Database Design
+ RG Chapter 2
+ GUW Chapter 4.1-4.6
+CityU DSC5003 43
+
+--- page 44 ---
+Design Overview
+RequirementsAnalysis / Ideas
+High-Level Database Design
+Conceptual Database Design / Relational Database Schema
+Physical Database Design / Relational DBMS
+→ Similar to software development
+CityU DSC5003 44
+
+--- page 45 ---
+Requirements Analysis
+ To model a real-world enterprise
+ What data are to be stored in the database?
+ What applications are required to work with the
+database?
+ Which are the most frequent, and the most 
+important operations?
+CityU DSC5003 45
+
+--- page 46 ---
+Conceptual Database
+Design
+ ER Model is used at this stage
+ What are the entities and relationships in the 
+enterprise?
+ What information about these entities and 
+relationships should we store in the database?
+ What are the integrity constraints or business 
+rules that hold?
+ A database ‘schema’ in the ER Model can be 
+represented pictorially (ER diagrams).
+ Can map an ER diagram into a relational 
+schema.
+CityU DSC5003 46
+
+--- page 47 ---
+Entities
+CityU DSC5003 47
+
+--- page 48 ---
+ER Model Basics
+ssn
+Employees
+ Entity: Real-world object distinguishable from 
+other objects. An entity is described (in DB) using a set 
+of attributes.
+ Entity Set: A collection of similar entities. E.g., all
+employees.
+ All entities in an entity set have the same set of attributes.
+(Until we consider ISA hierarchies, anyway!)
+ Each entity set has a key.
+ Each attribute has a domain (A set of all possible attribute
+values, no value indicated by NULL).
+lot
+CityU DSC5003 48
+
+--- page 49 ---
+Keys
+Employees
+ Differences between entities in an entity 
+set are expressed in terms of their attributes
+ That is, you cannot have two different entities 
+that have the same values for each of their 
+attributes
+As they would represent the same real-world entity
+(but see weak entity sets later)
+ A key is a set of attributes whose values
+uniquely identify an entity in an entity set
+ssn
+name
+lot
+CityU DSC5003 49
+
+--- page 50 ---
+Types of Keys
+ Superkey
+ Any set of attributes whose values uniquely identify 
+an entity in an entity set
+ Candidate key
+ A minimal superkey, that is a superkey with no
+extraneous attributes
+ A relation can have more than one candidate key
+ Primary key (must be a candidate key)
+ The candidate key designated by the database 
+designer to refer to tuples (rows) in the relation 
+(table)
+ Should never (or very rarely) change
+CityU DSC5003 50
+
+--- page 51 ---
+Primary Key
+Customer
+last
+sin
+income
+birthday
+first
+Candidate Key 1: {first, last, birthday}*
+Candidate Key 2: {sin}
+Primary Key: {sin}
+*assuming (unrealistically) that there 
+are no two people with the same first 
+name, last name and birthday
+If {sin} is the only candidate key, how many superkeys do we have?
+CityU DSC5003 51
+
+--- page 52 ---
+Relationships
+CityU DSC5003 52
+
+--- page 53 ---
+ER Model Basics (Contd.)
+ Relationship: Association among two or more entities.
+E.g., Kris works in Pharmacy department.
+ Relationship Set: Collection of similar relationships.
+ An n-ary relationship set R relates n entity sets E1  ... En; 
+each relationship in R involves entities e1, ..., en.
+ Same entity set could participate in different relationship sets, or in 
+different “roles” in same set.
+ It may have descriptive attributes
+lot
+dname
+budgetdid
+since
+name
+Works_InEmployees Departments
+ssn
+Reports_To
+lot
+name
+Employees
+subor-
+dinate
+super-
+visor
+ssn
+CityU DSC5003 53
+
+--- page 54 ---
+Cartesian or Cross-Products
+ A tuple <a1,a2,…,an> is just a list with n elements 
+in order.
+ A binary tuple <a,b> is called an ordered pair.
+ Given two sets A,B, we can form a new set A x B 
+containing all ordered pairs <a,b> such that a is 
+a member of A, b is a member of B.
+ In set notation: A x B = {<a,b> | a in A, b in B}.
+ Example: {1,2,3} x {x,y} =
+{<1,x>,<1,y>,<2,x>,<2,y>,<3,x>,<3,y>}
+CityU DSC5003 54
+
+--- page 55 ---
+Exercise
+ Let A = {1,2,3}, B = {x,y}.
+ Compute B x A.
+ Compute A x A.
+CityU DSC5003 55
+
+--- page 56 ---
+N-fold cross products
+ Given n sets A1, A2, …, An, the cross product A1 x A2 x
+A3 …x An is a new set defined by
+A1 x A2 x A3 …x An =
+{<a1, a2, a3, …, an>: a1 in A1, a2 in A2, …, an in An}.
+ Example: {1,2,3} x {x,y} x {1,2,3} has as members <1,x,1> and
+<1,y,3>.
+CityU DSC5003 56
+
+--- page 57 ---
+Exercise
+ Let A = {1,2,3}, B = {x,y}.
+ Compute B x A x B.
+ Compute B x B x B.
+ If a set C has n members, how many are there in C x C? 
+How many in C x C x C? In general, how many in C x C x 
+…x C where we take k cross-products?
+CityU DSC5003 57
+
+--- page 58 ---
+The Cross Product
+ Let E1, E2, E3 be three entity sets.
+ A relationship among E1, E2, E3 is a tuple in E1 x E2 
+x E3.
+ A relationship set is a set of relationships. So if R is a 
+relationship set among E1, E2, E3, then R is a subset of 
+E1 x E2 x E3.
+ Relationship set = subset of cross product.
+CityU DSC5003 58
+
+--- page 59 ---
+Relationships
+ A relationship, or simply relation, returns a relationship set given 
+entity sets.
+ Informally, the relationship specifies which entities are related.
+entityset 1 entityset 2
+Relationship Set
+Relationship
+entityset 1 x entityset 2
+subset
+Students Courses
+enrolled (student, course)
+Enrolled
+Students x Courses
+subset
+CityU DSC5003 59
+
+--- page 60 ---
+Relation Types
+ Consider Works_In:  
+An employee can 
+work in many 
+departments; a 
+dept can have 
+many employees.
+ In contrast, each 
+dept has at most 
+one manager, 
+according to the 
+key constraint on 
+Manages.
+ Key constraint is 
+represented by an 
+arrow → Many-to-Many1-to-1 1-to Many Many-to-1
+dname
+udgetd
+since
+name
+s
+Manages many
+Why is the arrow on the many side?
+id b
+Departments
+sn lot
+Employees
+one
+CityU DSC5003 60
+
+--- page 61 ---
+Relationship Set Primary Keys
+The primary key of a relationship depends 
+on the key constraints in the relationship
+Many-to-many – all the non-descriptive attributes
+of the relationship set
+One-to-many – the primary key for the many
+entity
+One-to-one – the primary key of either entity
+CityU DSC5003 61
+
+--- page 62 ---
+Exercise 2.2
+A university database contains information about professors 
+(identified by SSN) and courses (identified by courseid). 
+Professors teach courses; each of the following situations 
+concerns the Teaches relationship set. For each diagram, draw an 
+ER diagram that describes it (assuming no further constraints 
+hold).
+1. Professors can teach the same course in several semesters, and 
+each offering must be recorded.
+2. Professors can teach the same course in several semesters, and
+only the most recent such offering needs to be recorded.
+CityU DSC5003 62
+
+--- page 63 ---
+Participation Constraints
+ Indicate that each entity in an entity set must be 
+involved in at least one relationship
+ Participation is said to be either total (there is a 
+constraint) or partial (no constraint)
+ If there is no participation constraint all the entities may
+still be involved in the relationship
+ Total participation is indicated by a double line from
+the relationship to the entity
+ Or a thick line
+CityU DSC5003 63
+
+--- page 64 ---
+Participation Example
+ Each account must be owned by at least one customer
+ownsCustomer
+accNum
+balance
+type
+birthdate
+income
+sin
+l_name
+f_name
+Account
+CityU DSC5003 64
+
+--- page 65 ---
+Lawyers
+ A law firm’s lawyers are assigned to represent clients’ interests
+representsLawyer Client
+CityU DSC5003 65
+
+--- page 66 ---
+Kids
+ Children attend pre-school, assume that
+ Children can only attend one pre-school
+ A pre-school must have children
+attendsChild Pre-school
+CityU DSC5003 66
+
+--- page 67 ---
+Wage Slaves
+ Employees work for companies
+ An employee must be employed by someone (or they wouldn’t be an
+employee)
+ People often have more than one job
+works_forEmployee Company
+CityU DSC5003 67
+
+--- page 68 ---
+The Man
+ Chief Executive Officer (CEOs) of a company
+ Assume that being a CEO is a full time position and
+ That a company can only have one CEO
+ And that one woman or man must be in charge
+ So no cooperatives or workers' collectives
+is_CEOEmployee Company
+CityU DSC5003 68
+
+--- page 69 ---
+Exercise 2.2 ctd.
+Same scenario as before, where we need only the current 
+semester. Draw E-R diagrams for the following 
+constraints.
+3. Every professor must teach some course.
+4. Every professor teaches exactly one course.
+5. Every professor teaches exactly one course, and every 
+course must be taught by some professor.
+CityU DSC5003 69
+
+--- page 70 ---
+Exercise 2.2
+Every professor must teach some course.
+Prof
+SSN
+Course
+CidSemester
+Teach
+CityU DSC5003 70
+
+--- page 71 ---
+Exercise 2.2
+Every professor teaches exactly one course.
+Prof
+SSN
+Course
+CidSemester
+Teach
+CityU DSC5003 71
+
+--- page 72 ---
+Exercise 2.2
+Every professor teaches exactly one course, and every course must be taught
+by some professor.
+Prof
+SSN
+Course
+CidSemester
+Teach
+CityU DSC5003 72
+
+--- page 73 ---
+Extended ER
+Model
+CityU DSC5003 73
+
+--- page 74 ---
+Weak Entities
+ A weak entity can be identified uniquely only by considering
+the primary key of another (owner) entity.
+ Owner entity set and weak entity set must participate in a one-to- many 
+relationship set (one owner, many weak entities).
+ Weak entity set must have total participation in this identifying
+relationship set.
+name
+agepname
+Dependents
+ssn
+Policy
+costlot
+Employees
+CityU DSC5003 74
+
+--- page 75 ---
+ISA (‘is a’) Hierarchies
+ Overlap constraints: Can Joe be an Hourly_Emps as well as
+a Contract_Emps entity? (Allowed/disallowed)
+ Covering constraints:Does every Employees entity also have 
+to be an Hourly_Emps or a Contract_Emps entity? (Yes/no)
+ Reasons for using ISA:
+To add descriptive attributes specific to a subclass.
+To identify entities that participate in a relationship.
+Contract_Emps
+name
+ssn
+Employees
+lot
+hourly_wages
+ISA
+contractid
+Hourly_Emps
+hours_worked
+If we declare A ISA B, every A entity is also 
+considered to be a B entity.
+CityU DSC5003 75
+
+--- page 76 ---
+Non-Binary Relationships
+ A relationship does not have to be binary but 
+can include any number of entity sets
+ Ternary relationships are not uncommon
+ Specifying the mapping cardinalities of non-
+binary relationships can be complicated
+ A key constraint indicates that an entity can 
+participate in only one relationship
+ Just like with binary relationships
+CityU DSC5003 76
+
+--- page 77 ---
+Ternary Relationships
+worksStudent
+tid
+birthday
+gpa
+sin
+Team
+tname
+title
+Role
+hoursa student has a role working in a
+team (like team
+leader, or techie
+or coffee boy)
+in this example there
+are no
+lname fname project
+cardinality
+implyingconstraints,
+that a student can
+have any number of
+roles on the same team
+CityU DSC5003 77
+
+--- page 78 ---
+Ternary Relationships
+The key 
+identifies 
+student 
+work on
+constraint
+that a 
+can only
+one team
+and in one role
+worksStudent
+tid
+birthday
+gpa
+sin
+Team
+tname
+title
+lname fname project
+Role
+hours
+Is it possible to represent
+one student working on
+many teams but with only
+one role on each team?
+CityU DSC5003 78
+
+--- page 79 ---
+Replace Ternary Relationship
+ We can replace the ternary relationships with binary
+relationships
+ But can have only one role on each team?
+ And the relationship pairs are not forced to relate to each other
+ Bob may have a manager role and Bob may work on the Harmony OS project with a 
+team
+ But the Harmony OS project may not have a manager
+Role
+Do (Bob,Manager) + 
+(Bob,Harmony) + 
+(Manager,Harmony) imply 
+(Bob,Manager,Hamony)?
+Team
+(Student,Role,Team)-> 
+(Student,Role) + (Student,Team)
++ (Role,Team)
+Student
+CityU DSC5003 79
+
+--- page 80 ---
+Aggregation
+ Indicates that a relationship set participates in another relationship 
+set
+ An abstraction that treats relationship sets as higher-level entities
+ For the purpose of participation in other relationships
+ When should aggregation be used?
+ When there is a relationship between an entity set and another
+relationship
+ Aggregation is often used with non-binary relationships
+CityU DSC5003 80
+
+--- page 81 ---
+works
+Aggregation Example
+ Treat the works relationship as an aggregate entity
+ Each works relationship can be associated with just 
+one role
+ Different works relationships with the same project or employee can 
+be associated with other roles
+Student
+Role
+Team
+has role
+around the relationship
+and its entities to
+indicated that it is being
+treated as an aggregate
+entity
+CityU DSC5003 81
+
+--- page 82 ---
+ER Design Principles
+ Faithfulness
+ The design must be faithful to the 
+specification (and the enterprise that is being 
+represented)
+ All the relevant aspects of the enterprise 
+should be represented in the model
+ Avoid redundancy
+ Redundant representation makes the ER 
+diagram harder
+to understand
+ Redundancy wastes storage in the DB and
+ May lead to inconsistencies
+CityU DSC5003 82
+
+--- page 83 ---
+More ER Design Principles
+ Simplicity
+ The simpler it is, the easier it is to understand
+ Avoid introducing unnecessary entities or relationships
+ Where possible use attributes rather than entity sets or relationships
+ Specify as many constraints as possible
+ Ensure that all key constraints and participation constraints are specified
+ Some constraints cannot be shown in ER diagrams
+ Example: if a team has more than 10 members, it should have one manager.
+CityU DSC5003 83
+
+--- page 84 ---
+Design Choices
+ Entity set or attribute?
+ Entity set or relationship set?
+ What sort of relationship is it?
+ Multiple binary relationships
+ Ternary relationship
+ Aggregation
+CityU DSC5003 84
+
+--- page 85 ---
+Entity vs. Attribute
+ Works_In4 does not 
+allow an employee to 
+work in a department 
+for two or more periods.
+ Similar to the problem of
+addresses for an employee: 
+We want to record several 
+values of the descriptive 
+attributes for each instance of 
+this relationship.
+Accomplished by 
+introducing new entity set,
+Duration.
+name
+Employees
+ssn lot
+Works_In4
+from to
+dname
+budgetdid
+Departments
+dname
+budgetdid
+name
+Departments
+ssn lot
+Employees Works_In4
+from toDuration
+CityU DSC5003 85
+
+--- page 86 ---
+Entity vs. Relationship
+ First ER diagram OK if a
+manager gets a separate
+discretionary budget for
+each dept.
+ What if a manager gets a
+discretionary budget
+that covers all
+managed depts?
+Redundancy: dbudget
+stored for each dept 
+managed by manager.
+Misleading: Suggests 
+dbudget associated with 
+department-mgr
+combination.
+Manages2
+name dname
+budget
+dbudget
+did
+Employees Departments
+ssn lot
+since
+Departments
+dname
+budgetdid
+Manages2
+Employees
+name
+ssn lot
+since
+dbudget
+ISA
+This fixes the 
+problem!Managers
+CityU DSC5003 86
+
+--- page 87 ---
+Binary vs. Ternary Relationships
+ If each policy is 
+owned by just 1 
+employee, and each
+the covering policy, 
+first diagram is 
+inaccurate.
+ What are the 
+additional 
+constraints in the 
+2nd diagram?
+agessn pname
+DependentsCovers
+name
+Policies
+policyid cost
+Beneficiary
+agepname
+Dependents
+policyid cost
+Policies
+Purchaser
+name
+Employees
+ssn lot
+Better design
+lot
+Employees
+CityU DSC5003 87
+
+--- page 88 ---
+Summary of Conceptual Design
+ Conceptual design follows requirements analysis,
+Yields a high-level description of data to be stored
+ ER model popular for conceptual design
+Constructs are expressive, close to the way people 
+think about their applications.
+ Basic constructs: entities, relationships, and attributes (of 
+entities and relationships).
+ Some additional constructs: weak entities, ISA hierarchies.
+ Note: There are many variations on ER model.
+CityU DSC5003 88
+
+--- page 89 ---
+Summary of ER (Contd.)
+ Several kinds of integrity constraints can be expressed in the ER model:  key 
+constraints, participation constraints, and overlap/covering constraints for ISA 
+hierarchies.
+ Some constraints (notably, functional dependencies) cannot be expressed in the ER 
+model. (e.g., z = x + y)
+ Constraints play an important role in determining the best database design for an 
+enterprise.
+CityU DSC5003 89
+
+--- page 90 ---
+Summary of ER (Contd.)
+ ER design is subjective.  There are often many ways to model a given scenario!
+Analyzing alternatives can be tricky, especially for a large enterprise. Common 
+choices include:
+ Entity vs. attribute.
+ entity vs. relationship
+ binary or Ternary relationship
+ ISA hierarchies.
+ Ensuring good database design: resulting relational schema should be 
+analyzed and refined further. See Ch. 19
+CityU DSC5003 90

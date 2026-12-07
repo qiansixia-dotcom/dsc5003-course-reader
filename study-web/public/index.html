@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="study-token" content="__TOKEN__">
+  <title>知页 · DSC5003 数据库复习室</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/reader.css">
+  <link rel="stylesheet" href="/database.css">
+  <script src="/database.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#library"><span class="brand-mark">知</span><span>知页<small>STUDY, ONE PAGE AT A TIME</small></span></a>
+    <div class="nav-label">DSC5003 · 数据库专属</div>
+    <nav aria-label="主导航">
+      <button data-view="library" class="active"><span>▦</span>课件库</button>
+      <button data-view="reader"><span>▤</span>阅读工作台</button>
+      <button data-view="guide"><span>文</span>中文总讲义</button>
+      <button data-view="terms"><span> Aa</span>术语词典</button>
+      <button data-view="practice"><span>✎</span>进阶练习</button>
+      <button data-view="mistakes"><span>↻</span>错题复练</button>
+      <button data-view="settings"><span>⚙</span>可选 AI 设置</button>
+    </nav>
+    <div class="study-profile"><span class="eyebrow">为你的学习方式设计</span><h3>讲得明白<br>也练得扎实。</h3><p>生活类比 → 公式拆解<br>→ 计算与应用 → 易错辨析</p></div>
+    <div class="local-badge"><span></span>与 5001 数据完全分开<small>原页、中文讲解、词典、练习无需 API</small></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><div><span class="eyebrow">YOUR PERSONAL STUDY DESK</span><h1 id="view-title">课件库</h1></div><div class="top-actions"><select id="deck-select" aria-label="选择当前课件"><option>加载课件…</option></select><button class="secondary" id="import-button">＋ 导入课件</button></div></header>
+    <main id="content" aria-live="polite"><div class="empty">正在整理你的学习空间…</div></main>
+    <footer>原课件是依据，不等于内容全部正确。词典与自编练习是学习补充，不是已核实考纲或考试真题。</footer>
+  </div>
+  <input type="file" id="file-input" accept=".pptx,.pdf" multiple hidden>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
